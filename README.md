@@ -1,5 +1,8 @@
 # TwinBench — a virtual peripheral bench for QNX 8.0
 
+**[Demo video (2:14)](https://youtu.be/GhbR2rJHqrM) · [Pitch deck (PDF)](twinbench-pitch.pdf) ·
+[Sensor codelab](guide/codelab.md)**
+
 **Run official QNX C hardware samples without hardware.** In the [recorded run](#official-sample-compatibility),
 16 of the 21 programs in scope are confirmed by device-model checks; the other 5 have PARTIAL coverage,
 with expected I/O or only limited model behavior confirmed. Sources and Makefiles are unchanged, and the
