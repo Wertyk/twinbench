@@ -1,0 +1,34 @@
+# Scoped compatibility assertions; all conditions use target timestamps.
+name = "QEMU matrix led-blink"
+target = "qemu"
+[program]
+sample = "led-blink"
+i2c = false
+
+[[devices]]
+name = "led"
+kind = "led"
+pin = 16
+
+[[steps]]
+name = "LED lights"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = true }
+
+[[steps]]
+name = "LED goes dark again"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = false }
+
+[[checks]]
+name = "Model LED lights"
+kind = "eventually"
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = true }
+
+[[checks]]
+name = "Model LED goes dark"
+kind = "eventually"
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = false }
+after = "LED goes dark again"

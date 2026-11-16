@@ -1,0 +1,10 @@
+
+[[devices]]
+name = "adc"
+kind = "pcf8591"
+bus = 1
+address = 72
+ain0 = 17
+ain1 = 63
+ain2 = 129
+ain3 = 241

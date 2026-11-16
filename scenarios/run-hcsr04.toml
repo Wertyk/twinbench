@@ -1,0 +1,99 @@
+# Tool self-test on the POSIX twin: twin steps script the program side.
+# No QNX sample runs here. POSIX poll scheduling is not QNX timing evidence.
+# Expected echo_us = round(distance_mm * 2000000 / 343) / 1000.
+# Allow 5000 us scheduling error, matching the target's POSIX integration tests.
+# The fall follows the actual rise, including for short pulses (20 mm is 117 us).
+# This POSIX example uses 1000 mm and 3500 mm, whose widths stay distinct with the scheduling allowance.
+name = "HC-SR04 distance changes the target echo"
+target = "twin"
+
+[[devices]]
+name = "range"
+kind = "hcsr04"
+trigger = 13
+echo = 25
+distance_mm = 1000
+
+[[steps]]
+name = "Configure trigger"
+kind = "twin"
+command = "SELECT 13 1"
+
+[[steps]]
+name = "Configure echo"
+kind = "twin"
+command = "SELECT 25 0"
+
+[[steps]]
+name = "Near obstacle"
+kind = "set"
+device = "range"
+field = "distance_mm"
+value = 1000
+
+[[steps]]
+name = "Near trigger HIGH"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Hold near trigger in target time"
+kind = "observe"
+duration_ms = 1
+
+[[steps]]
+name = "Near trigger LOW"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Measure near echo"
+kind = "wait"
+deadline_ms = 100
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 830, max = 10831 }
+
+[[steps]]
+name = "Far obstacle"
+kind = "set"
+device = "range"
+field = "distance_mm"
+value = 3500
+
+[[steps]]
+name = "Far trigger HIGH"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Hold far trigger in target time"
+kind = "observe"
+duration_ms = 1
+
+[[steps]]
+name = "Far trigger LOW"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Observe far echo"
+kind = "observe"
+duration_ms = 80
+
+[[checks]]
+name = "Near echo matches 1000 mm"
+kind = "eventually"
+after = "Near obstacle"
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 830, max = 10831 }
+
+[[checks]]
+name = "Far echo matches 3500 mm"
+kind = "eventually"
+after = "Far obstacle"
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 15408, max = 25409 }
+
+[[checks]]
+name = "Every trigger has a measured echo"
+kind = "within"
+within_ms = 100
+trigger = { kind = "gpio_edge", pin = 13, edge = "falling" }
+condition = { kind = "display", device = "range", field = "echo_us", op = "ge", value = 830 }

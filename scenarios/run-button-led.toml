@@ -1,0 +1,77 @@
+# Expected PASS. Target event waits include the preceding action interval.
+# Tool self-test: twin steps describe the program side explicitly.
+# WRITE after INPUT_APPLIED simulates a reaction; no QNX program runs on the twin.
+name = "Button and LED self-test"
+target = "twin"
+
+[[devices]]
+name = "button"
+kind = "button"
+pin = 20
+contact_level = 0
+
+[[devices]]
+name = "led"
+kind = "led"
+pin = 16
+
+[[steps]]
+name = "Configure button pull"
+kind = "twin"
+command = "PUD 20 2"
+
+[[steps]]
+name = "Configure LED output"
+kind = "twin"
+command = "SELECT 16 1"
+
+[[steps]]
+name = "Press button"
+kind = "press"
+device = "button"
+
+[[steps]]
+name = "Wait for actual press"
+kind = "wait"
+deadline_ms = 1000
+condition = { kind = "notice", notice = "input_applied", pin = 20, level = "low" }
+
+[[steps]]
+name = "Program lights LED"
+kind = "twin"
+command = "WRITE 16 1"
+
+[[steps]]
+name = "Release button"
+kind = "release"
+device = "button"
+
+[[steps]]
+name = "Wait for actual release"
+kind = "wait"
+deadline_ms = 1000
+condition = { kind = "notice", notice = "input_applied", pin = 20, level = "high" }
+
+[[steps]]
+name = "Program clears LED"
+kind = "twin"
+command = "WRITE 16 0"
+
+[[steps]]
+name = "Close observation"
+kind = "observe"
+duration_ms = 20
+
+[[checks]]
+name = "LED reacts to applied press"
+kind = "within"
+within_ms = 1000
+trigger = { kind = "notice", notice = "input_applied", pin = 20, level = "low" }
+condition = { kind = "gpio", pin = 16, select = "output", level = "high" }
+
+[[checks]]
+name = "LED reacts to applied release"
+kind = "within"
+within_ms = 1000
+trigger = { kind = "notice", notice = "input_applied", pin = 20, level = "high" }
+condition = { kind = "gpio", pin = 16, select = "output", level = "low" }

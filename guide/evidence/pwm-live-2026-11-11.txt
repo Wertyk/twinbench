@@ -1,0 +1,489 @@
+TwinBench PWM evidence — live checks, recorded 2026-11-11T07:22:08+00:00
+$ tools/qnx-vm.sh status (captured output)
+running (pid 35337, accel=tcg)
+Target: QNX 8.0 aarch64le, QEMU TCG; no timing accuracy claim
+Models: instantaneous SG90 command; DRV8833 normalized command, no RPM/mechanics/nSLEEP wake-up model
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ test '!' -e /dev/gpio
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/common/rpi_gpio
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make: 'build/aarch64le-debug/librpi_gpio.a' is up to date.
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/servo/c
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/servo/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_gpio.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/servo   build/aarch64le-debug/src/servo.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/servo/c'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/motor-controller/c
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/motor-controller/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_gpio.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/drv8833-motor-driver   build/aarch64le-debug/src/drv8833-motor-driver.o  -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/motor-controller/c'
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/common/config.mk 572d47783f2290cf20510d579f04936d2e35eaae832b95653f531c4f564c3699
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_gpio/Makefile 494a5f6e030ec7bfd3752fb4d63b7b8331f11f823662772460addc28a8a3453a
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_gpio/rpi_gpio.c dfd16c13291cbfd4d3d20b600ee74d51bf617ec88e141a3fa6b8d430696cceb6
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_gpio/build/aarch64le-debug/librpi_gpio.a 63c261adec65416ddf26f8fb65e6527ac9088ebfb477cf5c540d5c82533a8854
+sha256 third_party/qnx/rpi-hw-samples/servo/c/Makefile 1ebf081d3bb7a96242cb23bf97c2fcd751eba217b9aae8fb663765c6e86e35c6
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/Makefile 34a7ea11099a452fc003a7c91cc8d4f211d4d17f47a433f5e1dc8ff0720590d7
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd 5e320ad604a03679121867cae2510b5633b414d531f98135a6d58af95e0297fa
+sha256 third_party/qnx/rpi-hw-samples/servo/c/build/aarch64le-debug/servo 6ca7ee7316ef13f6c3b1f58b74be7ca9d193fba3c0ce90905605b09067b0c93e
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/build/aarch64le-debug/drv8833-motor-driver 059101c9f51ae21001edf716ff85410c3dcc3a4873748689d394f5d182c0816f
+$ chmod +x twinbenchd servo drv8833-motor-driver
+$ uv run twinbench sim --bench scenarios/servo.toml --port 18891
+$ sh -c './twinbenchd 10.0.2.2 18891 >pwm-daemon.log 2>&1 < /dev/null & echo $!'
+253898773
+Started twinbenchd pid=253898773
+$ rm -f pwm-servo-supervisor.pid pwm-servo.pid pwm-servo.status
+$ sh -c 'sh -c '"'"'./servo >pwm-servo.log 2>&1 < /dev/null & child=$!; echo "$child" >pwm-servo.pid; wait "$child"; echo $? >pwm-servo.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >pwm-servo-supervisor.pid; echo "$supervisor"'
+254132246
+Launch servo: elapsed_s=0.563532 limit_s=5
+$ cat pwm-servo-supervisor.pid
+254132246
+$ cat pwm-servo.pid
+254144531
+$ test -s pwm-servo.pid
+$ cat pwm-servo.pid
+254144531
+Started servo pid=254144531
+$ cat pwm-servo-supervisor.pid
+254132246
+PASS: servo configured PWM before observations are evaluated
+$ test -s pwm-servo.status
+$ cat pwm-servo.status
+0
+$ cat pwm-servo.log
+PASS servo seq=30 t_ns=34302063042000 duty=25/1024 Hz=50 intended_deg=0 angle_deg=0.0 pulse_us=488.28125
+PASS servo seq=31 t_ns=34302564880000 duty=31/1024 Hz=50 intended_deg=10 angle_deg=9.4921875 pulse_us=605.46875
+PASS servo seq=32 t_ns=34303065491008 duty=36/1024 Hz=50 intended_deg=20 angle_deg=18.28125 pulse_us=703.125
+PASS servo seq=33 t_ns=34303567363008 duty=42/1024 Hz=50 intended_deg=30 angle_deg=28.828125 pulse_us=820.3125
+PASS servo seq=34 t_ns=34304069621008 duty=48/1024 Hz=50 intended_deg=40 angle_deg=39.375 pulse_us=937.5
+PASS servo seq=35 t_ns=34304572042000 duty=54/1024 Hz=50 intended_deg=50 angle_deg=49.921875 pulse_us=1054.6875
+PASS servo seq=36 t_ns=34305074126000 duty=59/1024 Hz=50 intended_deg=60 angle_deg=58.7109375 pulse_us=1152.34375
+PASS servo seq=37 t_ns=34305576146000 duty=65/1024 Hz=50 intended_deg=70 angle_deg=69.2578125 pulse_us=1269.53125
+PASS servo seq=38 t_ns=34306078087008 duty=71/1024 Hz=50 intended_deg=80 angle_deg=79.8046875 pulse_us=1386.71875
+PASS servo seq=39 t_ns=34306582238000 duty=76/1024 Hz=50 intended_deg=90 angle_deg=88.59375 pulse_us=1484.375
+PASS servo seq=40 t_ns=34307085229008 duty=82/1024 Hz=50 intended_deg=100 angle_deg=99.140625 pulse_us=1601.5625
+PASS servo seq=41 t_ns=34307587450000 duty=88/1024 Hz=50 intended_deg=110 angle_deg=109.6875 pulse_us=1718.75
+PASS servo seq=42 t_ns=34308089970000 duty=93/1024 Hz=50 intended_deg=120 angle_deg=118.4765625 pulse_us=1816.40625
+PASS servo seq=43 t_ns=34308593864000 duty=99/1024 Hz=50 intended_deg=130 angle_deg=129.0234375 pulse_us=1933.59375
+PASS servo seq=44 t_ns=34309096754000 duty=105/1024 Hz=50 intended_deg=140 angle_deg=139.5703125 pulse_us=2050.78125
+PASS servo seq=45 t_ns=34309598895008 duty=110/1024 Hz=50 intended_deg=150 angle_deg=148.359375 pulse_us=2148.4375
+PASS servo seq=46 t_ns=34310101770000 duty=116/1024 Hz=50 intended_deg=160 angle_deg=158.90625 pulse_us=2265.625
+PASS servo seq=47 t_ns=34310603529008 duty=122/1024 Hz=50 intended_deg=170 angle_deg=169.453125 pulse_us=2382.8125
+PASS servo seq=48 t_ns=34311105156000 duty=128/1024 Hz=50 intended_deg=180 angle_deg=180.0 pulse_us=2500.0
+PASS servo seq=49 t_ns=34311608127008 duty=128/1024 Hz=50 intended_deg=180 angle_deg=180.0 pulse_us=2500.0
+PASS servo seq=50 t_ns=34312109718000 duty=122/1024 Hz=50 intended_deg=170 angle_deg=169.453125 pulse_us=2382.8125
+PASS servo seq=51 t_ns=34312611722000 duty=116/1024 Hz=50 intended_deg=160 angle_deg=158.90625 pulse_us=2265.625
+PASS servo seq=52 t_ns=34313113162000 duty=110/1024 Hz=50 intended_deg=150 angle_deg=148.359375 pulse_us=2148.4375
+PASS servo seq=53 t_ns=34313618008000 duty=105/1024 Hz=50 intended_deg=140 angle_deg=139.5703125 pulse_us=2050.78125
+PASS servo seq=54 t_ns=34314120367008 duty=99/1024 Hz=50 intended_deg=130 angle_deg=129.0234375 pulse_us=1933.59375
+PASS servo seq=55 t_ns=34314622388000 duty=93/1024 Hz=50 intended_deg=120 angle_deg=118.4765625 pulse_us=1816.40625
+PASS servo seq=56 t_ns=34315125876000 duty=88/1024 Hz=50 intended_deg=110 angle_deg=109.6875 pulse_us=1718.75
+PASS servo seq=57 t_ns=34315628498000 duty=82/1024 Hz=50 intended_deg=100 angle_deg=99.140625 pulse_us=1601.5625
+PASS servo seq=58 t_ns=34316131201008 duty=76/1024 Hz=50 intended_deg=90 angle_deg=88.59375 pulse_us=1484.375
+PASS servo seq=59 t_ns=34316634983008 duty=71/1024 Hz=50 intended_deg=80 angle_deg=79.8046875 pulse_us=1386.71875
+PASS servo seq=60 t_ns=34317138482000 duty=65/1024 Hz=50 intended_deg=70 angle_deg=69.2578125 pulse_us=1269.53125
+PASS servo seq=61 t_ns=34317639833008 duty=59/1024 Hz=50 intended_deg=60 angle_deg=58.7109375 pulse_us=1152.34375
+PASS servo seq=62 t_ns=34318142229008 duty=54/1024 Hz=50 intended_deg=50 angle_deg=49.921875 pulse_us=1054.6875
+PASS servo seq=63 t_ns=34318644458000 duty=48/1024 Hz=50 intended_deg=40 angle_deg=39.375 pulse_us=937.5
+PASS servo seq=64 t_ns=34319145661008 duty=42/1024 Hz=50 intended_deg=30 angle_deg=28.828125 pulse_us=820.3125
+PASS servo seq=65 t_ns=34319649450000 duty=36/1024 Hz=50 intended_deg=20 angle_deg=18.28125 pulse_us=703.125
+PASS servo seq=66 t_ns=34320151444000 duty=31/1024 Hz=50 intended_deg=10 angle_deg=9.4921875 pulse_us=605.46875
+PASS servo seq=67 t_ns=34320653693008 duty=25/1024 Hz=50 intended_deg=0 angle_deg=0.0 pulse_us=488.28125
+PASS: servo complete; 39 PWM frames, 38 sample commands
+$ kill -0 254144531
+/data/home/root/twinbench/run.sh[2]: kill: 254144531: No such process
+$ kill -0 254144531
+/data/home/root/twinbench/run.sh[2]: kill: 254144531: No such process
+$ kill -0 254132246
+/data/home/root/twinbench/run.sh[2]: kill: 254132246: No such process
+$ kill -0 254132246
+/data/home/root/twinbench/run.sh[2]: kill: 254132246: No such process
+$ kill -0 253898773
+$ kill 253898773
+$ kill -0 253898773
+/data/home/root/twinbench/run.sh[2]: kill: 253898773: No such process
+$ test '!' -e /dev/gpio
+$ uv run twinbench sim --bench scenarios/motor.toml --port 18891
+$ sh -c './twinbenchd 10.0.2.2 18891 >pwm-daemon.log 2>&1 < /dev/null & echo $!'
+256061461
+Started twinbenchd pid=256061461
+$ rm -f pwm-motor-supervisor.pid pwm-motor.pid pwm-motor.status
+$ sh -c 'sh -c '"'"'./drv8833-motor-driver >pwm-motor.log 2>&1 < /dev/null & child=$!; echo "$child" >pwm-motor.pid; wait "$child"; echo $? >pwm-motor.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >pwm-motor-supervisor.pid; echo "$supervisor"'
+256294934
+Launch drv8833-motor-driver: elapsed_s=0.565776 limit_s=5
+$ cat pwm-motor-supervisor.pid
+256294934
+$ cat pwm-motor.pid
+256307219
+$ test -s pwm-motor.pid
+$ cat pwm-motor.pid
+256307219
+Started drv8833-motor-driver pid=256307219
+$ cat pwm-motor-supervisor.pid
+256294934
+PASS: motor configured PWM before observations are evaluated
+$ test -s pwm-motor.status
+$ cat pwm-motor.status
+0
+$ cat pwm-motor.log
+=== DRV8833 Motor Driver PWM Demo (Enable Pin Speed Control) ===
+[motor_init] Initializing motor driver...
+[motor_init] Motor driver initialization complete.
+
+--- Ramping speed from 0% to 100% ---
+Setting speed to 0%
+Setting speed to 10%
+Setting speed to 20%
+Setting speed to 30%
+Setting speed to 40%
+Setting speed to 50%
+Setting speed to 60%
+Setting speed to 70%
+Setting speed to 80%
+Setting speed to 90%
+Setting speed to 100%
+
+--- Ramping speed from 100% down to 0% ---
+Setting speed to 100%
+Setting speed to 90%
+Setting speed to 80%
+Setting speed to 70%
+Setting speed to 60%
+Setting speed to 50%
+Setting speed to 40%
+Setting speed to 30%
+Setting speed to 20%
+Setting speed to 10%
+Setting speed to 0%
+
+--- Driving reverse at 50% speed ---
+
+--- Pivot Turning LEFT at 30% speed ---
+
+--- Pivot Turning RIGHT at 30% speed ---
+
+--- Disabling motor driver ---
+=== Test Complete ===
+PASS motor seq=31 t_ns=34328924592000 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=38 t_ns=34328925374000 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=39 t_ns=34330926979008 duty=102/1024 Hz=1000 right=forward left=forward speed=0.099609375
+PASS motor seq=40 t_ns=34332929827008 duty=204/1024 Hz=1000 right=forward left=forward speed=0.19921875
+PASS motor seq=41 t_ns=34334932910000 duty=307/1024 Hz=1000 right=forward left=forward speed=0.2998046875
+PASS motor seq=42 t_ns=34336935250000 duty=409/1024 Hz=1000 right=forward left=forward speed=0.3994140625
+PASS motor seq=43 t_ns=34338937431008 duty=512/1024 Hz=1000 right=forward left=forward speed=0.5
+PASS motor seq=44 t_ns=34340939273008 duty=614/1024 Hz=1000 right=forward left=forward speed=0.599609375
+PASS motor seq=45 t_ns=34342941270000 duty=716/1024 Hz=1000 right=forward left=forward speed=0.69921875
+PASS motor seq=46 t_ns=34344943470000 duty=819/1024 Hz=1000 right=forward left=forward speed=0.7998046875
+PASS motor seq=47 t_ns=34346945822000 duty=921/1024 Hz=1000 right=forward left=forward speed=0.8994140625
+PASS motor seq=48 t_ns=34348947168000 duty=1024/1024 Hz=1000 right=forward left=forward speed=1.0
+PASS motor seq=49 t_ns=34350952470000 duty=1024/1024 Hz=1000 right=forward left=forward speed=1.0
+PASS motor seq=50 t_ns=34352955907008 duty=921/1024 Hz=1000 right=forward left=forward speed=0.8994140625
+PASS motor seq=51 t_ns=34354958319008 duty=819/1024 Hz=1000 right=forward left=forward speed=0.7998046875
+PASS motor seq=52 t_ns=34356960073008 duty=716/1024 Hz=1000 right=forward left=forward speed=0.69921875
+PASS motor seq=53 t_ns=34358962281008 duty=614/1024 Hz=1000 right=forward left=forward speed=0.599609375
+PASS motor seq=54 t_ns=34360965196000 duty=512/1024 Hz=1000 right=forward left=forward speed=0.5
+PASS motor seq=55 t_ns=34362968130000 duty=409/1024 Hz=1000 right=forward left=forward speed=0.3994140625
+PASS motor seq=56 t_ns=34364970586000 duty=307/1024 Hz=1000 right=forward left=forward speed=0.2998046875
+PASS motor seq=57 t_ns=34366972729008 duty=204/1024 Hz=1000 right=forward left=forward speed=0.19921875
+PASS motor seq=58 t_ns=34368975725008 duty=102/1024 Hz=1000 right=forward left=forward speed=0.099609375
+PASS motor seq=59 t_ns=34370979615008 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=64 t_ns=34372983529008 duty=512/1024 Hz=1000 right=reverse left=reverse speed=0.5
+PASS motor seq=67 t_ns=34374988016000 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=70 t_ns=34375990709008 duty=307/1024 Hz=1000 right=forward left=reverse speed=0.2998046875
+PASS motor seq=73 t_ns=34377993180000 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=76 t_ns=34378997317008 duty=307/1024 Hz=1000 right=reverse left=forward speed=0.2998046875
+PASS motor seq=79 t_ns=34381000466000 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS motor seq=80 t_ns=34382002191008 duty=0/1024 Hz=1000 right=coast left=coast speed=0.0
+PASS: motor complete; 31 PWM frames, 30 sample commands
+$ kill -0 256307219
+/data/home/root/twinbench/run.sh[2]: kill: 256307219: No such process
+$ kill -0 256307219
+/data/home/root/twinbench/run.sh[2]: kill: 256307219: No such process
+$ kill -0 256294934
+/data/home/root/twinbench/run.sh[2]: kill: 256294934: No such process
+$ kill -0 256294934
+/data/home/root/twinbench/run.sh[2]: kill: 256294934: No such process
+$ kill -0 256061461
+$ kill 256061461
+$ kill -0 256061461
+/data/home/root/twinbench/run.sh[2]: kill: 256061461: No such process
+$ test '!' -e /dev/gpio
+CLI observations (servo-sim.log):
+Listening on 127.0.0.1:18891; waiting for target
+Commands: wait [target] | press NAME | release NAME | motion NAME | quit
+Target connected; synchronizing bench
+t_ns=34300888600000 RX HELLO seq=0 Hello(role=1, gpio_count=28, pwm_range=1024, capabilities=7)
+t_ns=34300888648000 RX GPIO_OUT seq=1 GpioOut(pin=0, level=0, select=0, pull=0)
+t_ns=34300888667008 RX GPIO_OUT seq=2 GpioOut(pin=1, level=0, select=0, pull=0)
+t_ns=34300888668000 RX GPIO_OUT seq=3 GpioOut(pin=2, level=0, select=0, pull=0)
+t_ns=34300888668000 RX GPIO_OUT seq=4 GpioOut(pin=3, level=0, select=0, pull=0)
+t_ns=34300888669008 RX GPIO_OUT seq=5 GpioOut(pin=4, level=0, select=0, pull=0)
+t_ns=34300888669008 RX GPIO_OUT seq=6 GpioOut(pin=5, level=0, select=0, pull=0)
+t_ns=34300888670000 RX GPIO_OUT seq=7 GpioOut(pin=6, level=0, select=0, pull=0)
+t_ns=34300888670000 RX GPIO_OUT seq=8 GpioOut(pin=7, level=0, select=0, pull=0)
+t_ns=34300888671008 RX GPIO_OUT seq=9 GpioOut(pin=8, level=0, select=0, pull=0)
+t_ns=34300888671008 RX GPIO_OUT seq=10 GpioOut(pin=9, level=0, select=0, pull=0)
+t_ns=34300888671008 RX GPIO_OUT seq=11 GpioOut(pin=10, level=0, select=0, pull=0)
+t_ns=34300888672000 RX GPIO_OUT seq=12 GpioOut(pin=11, level=0, select=0, pull=0)
+t_ns=34300888672000 RX GPIO_OUT seq=13 GpioOut(pin=12, level=0, select=0, pull=0)
+t_ns=34300888673008 RX GPIO_OUT seq=14 GpioOut(pin=13, level=0, select=0, pull=0)
+t_ns=34300888673008 RX GPIO_OUT seq=15 GpioOut(pin=14, level=0, select=0, pull=0)
+t_ns=34300888674000 RX GPIO_OUT seq=16 GpioOut(pin=15, level=0, select=0, pull=0)
+t_ns=34300888674000 RX GPIO_OUT seq=17 GpioOut(pin=16, level=0, select=0, pull=0)
+t_ns=34300888674000 RX GPIO_OUT seq=18 GpioOut(pin=17, level=0, select=0, pull=0)
+t_ns=34300888675008 RX GPIO_OUT seq=19 GpioOut(pin=18, level=0, select=0, pull=0)
+t_ns=34300888675008 RX GPIO_OUT seq=20 GpioOut(pin=19, level=0, select=0, pull=0)
+t_ns=34300888676000 RX GPIO_OUT seq=21 GpioOut(pin=20, level=0, select=0, pull=0)
+t_ns=34300888676000 RX GPIO_OUT seq=22 GpioOut(pin=21, level=0, select=0, pull=0)
+t_ns=34300888677008 RX GPIO_OUT seq=23 GpioOut(pin=22, level=0, select=0, pull=0)
+t_ns=34300888677008 RX GPIO_OUT seq=24 GpioOut(pin=23, level=0, select=0, pull=0)
+t_ns=34300888678000 RX GPIO_OUT seq=25 GpioOut(pin=24, level=0, select=0, pull=0)
+t_ns=34300888678000 RX GPIO_OUT seq=26 GpioOut(pin=25, level=0, select=0, pull=0)
+t_ns=34300888678000 RX GPIO_OUT seq=27 GpioOut(pin=26, level=0, select=0, pull=0)
+t_ns=34300888679008 RX GPIO_OUT seq=28 GpioOut(pin=27, level=0, select=0, pull=0)
+t_ns=34300890833008 RX TIME_SYNC seq=1 TimeSync(mode=1, host_ns=887554113667375)
+t_ns=34300890833008 BENCH_READY
+t_ns=34302062684000 RX PWM seq=29 Pwm(pin=18, range=1024, duty=0, frequency_hz=50, mode=1)
+t_ns=34302062684000 DISPLAY servo value=0 angle_deg=None pulse_us=None
+t_ns=34302063042000 RX PWM seq=30 Pwm(pin=18, range=1024, duty=25, frequency_hz=50, mode=1)
+t_ns=34302063042000 DISPLAY servo value=1 angle_deg=0.0 pulse_us=488.28125
+t_ns=34302564880000 RX PWM seq=31 Pwm(pin=18, range=1024, duty=31, frequency_hz=50, mode=1)
+t_ns=34302564880000 DISPLAY servo value=1 angle_deg=9.4921875 pulse_us=605.46875
+t_ns=34303065491008 RX PWM seq=32 Pwm(pin=18, range=1024, duty=36, frequency_hz=50, mode=1)
+t_ns=34303065491008 DISPLAY servo value=1 angle_deg=18.28125 pulse_us=703.125
+t_ns=34303567363008 RX PWM seq=33 Pwm(pin=18, range=1024, duty=42, frequency_hz=50, mode=1)
+t_ns=34303567363008 DISPLAY servo value=1 angle_deg=28.828125 pulse_us=820.3125
+t_ns=34304069621008 RX PWM seq=34 Pwm(pin=18, range=1024, duty=48, frequency_hz=50, mode=1)
+t_ns=34304069621008 DISPLAY servo value=1 angle_deg=39.375 pulse_us=937.5
+t_ns=34304572042000 RX PWM seq=35 Pwm(pin=18, range=1024, duty=54, frequency_hz=50, mode=1)
+t_ns=34304572042000 DISPLAY servo value=1 angle_deg=49.921875 pulse_us=1054.6875
+t_ns=34305074126000 RX PWM seq=36 Pwm(pin=18, range=1024, duty=59, frequency_hz=50, mode=1)
+t_ns=34305074126000 DISPLAY servo value=1 angle_deg=58.7109375 pulse_us=1152.34375
+t_ns=34305576146000 RX PWM seq=37 Pwm(pin=18, range=1024, duty=65, frequency_hz=50, mode=1)
+t_ns=34305576146000 DISPLAY servo value=1 angle_deg=69.2578125 pulse_us=1269.53125
+t_ns=34306078087008 RX PWM seq=38 Pwm(pin=18, range=1024, duty=71, frequency_hz=50, mode=1)
+t_ns=34306078087008 DISPLAY servo value=1 angle_deg=79.8046875 pulse_us=1386.71875
+t_ns=34306582238000 RX PWM seq=39 Pwm(pin=18, range=1024, duty=76, frequency_hz=50, mode=1)
+t_ns=34306582238000 DISPLAY servo value=1 angle_deg=88.59375 pulse_us=1484.375
+t_ns=34307085229008 RX PWM seq=40 Pwm(pin=18, range=1024, duty=82, frequency_hz=50, mode=1)
+t_ns=34307085229008 DISPLAY servo value=1 angle_deg=99.140625 pulse_us=1601.5625
+t_ns=34307587450000 RX PWM seq=41 Pwm(pin=18, range=1024, duty=88, frequency_hz=50, mode=1)
+t_ns=34307587450000 DISPLAY servo value=1 angle_deg=109.6875 pulse_us=1718.75
+t_ns=34308089970000 RX PWM seq=42 Pwm(pin=18, range=1024, duty=93, frequency_hz=50, mode=1)
+t_ns=34308089970000 DISPLAY servo value=1 angle_deg=118.4765625 pulse_us=1816.40625
+t_ns=34308593864000 RX PWM seq=43 Pwm(pin=18, range=1024, duty=99, frequency_hz=50, mode=1)
+t_ns=34308593864000 DISPLAY servo value=1 angle_deg=129.0234375 pulse_us=1933.59375
+t_ns=34309096754000 RX PWM seq=44 Pwm(pin=18, range=1024, duty=105, frequency_hz=50, mode=1)
+t_ns=34309096754000 DISPLAY servo value=1 angle_deg=139.5703125 pulse_us=2050.78125
+t_ns=34309598895008 RX PWM seq=45 Pwm(pin=18, range=1024, duty=110, frequency_hz=50, mode=1)
+t_ns=34309598895008 DISPLAY servo value=1 angle_deg=148.359375 pulse_us=2148.4375
+t_ns=34310101770000 RX PWM seq=46 Pwm(pin=18, range=1024, duty=116, frequency_hz=50, mode=1)
+t_ns=34310101770000 DISPLAY servo value=1 angle_deg=158.90625 pulse_us=2265.625
+t_ns=34310603529008 RX PWM seq=47 Pwm(pin=18, range=1024, duty=122, frequency_hz=50, mode=1)
+t_ns=34310603529008 DISPLAY servo value=1 angle_deg=169.453125 pulse_us=2382.8125
+t_ns=34311105156000 RX PWM seq=48 Pwm(pin=18, range=1024, duty=128, frequency_hz=50, mode=1)
+t_ns=34311105156000 DISPLAY servo value=1 angle_deg=180.0 pulse_us=2500.0
+t_ns=34311608127008 RX PWM seq=49 Pwm(pin=18, range=1024, duty=128, frequency_hz=50, mode=1)
+t_ns=34312109718000 RX PWM seq=50 Pwm(pin=18, range=1024, duty=122, frequency_hz=50, mode=1)
+t_ns=34312109718000 DISPLAY servo value=1 angle_deg=169.453125 pulse_us=2382.8125
+t_ns=34312611722000 RX PWM seq=51 Pwm(pin=18, range=1024, duty=116, frequency_hz=50, mode=1)
+t_ns=34312611722000 DISPLAY servo value=1 angle_deg=158.90625 pulse_us=2265.625
+t_ns=34313113162000 RX PWM seq=52 Pwm(pin=18, range=1024, duty=110, frequency_hz=50, mode=1)
+t_ns=34313113162000 DISPLAY servo value=1 angle_deg=148.359375 pulse_us=2148.4375
+t_ns=34313618008000 RX PWM seq=53 Pwm(pin=18, range=1024, duty=105, frequency_hz=50, mode=1)
+t_ns=34313618008000 DISPLAY servo value=1 angle_deg=139.5703125 pulse_us=2050.78125
+t_ns=34314120367008 RX PWM seq=54 Pwm(pin=18, range=1024, duty=99, frequency_hz=50, mode=1)
+t_ns=34314120367008 DISPLAY servo value=1 angle_deg=129.0234375 pulse_us=1933.59375
+t_ns=34314622388000 RX PWM seq=55 Pwm(pin=18, range=1024, duty=93, frequency_hz=50, mode=1)
+t_ns=34314622388000 DISPLAY servo value=1 angle_deg=118.4765625 pulse_us=1816.40625
+t_ns=34315125876000 RX PWM seq=56 Pwm(pin=18, range=1024, duty=88, frequency_hz=50, mode=1)
+t_ns=34315125876000 DISPLAY servo value=1 angle_deg=109.6875 pulse_us=1718.75
+t_ns=34315628498000 RX PWM seq=57 Pwm(pin=18, range=1024, duty=82, frequency_hz=50, mode=1)
+t_ns=34315628498000 DISPLAY servo value=1 angle_deg=99.140625 pulse_us=1601.5625
+t_ns=34316131201008 RX PWM seq=58 Pwm(pin=18, range=1024, duty=76, frequency_hz=50, mode=1)
+t_ns=34316131201008 DISPLAY servo value=1 angle_deg=88.59375 pulse_us=1484.375
+t_ns=34316634983008 RX PWM seq=59 Pwm(pin=18, range=1024, duty=71, frequency_hz=50, mode=1)
+t_ns=34316634983008 DISPLAY servo value=1 angle_deg=79.8046875 pulse_us=1386.71875
+t_ns=34317138482000 RX PWM seq=60 Pwm(pin=18, range=1024, duty=65, frequency_hz=50, mode=1)
+t_ns=34317138482000 DISPLAY servo value=1 angle_deg=69.2578125 pulse_us=1269.53125
+t_ns=34317639833008 RX PWM seq=61 Pwm(pin=18, range=1024, duty=59, frequency_hz=50, mode=1)
+t_ns=34317639833008 DISPLAY servo value=1 angle_deg=58.7109375 pulse_us=1152.34375
+t_ns=34318142229008 RX PWM seq=62 Pwm(pin=18, range=1024, duty=54, frequency_hz=50, mode=1)
+t_ns=34318142229008 DISPLAY servo value=1 angle_deg=49.921875 pulse_us=1054.6875
+t_ns=34318644458000 RX PWM seq=63 Pwm(pin=18, range=1024, duty=48, frequency_hz=50, mode=1)
+t_ns=34318644458000 DISPLAY servo value=1 angle_deg=39.375 pulse_us=937.5
+t_ns=34319145661008 RX PWM seq=64 Pwm(pin=18, range=1024, duty=42, frequency_hz=50, mode=1)
+t_ns=34319145661008 DISPLAY servo value=1 angle_deg=28.828125 pulse_us=820.3125
+t_ns=34319649450000 RX PWM seq=65 Pwm(pin=18, range=1024, duty=36, frequency_hz=50, mode=1)
+t_ns=34319649450000 DISPLAY servo value=1 angle_deg=18.28125 pulse_us=703.125
+t_ns=34320151444000 RX PWM seq=66 Pwm(pin=18, range=1024, duty=31, frequency_hz=50, mode=1)
+t_ns=34320151444000 DISPLAY servo value=1 angle_deg=9.4921875 pulse_us=605.46875
+t_ns=34320653693008 RX PWM seq=67 Pwm(pin=18, range=1024, duty=25, frequency_hz=50, mode=1)
+t_ns=34320653693008 DISPLAY servo value=1 angle_deg=0.0 pulse_us=488.28125
+t_ns=34322477560000 RX TIME_SYNC seq=2 TimeSync(mode=1, host_ns=887575700685625)
+t_ns=34322477559999 OBSERVATION_COMPLETE verdict=INCONCLUSIVE reason=no_scenario_assertion
+CLI observations (motor-sim.log):
+Listening on 127.0.0.1:18891; waiting for target
+Commands: wait [target] | press NAME | release NAME | motion NAME | quit
+Target connected; synchronizing bench
+t_ns=34327757831008 RX HELLO seq=0 Hello(role=1, gpio_count=28, pwm_range=1024, capabilities=7)
+t_ns=34327757885008 RX GPIO_OUT seq=1 GpioOut(pin=0, level=0, select=0, pull=0)
+t_ns=34327757900000 RX GPIO_OUT seq=2 GpioOut(pin=1, level=0, select=0, pull=0)
+t_ns=34327757900000 RX GPIO_OUT seq=3 GpioOut(pin=2, level=0, select=0, pull=0)
+t_ns=34327757901008 RX GPIO_OUT seq=4 GpioOut(pin=3, level=0, select=0, pull=0)
+t_ns=34327757901008 RX GPIO_OUT seq=5 GpioOut(pin=4, level=0, select=0, pull=0)
+t_ns=34327757902000 RX GPIO_OUT seq=6 GpioOut(pin=5, level=0, select=0, pull=0)
+t_ns=34327757902000 RX GPIO_OUT seq=7 GpioOut(pin=6, level=0, select=0, pull=0)
+t_ns=34327757903008 RX GPIO_OUT seq=8 GpioOut(pin=7, level=0, select=0, pull=0)
+t_ns=34327757903008 RX GPIO_OUT seq=9 GpioOut(pin=8, level=0, select=0, pull=0)
+t_ns=34327757903008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34327757903008 RX GPIO_OUT seq=10 GpioOut(pin=9, level=0, select=0, pull=0)
+t_ns=34327757903008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34327757904000 RX GPIO_OUT seq=11 GpioOut(pin=10, level=0, select=0, pull=0)
+t_ns=34327757904000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34327757904000 RX GPIO_OUT seq=12 GpioOut(pin=11, level=0, select=0, pull=0)
+t_ns=34327757904000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34327757905008 RX GPIO_OUT seq=13 GpioOut(pin=12, level=0, select=0, pull=0)
+t_ns=34327757905008 RX GPIO_OUT seq=14 GpioOut(pin=13, level=0, select=0, pull=0)
+t_ns=34327757906000 RX GPIO_OUT seq=15 GpioOut(pin=14, level=0, select=0, pull=0)
+t_ns=34327757906000 RX GPIO_OUT seq=16 GpioOut(pin=15, level=0, select=0, pull=0)
+t_ns=34327757906000 RX GPIO_OUT seq=17 GpioOut(pin=16, level=0, select=0, pull=0)
+t_ns=34327757907008 RX GPIO_OUT seq=18 GpioOut(pin=17, level=0, select=0, pull=0)
+t_ns=34327757907008 RX GPIO_OUT seq=19 GpioOut(pin=18, level=0, select=0, pull=0)
+t_ns=34327757908000 RX GPIO_OUT seq=20 GpioOut(pin=19, level=0, select=0, pull=0)
+t_ns=34327757908000 RX GPIO_OUT seq=21 GpioOut(pin=20, level=0, select=0, pull=0)
+t_ns=34327757909008 RX GPIO_OUT seq=22 GpioOut(pin=21, level=0, select=0, pull=0)
+t_ns=34327757909008 RX GPIO_OUT seq=23 GpioOut(pin=22, level=0, select=0, pull=0)
+t_ns=34327757909008 RX GPIO_OUT seq=24 GpioOut(pin=23, level=0, select=0, pull=0)
+t_ns=34327757910000 RX GPIO_OUT seq=25 GpioOut(pin=24, level=0, select=0, pull=0)
+t_ns=34327757910000 RX GPIO_OUT seq=26 GpioOut(pin=25, level=0, select=0, pull=0)
+t_ns=34327757911008 RX GPIO_OUT seq=27 GpioOut(pin=26, level=0, select=0, pull=0)
+t_ns=34327757911008 RX GPIO_OUT seq=28 GpioOut(pin=27, level=0, select=0, pull=0)
+t_ns=34327759246000 RX TIME_SYNC seq=1 TimeSync(mode=1, host_ns=887580982118791)
+t_ns=34327759246000 BENCH_READY
+t_ns=34328924122000 RX GPIO_OUT seq=29 GpioOut(pin=18, level=0, select=1, pull=0)
+t_ns=34328924386000 RX PWM seq=30 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34328924386000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328924592000 RX PWM seq=31 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34328924698000 RX GPIO_OUT seq=32 GpioOut(pin=10, level=0, select=1, pull=0)
+t_ns=34328924698000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328924760000 RX GPIO_OUT seq=33 GpioOut(pin=9, level=0, select=1, pull=0)
+t_ns=34328924760000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328924805008 RX GPIO_OUT seq=34 GpioOut(pin=8, level=0, select=1, pull=0)
+t_ns=34328924805008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328924848000 RX GPIO_OUT seq=35 GpioOut(pin=11, level=0, select=1, pull=0)
+t_ns=34328924848000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328925161008 RX GPIO_OUT seq=36 GpioOut(pin=10, level=1, select=1, pull=0)
+t_ns=34328925161008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328925284000 RX GPIO_OUT seq=37 GpioOut(pin=11, level=1, select=1, pull=0)
+t_ns=34328925284000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34328925374000 RX PWM seq=38 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34330926979008 RX PWM seq=39 Pwm(pin=18, range=1024, duty=102, frequency_hz=1000, mode=1)
+t_ns=34330926979008 DISPLAY motor value=1 right=forward left=forward right_speed=0.099609375 left_speed=0.099609375
+t_ns=34332929827008 RX PWM seq=40 Pwm(pin=18, range=1024, duty=204, frequency_hz=1000, mode=1)
+t_ns=34332929827008 DISPLAY motor value=1 right=forward left=forward right_speed=0.19921875 left_speed=0.19921875
+t_ns=34334932910000 RX PWM seq=41 Pwm(pin=18, range=1024, duty=307, frequency_hz=1000, mode=1)
+t_ns=34334932910000 DISPLAY motor value=1 right=forward left=forward right_speed=0.2998046875 left_speed=0.2998046875
+t_ns=34336935250000 RX PWM seq=42 Pwm(pin=18, range=1024, duty=409, frequency_hz=1000, mode=1)
+t_ns=34336935250000 DISPLAY motor value=1 right=forward left=forward right_speed=0.3994140625 left_speed=0.3994140625
+t_ns=34338937431008 RX PWM seq=43 Pwm(pin=18, range=1024, duty=512, frequency_hz=1000, mode=1)
+t_ns=34338937431008 DISPLAY motor value=1 right=forward left=forward right_speed=0.5 left_speed=0.5
+t_ns=34340939273008 RX PWM seq=44 Pwm(pin=18, range=1024, duty=614, frequency_hz=1000, mode=1)
+t_ns=34340939273008 DISPLAY motor value=1 right=forward left=forward right_speed=0.599609375 left_speed=0.599609375
+t_ns=34342941270000 RX PWM seq=45 Pwm(pin=18, range=1024, duty=716, frequency_hz=1000, mode=1)
+t_ns=34342941270000 DISPLAY motor value=1 right=forward left=forward right_speed=0.69921875 left_speed=0.69921875
+t_ns=34344943470000 RX PWM seq=46 Pwm(pin=18, range=1024, duty=819, frequency_hz=1000, mode=1)
+t_ns=34344943470000 DISPLAY motor value=1 right=forward left=forward right_speed=0.7998046875 left_speed=0.7998046875
+t_ns=34346945822000 RX PWM seq=47 Pwm(pin=18, range=1024, duty=921, frequency_hz=1000, mode=1)
+t_ns=34346945822000 DISPLAY motor value=1 right=forward left=forward right_speed=0.8994140625 left_speed=0.8994140625
+t_ns=34348947168000 RX PWM seq=48 Pwm(pin=18, range=1024, duty=1024, frequency_hz=1000, mode=1)
+t_ns=34348947168000 DISPLAY motor value=1 right=forward left=forward right_speed=1.0 left_speed=1.0
+t_ns=34350952470000 RX PWM seq=49 Pwm(pin=18, range=1024, duty=1024, frequency_hz=1000, mode=1)
+t_ns=34352955907008 RX PWM seq=50 Pwm(pin=18, range=1024, duty=921, frequency_hz=1000, mode=1)
+t_ns=34352955907008 DISPLAY motor value=1 right=forward left=forward right_speed=0.8994140625 left_speed=0.8994140625
+t_ns=34354958319008 RX PWM seq=51 Pwm(pin=18, range=1024, duty=819, frequency_hz=1000, mode=1)
+t_ns=34354958319008 DISPLAY motor value=1 right=forward left=forward right_speed=0.7998046875 left_speed=0.7998046875
+t_ns=34356960073008 RX PWM seq=52 Pwm(pin=18, range=1024, duty=716, frequency_hz=1000, mode=1)
+t_ns=34356960073008 DISPLAY motor value=1 right=forward left=forward right_speed=0.69921875 left_speed=0.69921875
+t_ns=34358962281008 RX PWM seq=53 Pwm(pin=18, range=1024, duty=614, frequency_hz=1000, mode=1)
+t_ns=34358962281008 DISPLAY motor value=1 right=forward left=forward right_speed=0.599609375 left_speed=0.599609375
+t_ns=34360965196000 RX PWM seq=54 Pwm(pin=18, range=1024, duty=512, frequency_hz=1000, mode=1)
+t_ns=34360965196000 DISPLAY motor value=1 right=forward left=forward right_speed=0.5 left_speed=0.5
+t_ns=34362968130000 RX PWM seq=55 Pwm(pin=18, range=1024, duty=409, frequency_hz=1000, mode=1)
+t_ns=34362968130000 DISPLAY motor value=1 right=forward left=forward right_speed=0.3994140625 left_speed=0.3994140625
+t_ns=34364970586000 RX PWM seq=56 Pwm(pin=18, range=1024, duty=307, frequency_hz=1000, mode=1)
+t_ns=34364970586000 DISPLAY motor value=1 right=forward left=forward right_speed=0.2998046875 left_speed=0.2998046875
+t_ns=34366972729008 RX PWM seq=57 Pwm(pin=18, range=1024, duty=204, frequency_hz=1000, mode=1)
+t_ns=34366972729008 DISPLAY motor value=1 right=forward left=forward right_speed=0.19921875 left_speed=0.19921875
+t_ns=34368975725008 RX PWM seq=58 Pwm(pin=18, range=1024, duty=102, frequency_hz=1000, mode=1)
+t_ns=34368975725008 DISPLAY motor value=1 right=forward left=forward right_speed=0.099609375 left_speed=0.099609375
+t_ns=34370979615008 RX PWM seq=59 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34370979615008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34372981894000 RX GPIO_OUT seq=60 GpioOut(pin=10, level=0, select=1, pull=0)
+t_ns=34372981894000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34372982479008 RX GPIO_OUT seq=61 GpioOut(pin=9, level=1, select=1, pull=0)
+t_ns=34372982479008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34372983026000 RX GPIO_OUT seq=62 GpioOut(pin=8, level=1, select=1, pull=0)
+t_ns=34372983026000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34372983297008 RX GPIO_OUT seq=63 GpioOut(pin=11, level=0, select=1, pull=0)
+t_ns=34372983297008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34372983529008 RX PWM seq=64 Pwm(pin=18, range=1024, duty=512, frequency_hz=1000, mode=1)
+t_ns=34372983529008 DISPLAY motor value=1 right=reverse left=reverse right_speed=0.5 left_speed=0.5
+t_ns=34374986744000 RX GPIO_OUT seq=65 GpioOut(pin=9, level=0, select=1, pull=0)
+t_ns=34374986744000 DISPLAY motor value=1 right=coast left=reverse right_speed=0.0 left_speed=0.5
+t_ns=34374987091008 RX GPIO_OUT seq=66 GpioOut(pin=8, level=0, select=1, pull=0)
+t_ns=34374987091008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34374988016000 RX PWM seq=67 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34374988016000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34375990242000 RX GPIO_OUT seq=68 GpioOut(pin=8, level=1, select=1, pull=0)
+t_ns=34375990242000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34375990548000 RX GPIO_OUT seq=69 GpioOut(pin=10, level=1, select=1, pull=0)
+t_ns=34375990548000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34375990709008 RX PWM seq=70 Pwm(pin=18, range=1024, duty=307, frequency_hz=1000, mode=1)
+t_ns=34375990709008 DISPLAY motor value=1 right=forward left=reverse right_speed=0.2998046875 left_speed=0.2998046875
+t_ns=34377992445008 RX GPIO_OUT seq=71 GpioOut(pin=10, level=0, select=1, pull=0)
+t_ns=34377992445008 DISPLAY motor value=1 right=coast left=reverse right_speed=0.0 left_speed=0.2998046875
+t_ns=34377992882000 RX GPIO_OUT seq=72 GpioOut(pin=8, level=0, select=1, pull=0)
+t_ns=34377992882000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34377993180000 RX PWM seq=73 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34377993180000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34378996168000 RX GPIO_OUT seq=74 GpioOut(pin=11, level=1, select=1, pull=0)
+t_ns=34378996168000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34378996911008 RX GPIO_OUT seq=75 GpioOut(pin=9, level=1, select=1, pull=0)
+t_ns=34378996911008 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34378997317008 RX PWM seq=76 Pwm(pin=18, range=1024, duty=307, frequency_hz=1000, mode=1)
+t_ns=34378997317008 DISPLAY motor value=1 right=reverse left=forward right_speed=0.2998046875 left_speed=0.2998046875
+t_ns=34380999393008 RX GPIO_OUT seq=77 GpioOut(pin=9, level=0, select=1, pull=0)
+t_ns=34380999393008 DISPLAY motor value=1 right=coast left=forward right_speed=0.0 left_speed=0.2998046875
+t_ns=34381000082000 RX GPIO_OUT seq=78 GpioOut(pin=11, level=0, select=1, pull=0)
+t_ns=34381000082000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34381000466000 RX PWM seq=79 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34381000466000 DISPLAY motor value=0 right=coast left=coast right_speed=0.0 left_speed=0.0
+t_ns=34382002191008 RX PWM seq=80 Pwm(pin=18, range=1024, duty=0, frequency_hz=1000, mode=1)
+t_ns=34383820828000 RX TIME_SYNC seq=2 TimeSync(mode=1, host_ns=887637043876750)
+t_ns=34383820827999 OBSERVATION_COMPLETE verdict=INCONCLUSIVE reason=no_scenario_assertion
+$ test '!' -e /dev/gpio
+$ rm -f twinbenchd servo drv8833-motor-driver pwm-daemon.log pwm-servo-supervisor.pid pwm-motor-supervisor.pid pwm-servo.pid pwm-servo.status pwm-servo.log pwm-motor.pid pwm-motor.status pwm-motor.log
+Cleanup: tracked guest PIDs remaining=[]; /dev/gpio removal checked=True
+PASS: live checks completed

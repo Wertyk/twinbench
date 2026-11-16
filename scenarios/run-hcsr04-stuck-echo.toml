@@ -1,0 +1,63 @@
+# Expected FAIL: a target echo pin stuck LOW hides the local echo fronts.
+# Remove only the "Stick echo LOW" step to obtain PASS.
+# Tool self-test: twin steps script the program side; no QNX sample runs.
+# 3500 mm gives 20408.163 us ideally; allow the POSIX test's 5000 us error.
+name = "HC-SR04 echo pin fault prevents measurement"
+target = "twin"
+
+[[devices]]
+name = "range"
+kind = "hcsr04"
+trigger = 13
+echo = 25
+distance_mm = 1000
+
+[[steps]]
+name = "Configure trigger"
+kind = "twin"
+command = "SELECT 13 1"
+
+[[steps]]
+name = "Configure echo"
+kind = "twin"
+command = "SELECT 25 0"
+
+[[steps]]
+name = "Set obstacle"
+kind = "set"
+device = "range"
+field = "distance_mm"
+value = 3500
+
+[[steps]]
+name = "Stick echo LOW"
+kind = "target_fault"
+scope = "gpio"
+pin = 25
+fault = "stuck_low"
+
+[[steps]]
+name = "Trigger HIGH"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Hold trigger in target time"
+kind = "observe"
+duration_ms = 1
+
+[[steps]]
+name = "Trigger LOW"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Observe echo"
+kind = "observe"
+duration_ms = 80
+
+[[checks]]
+name = "Echo matches 3500 mm"
+kind = "eventually"
+after = "Set obstacle"
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 15408, max = 25409 }

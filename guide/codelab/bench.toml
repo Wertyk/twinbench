@@ -1,0 +1,7 @@
+[[devices]]
+name = "tank"
+kind = "custom"
+model = "level:LevelSensor"
+bus = 1
+address = 0x31
+params = { level_mm = 750 }

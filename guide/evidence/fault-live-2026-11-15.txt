@@ -1,0 +1,584 @@
+TwinBench FAULT live checks, recorded 2026-11-15T06:09:03+00:00
+$ uv run python -m target.tests.ontarget.run_fault_checks --port 18962 --vm-status-file vm-status.txt --report-dir fault-out
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+QNX 8.0 aarch64le, QEMU TCG; client CLOCK_MONOTONIC bound 1.5 s, core deadline 2 s; no timing accuracy claim
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd f752aef3b6632977b3b83a27d7b2713a5df05c099315b91df0f34cc2b644fe93
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/test_fault cf7a0dc1b327db0b0f967d40c6c67a111da01d4ec99ca4cac1013f3b5b39dbd9
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+$ chmod +x twinbenchd test_fault i2c-twinbench
+$ rm -f fault-daemon-supervisor.pid fault-daemon.pid fault-daemon.status
+$ sh -c 'sh -c '"'"'./twinbenchd 10.0.2.2 18962 >fault-daemon.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-daemon.pid; wait "$child"; echo $? >fault-daemon.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-daemon-supervisor.pid; echo "$supervisor"'
+1750634517
+Launch twinbenchd: elapsed_s=0.873497 limit_s=5
+$ cat fault-daemon-supervisor.pid
+1750634517
+$ cat fault-daemon.pid
+1750646803
+$ test -s fault-daemon.pid
+$ cat fault-daemon.pid
+1750646803
+Started twinbenchd pid=1750646803
+$ cat fault-daemon-supervisor.pid
+1750634517
+PASS: daemon HELLO capabilities=31; test LINK peer advertises FAULT; t_ns=375517153347008
+$ rm -f fault-driver-supervisor.pid fault-driver.pid fault-driver.status
+$ sh -c 'sh -c '"'"'./i2c-twinbench --u1 >fault-driver.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-driver.pid; wait "$child"; echo $? >fault-driver.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-driver-supervisor.pid; echo "$supervisor"'
+1751461911
+Launch i2c-twinbench: elapsed_s=0.923837 limit_s=5
+$ cat fault-driver-supervisor.pid
+1751461911
+$ cat fault-driver.pid
+1751474196
+$ test -s fault-driver.pid
+$ cat fault-driver.pid
+1751474196
+Started i2c-twinbench pid=1751474196
+$ cat fault-driver-supervisor.pid
+1751461911
+$ test -e /dev/i2c1
+$ rm -f fault-gpio-baseline-supervisor.pid fault-gpio-baseline.pid fault-gpio-baseline.status
+$ sh -c 'sh -c '"'"'./test_fault output-baseline >fault-gpio-baseline.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-baseline.pid; wait "$child"; echo $? >fault-gpio-baseline.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-baseline-supervisor.pid; echo "$supervisor"'
+1752420376
+Launch test_fault: elapsed_s=0.932384 limit_s=5
+$ cat fault-gpio-baseline-supervisor.pid
+1752420376
+$ cat fault-gpio-baseline.pid
+1752432662
+$ test -s fault-gpio-baseline.pid
+$ cat fault-gpio-baseline.pid
+1752432662
+Started test_fault pid=1752432662
+$ cat fault-gpio-baseline-supervisor.pid
+1752420376
+$ sh -c 'test -s fault-gpio-baseline.status && cat fault-gpio-baseline.status fault-gpio-baseline.log'
+0
+TAP version 13
+ok 1 - open GPIO message endpoint
+ok 2 - select GPIO16 output
+ok 3 - baseline writes GPIO16 LOW
+ok 4 - baseline client reads LOW
+ok 5 - close GPIO client
+1..5
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-baseline 5/5 TAP checks
+FAULT scope=1 resource=16 address=0 kind=2 lower_ns=375538491393008 upper_ns=375538493540000
+$ rm -f fault-gpio-stuck-supervisor.pid fault-gpio-stuck.pid fault-gpio-stuck.status
+$ sh -c 'sh -c '"'"'./test_fault output-stuck >fault-gpio-stuck.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-stuck.pid; wait "$child"; echo $? >fault-gpio-stuck.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-stuck-supervisor.pid; echo "$supervisor"'
+1753710616
+Launch test_fault: elapsed_s=0.752332 limit_s=5
+$ cat fault-gpio-stuck-supervisor.pid
+1753710616
+$ cat fault-gpio-stuck.pid
+1753722902
+$ test -s fault-gpio-stuck.pid
+$ cat fault-gpio-stuck.pid
+1753722902
+Started test_fault pid=1753722902
+$ cat fault-gpio-stuck-supervisor.pid
+1753710616
+$ sh -c 'test -s fault-gpio-stuck.status && cat fault-gpio-stuck.status fault-gpio-stuck.log'
+0
+TAP version 13
+ok 1 - open GPIO message endpoint
+ok 2 - WRITE under STUCK_HIGH succeeds
+ok 3 - client READ stays HIGH for writes HIGH, HIGH, LOW
+ok 4 - WRITE under STUCK_HIGH succeeds
+ok 5 - client READ stays HIGH for writes HIGH, HIGH, LOW
+ok 6 - WRITE under STUCK_HIGH succeeds
+ok 7 - client READ stays HIGH for writes HIGH, HIGH, LOW
+ok 8 - close GPIO client
+1..8
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-stuck 8/8 TAP checks
+PASS: test LINK peer negotiated FAULT; first STUCK_HIGH applied to client READ and GPIO_OUT
+PASS: every WRITE under STUCK_HIGH emits effective HIGH GPIO_OUT (including repeated writes)
+FAULT scope=1 resource=16 address=0 kind=0 lower_ns=375546982503008 upper_ns=375546984920000
+$ rm -f fault-gpio-clear-supervisor.pid fault-gpio-clear.pid fault-gpio-clear.status
+$ sh -c 'sh -c '"'"'./test_fault output-clear >fault-gpio-clear.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-clear.pid; wait "$child"; echo $? >fault-gpio-clear.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-clear-supervisor.pid; echo "$supervisor"'
+1754984472
+Launch test_fault: elapsed_s=0.799467 limit_s=5
+$ cat fault-gpio-clear-supervisor.pid
+1754984472
+$ cat fault-gpio-clear.pid
+1754996758
+$ test -s fault-gpio-clear.pid
+$ cat fault-gpio-clear.pid
+1754996758
+Started test_fault pid=1754996758
+$ cat fault-gpio-clear-supervisor.pid
+1754984472
+$ sh -c 'test -s fault-gpio-clear.status && cat fault-gpio-clear.status fault-gpio-clear.log'
+0
+TAP version 13
+ok 1 - open GPIO message endpoint
+ok 2 - CLEAR returns client READ to pre-fault LOW
+ok 3 - close GPIO client
+1..3
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-clear 3/3 TAP checks
+FAULT scope=1 resource=16 address=0 kind=1 lower_ns=375555643064000 upper_ns=375555695947008
+$ rm -f fault-gpio-latch-write-supervisor.pid fault-gpio-latch-write.pid fault-gpio-latch-write.status
+$ sh -c 'sh -c '"'"'./test_fault output-latch-write >fault-gpio-latch-write.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-latch-write.pid; wait "$child"; echo $? >fault-gpio-latch-write.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-latch-write-supervisor.pid; echo "$supervisor"'
+1756258328
+Launch test_fault: elapsed_s=0.748938 limit_s=5
+$ cat fault-gpio-latch-write-supervisor.pid
+1756258328
+$ cat fault-gpio-latch-write.pid
+1756270614
+$ test -s fault-gpio-latch-write.pid
+$ cat fault-gpio-latch-write.pid
+1756270614
+Started test_fault pid=1756270614
+$ cat fault-gpio-latch-write-supervisor.pid
+1756258328
+$ sh -c 'test -s fault-gpio-latch-write.status && cat fault-gpio-latch-write.status fault-gpio-latch-write.log'
+0
+TAP version 13
+ok 1 - open GPIO message endpoint
+ok 2 - STUCK_LOW equals pre-fault LOW
+ok 3 - write opposite HIGH latch under STUCK_LOW
+ok 4 - STUCK_LOW masks the new HIGH latch
+ok 5 - close GPIO client
+1..5
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-latch-write 5/5 TAP checks
+FAULT scope=1 resource=16 address=0 kind=0 lower_ns=375563917105008 upper_ns=375563970629008
+$ rm -f fault-gpio-latch-clear-supervisor.pid fault-gpio-latch-clear.pid fault-gpio-latch-clear.status
+$ sh -c 'sh -c '"'"'./test_fault output-latch-clear >fault-gpio-latch-clear.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-latch-clear.pid; wait "$child"; echo $? >fault-gpio-latch-clear.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-latch-clear-supervisor.pid; echo "$supervisor"'
+1757528088
+Launch test_fault: elapsed_s=0.770005 limit_s=5
+$ cat fault-gpio-latch-clear-supervisor.pid
+1757528088
+$ cat fault-gpio-latch-clear.pid
+1757540374
+$ test -s fault-gpio-latch-clear.pid
+$ cat fault-gpio-latch-clear.pid
+1757540374
+Started test_fault pid=1757540374
+$ cat fault-gpio-latch-clear-supervisor.pid
+1757528088
+$ sh -c 'test -s fault-gpio-latch-clear.status && cat fault-gpio-latch-clear.status fault-gpio-latch-clear.log'
+0
+TAP version 13
+ok 1 - open GPIO message endpoint
+ok 2 - CLEAR reveals HIGH written under STUCK_LOW, opposite to pre-fault LOW
+ok 3 - close GPIO client
+1..3
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-latch-clear 3/3 TAP checks
+$ rm -f fault-gpio-retained-baseline-supervisor.pid fault-gpio-retained-baseline.pid fault-gpio-retained-baseline.status
+$ sh -c 'sh -c '"'"'./test_fault input-baseline >fault-gpio-retained-baseline.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-retained-baseline.pid; wait "$child"; echo $? >fault-gpio-retained-baseline.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-retained-baseline-supervisor.pid; echo "$supervisor"'
+1758810136
+Launch test_fault: elapsed_s=0.965732 limit_s=5
+$ cat fault-gpio-retained-baseline-supervisor.pid
+1758810136
+$ cat fault-gpio-retained-baseline.pid
+1758822422
+$ test -s fault-gpio-retained-baseline.pid
+$ cat fault-gpio-retained-baseline.pid
+1758822422
+Started test_fault pid=1758822422
+$ cat fault-gpio-retained-baseline-supervisor.pid
+1758810136
+$ sh -c 'test -s fault-gpio-retained-baseline.status && cat fault-gpio-retained-baseline.status fault-gpio-retained-baseline.log'
+0
+TAP version 13
+ok 1 - open GPIO retained-input endpoint
+ok 2 - select retained-input GPIO20
+ok 3 - retained-input baseline uses pull-UP
+ok 4 - pre-fault input READ is HIGH from pull-UP
+ok 5 - close retained-input client
+1..5
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-retained-baseline 5/5 TAP checks
+FAULT scope=1 resource=20 address=0 kind=2 lower_ns=375582933674000 upper_ns=375582935964000
+FAULT scope=1 resource=20 address=0 kind=0 lower_ns=375583042355008 upper_ns=375583045408000
+$ rm -f fault-gpio-retained-low-supervisor.pid fault-gpio-retained-low.pid fault-gpio-retained-low.status
+$ sh -c 'sh -c '"'"'./test_fault input-retained-low >fault-gpio-retained-low.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-retained-low.pid; wait "$child"; echo $? >fault-gpio-retained-low.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-retained-low-supervisor.pid; echo "$supervisor"'
+1760145432
+Launch test_fault: elapsed_s=0.963654 limit_s=5
+$ cat fault-gpio-retained-low-supervisor.pid
+1760145432
+$ cat fault-gpio-retained-low.pid
+1760157718
+$ test -s fault-gpio-retained-low.pid
+$ cat fault-gpio-retained-low.pid
+1760157718
+Started test_fault pid=1760157718
+$ cat fault-gpio-retained-low-supervisor.pid
+1760145432
+$ sh -c 'test -s fault-gpio-retained-low.status && cat fault-gpio-retained-low.status fault-gpio-retained-low.log'
+0
+TAP version 13
+ok 1 - open GPIO retained-input endpoint
+ok 2 - CLEAR applies retained LOW to client READ, opposite to pull-UP and previous HIGH
+ok 3 - close retained-input client
+1..3
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-retained-low 3/3 TAP checks
+$ rm -f fault-gpio-input-supervisor.pid fault-gpio-input.pid fault-gpio-input.status
+$ sh -c 'sh -c '"'"'./test_fault input >fault-gpio-input.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-gpio-input.pid; wait "$child"; echo $? >fault-gpio-input.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-gpio-input-supervisor.pid; echo "$supervisor"'
+1761476632
+Launch test_fault: elapsed_s=1.079686 limit_s=5
+$ cat fault-gpio-input-supervisor.pid
+1761476632
+$ cat fault-gpio-input.pid
+1761488913
+$ test -s fault-gpio-input.pid
+$ cat fault-gpio-input.pid
+1761488913
+Started test_fault pid=1761488913
+$ cat fault-gpio-input-supervisor.pid
+1761476632
+$ cat fault-gpio-input.log
+TAP version 13
+ok 1 - open GPIO event endpoint
+ok 2 - select GPIO20 input
+ok 3 - pull GPIO20 HIGH before FAULT
+ok 4 - baseline input READ is HIGH
+ok 5 - create secure pulse endpoint
+ok 6 - register client event_id 42
+ok 7 - subscribe both INPUT edges
+# READY: GPIO20 subscription installed
+FAULT scope=1 resource=20 address=0 kind=1 lower_ns=375601779274000 upper_ns=375601832594000
+$ cat fault-gpio-input.log
+TAP version 13
+ok 1 - open GPIO event endpoint
+ok 2 - select GPIO20 input
+ok 3 - pull GPIO20 HIGH before FAULT
+ok 4 - baseline input READ is HIGH
+ok 5 - create secure pulse endpoint
+ok 6 - register client event_id 42
+ok 7 - subscribe both INPUT edges
+# READY: GPIO20 subscription installed
+ok 8 - FAULT falling edge delivers registered event_id 42
+ok 9 - input client READ sees STUCK_LOW
+# STUCK: GPIO20 client observed LOW
+$ test -e fault-gpio-input.status
+FAULT scope=1 resource=20 address=0 kind=0 lower_ns=375603822857008 upper_ns=375603825430000
+$ sh -c 'test -s fault-gpio-input.status && cat fault-gpio-input.status fault-gpio-input.log'
+0
+TAP version 13
+ok 1 - open GPIO event endpoint
+ok 2 - select GPIO20 input
+ok 3 - pull GPIO20 HIGH before FAULT
+ok 4 - baseline input READ is HIGH
+ok 5 - create secure pulse endpoint
+ok 6 - register client event_id 42
+ok 7 - subscribe both INPUT edges
+# READY: GPIO20 subscription installed
+ok 8 - FAULT falling edge delivers registered event_id 42
+ok 9 - input client READ sees STUCK_LOW
+# STUCK: GPIO20 client observed LOW
+ok 10 - CLEAR rising edge delivers registered event_id 42
+ok 11 - client READ is HIGH after CLEAR rising edge
+ok 12 - close subscribed GPIO client
+1..12
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: gpio-input 12/12 TAP checks
+PASS: FAULT/CLEAR deliver event_id=42; retained GPIO_IN applied on CLEAR: {"event": "frame", "session": 1, "direction": "rx", "type": "NOTICE", "seq": 43, "t_ns": 375603823969008, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 41002}}
+$ rm -f fault-i2c-baseline-supervisor.pid fault-i2c-baseline.pid fault-i2c-baseline.status
+$ sh -c 'sh -c '"'"'./test_fault i2c-ok >fault-i2c-baseline.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-i2c-baseline.pid; wait "$child"; echo $? >fault-i2c-baseline.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-i2c-baseline-supervisor.pid; echo "$supervisor"'
+1763151896
+Launch test_fault: elapsed_s=0.987452 limit_s=5
+$ cat fault-i2c-baseline-supervisor.pid
+1763151896
+$ cat fault-i2c-baseline.pid
+1763164182
+$ test -s fault-i2c-baseline.pid
+$ cat fault-i2c-baseline.pid
+1763164182
+Started test_fault pid=1763164182
+$ cat fault-i2c-baseline-supervisor.pid
+1763151896
+$ sh -c 'test -s fault-i2c-baseline.status && cat fault-i2c-baseline.status fault-i2c-baseline.log'
+0
+TAP version 13
+ok 1 - open /dev/i2c1
+# I2C start_ns=375609761680000 end_ns=375609765200000 elapsed_ns=3520000 bound_ns=1500000000 core_deadline_ns=2000000000 status=0
+ok 2 - arm client IPC deadline
+ok 3 - baseline host response reaches /dev/i2c1 client
+ok 4 - close I2C client
+1..4
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: i2c-baseline 4/4 TAP checks
+FAULT scope=2 resource=1 address=68 kind=4 lower_ns=375618832050000 upper_ns=375618885479008
+$ rm -f fault-i2c-nak-supervisor.pid fault-i2c-nak.pid fault-i2c-nak.status
+$ sh -c 'sh -c '"'"'./test_fault i2c-error >fault-i2c-nak.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-i2c-nak.pid; wait "$child"; echo $? >fault-i2c-nak.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-i2c-nak-supervisor.pid; echo "$supervisor"'
+1764499480
+Launch test_fault: elapsed_s=0.976632 limit_s=5
+$ cat fault-i2c-nak-supervisor.pid
+1764499480
+$ cat fault-i2c-nak.pid
+1764511766
+$ test -s fault-i2c-nak.pid
+$ cat fault-i2c-nak.pid
+1764511766
+Started test_fault pid=1764511766
+$ cat fault-i2c-nak-supervisor.pid
+1764499480
+$ sh -c 'test -s fault-i2c-nak.status && cat fault-i2c-nak.status fault-i2c-nak.log'
+0
+TAP version 13
+ok 1 - open /dev/i2c1
+# I2C start_ns=375620834841008 end_ns=375620839539008 elapsed_ns=4698000 bound_ns=1500000000 core_deadline_ns=2000000000 status=5
+ok 2 - arm client IPC deadline
+ok 3 - I2C transfer returns an error to /dev/i2c1 client
+ok 4 - NAK total client blocking below 1.5 seconds excludes core deadline completion
+ok 5 - driver reports I2C_STATUS_NACK after failed transfer
+ok 6 - close I2C client
+1..6
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: i2c-nak 6/6 TAP checks
+# I2C start_ns=375620834841008 end_ns=375620839539008 elapsed_ns=4698000 bound_ns=1500000000 core_deadline_ns=2000000000 status=5
+FAULT scope=2 resource=1 address=68 kind=0 lower_ns=375629787344000 upper_ns=375629840103008
+$ rm -f fault-i2c-clear-supervisor.pid fault-i2c-clear.pid fault-i2c-clear.status
+$ sh -c 'sh -c '"'"'./test_fault i2c-ok >fault-i2c-clear.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-i2c-clear.pid; wait "$child"; echo $? >fault-i2c-clear.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-i2c-clear-supervisor.pid; echo "$supervisor"'
+1765834776
+Launch test_fault: elapsed_s=0.981952 limit_s=5
+$ cat fault-i2c-clear-supervisor.pid
+1765834776
+$ cat fault-i2c-clear.pid
+1765847062
+$ test -s fault-i2c-clear.pid
+$ cat fault-i2c-clear.pid
+1765847062
+Started test_fault pid=1765847062
+$ cat fault-i2c-clear-supervisor.pid
+1765834776
+$ sh -c 'test -s fault-i2c-clear.status && cat fault-i2c-clear.status fault-i2c-clear.log'
+0
+TAP version 13
+ok 1 - open /dev/i2c1
+# I2C start_ns=375631793855008 end_ns=375631796067008 elapsed_ns=2212000 bound_ns=1500000000 core_deadline_ns=2000000000 status=0
+ok 2 - arm client IPC deadline
+ok 3 - baseline host response reaches /dev/i2c1 client
+ok 4 - close I2C client
+1..4
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: i2c-clear 4/4 TAP checks
+PASS: local NAK has no I2C_XFER_REQ/timeout NOTICE; same-address baseline and CLEAR both reach host
+$ rm -f fault-i2c-disconnect-supervisor.pid fault-i2c-disconnect.pid fault-i2c-disconnect.status
+$ sh -c 'sh -c '"'"'./test_fault i2c-disconnect >fault-i2c-disconnect.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-i2c-disconnect.pid; wait "$child"; echo $? >fault-i2c-disconnect.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-i2c-disconnect-supervisor.pid; echo "$supervisor"'
+1767165976
+Launch test_fault: elapsed_s=0.994167 limit_s=5
+$ sh -c 'test -s fault-i2c-disconnect.status && cat fault-i2c-disconnect.status fault-i2c-disconnect.log'
+0
+TAP version 13
+ok 1 - open /dev/i2c1
+# I2C start_ns=375642485222000 end_ns=375642545653008 elapsed_ns=60431008 bound_ns=1500000000 core_deadline_ns=2000000000 status=5
+ok 2 - arm client IPC deadline
+ok 3 - I2C transfer returns an error to /dev/i2c1 client
+ok 4 - DISCONNECT total client blocking below 1.5 seconds excludes core deadline completion
+ok 5 - driver reports I2C_STATUS_NACK after failed transfer
+ok 6 - close I2C client
+1..6
+PASS: i2c-disconnect 6/6 TAP checks
+DISCONNECT_TX_AT_CLIENT_EXIT end_ns=375642545653008 frames=[{"event": "frame", "session": 1, "direction": "tx", "type": "TIME_SYNC", "seq": 60027, "t_ns": 0, "fields": {"mode": 0, "host_ns": 1210968675763291}}, {"event": "frame", "session": 1, "direction": "tx", "type": "FAULT", "seq": 60028, "t_ns": 0, "fields": {"scope": 2, "resource": 1, "address": 68, "kind": 3}}]
+PASS: DISCONNECT TX lower TIME_SYNC then FAULT; no host frame before confirmed client exit
+FAULT scope=2 resource=1 address=68 kind=3 lower_ns=375642539534000 upper_ns=375643509704000
+$ cat fault-i2c-disconnect-supervisor.pid
+1767165976
+$ cat fault-i2c-disconnect.pid
+1767178262
+$ test -s fault-i2c-disconnect.pid
+$ cat fault-i2c-disconnect.pid
+1767178262
+Started test_fault pid=1767178262
+$ cat fault-i2c-disconnect-supervisor.pid
+1767165976
+DISCONNECT client_blocking_ns=60431008 reaction_upper_ns=6119008 lower_ns=375642539534000 upper_ns=375643509704000
+PASS: DISCONNECT interrupts pending /dev/i2c1 request wire_seq=46 lower_ns=375642539534000 upper_ns=375643509704000
+# I2C start_ns=375642485222000 end_ns=375642545653008 elapsed_ns=60431008 bound_ns=1500000000 core_deadline_ns=2000000000 status=5
+$ cat fault-daemon.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18962
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=4 type=6 seq=46 continuing
+FAULT scope=2 resource=1 address=68 kind=0 lower_ns=375649277689008 upper_ns=375649330821008
+$ rm -f fault-i2c-recovered-supervisor.pid fault-i2c-recovered.pid fault-i2c-recovered.status
+$ sh -c 'sh -c '"'"'./test_fault i2c-ok >fault-i2c-recovered.log 2>&1 < /dev/null & child=$!; echo "$child" >fault-i2c-recovered.pid; wait "$child"; echo $? >fault-i2c-recovered.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >fault-i2c-recovered-supervisor.pid; echo "$supervisor"'
+1768271896
+Launch test_fault: elapsed_s=0.965527 limit_s=5
+$ cat fault-i2c-recovered-supervisor.pid
+1768271896
+$ cat fault-i2c-recovered.pid
+1768284182
+$ test -s fault-i2c-recovered.pid
+$ cat fault-i2c-recovered.pid
+1768284182
+Started test_fault pid=1768284182
+$ cat fault-i2c-recovered-supervisor.pid
+1768271896
+$ sh -c 'test -s fault-i2c-recovered.status && cat fault-i2c-recovered.status fault-i2c-recovered.log'
+0
+TAP version 13
+ok 1 - open /dev/i2c1
+# I2C start_ns=375651334379008 end_ns=375651336166000 elapsed_ns=1786992 bound_ns=1500000000 core_deadline_ns=2000000000 status=0
+ok 2 - arm client IPC deadline
+ok 3 - baseline host response reaches /dev/i2c1 client
+ok 4 - close I2C client
+1..4
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+PASS: i2c-recovered 4/4 TAP checks
+$ true
+$ kill -0 1750646803
+$ kill -0 1751474196
+$ cat fault-daemon.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18962
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=4 type=6 seq=46 continuing
+$ cat fault-driver.log
+TB_I2C_RPC_FAILED status=-1 errno=6
+TB_I2C_RPC_FAILED status=-1 errno=6
+$ kill -0 1768284182
+/data/home/root/twinbench/run.sh[2]: kill: 1768284182: No such process
+$ kill -0 1768284182
+/data/home/root/twinbench/run.sh[2]: kill: 1768284182: No such process
+$ kill -0 1768271896
+/data/home/root/twinbench/run.sh[2]: kill: 1768271896: No such process
+$ kill -0 1768271896
+/data/home/root/twinbench/run.sh[2]: kill: 1768271896: No such process
+$ kill -0 1767178262
+/data/home/root/twinbench/run.sh[2]: kill: 1767178262: No such process
+$ kill -0 1767178262
+/data/home/root/twinbench/run.sh[2]: kill: 1767178262: No such process
+$ kill -0 1767165976
+/data/home/root/twinbench/run.sh[2]: kill: 1767165976: No such process
+$ kill -0 1767165976
+/data/home/root/twinbench/run.sh[2]: kill: 1767165976: No such process
+$ kill -0 1765847062
+/data/home/root/twinbench/run.sh[2]: kill: 1765847062: No such process
+$ kill -0 1765847062
+/data/home/root/twinbench/run.sh[2]: kill: 1765847062: No such process
+$ kill -0 1765834776
+/data/home/root/twinbench/run.sh[2]: kill: 1765834776: No such process
+$ kill -0 1765834776
+/data/home/root/twinbench/run.sh[2]: kill: 1765834776: No such process
+$ kill -0 1764511766
+/data/home/root/twinbench/run.sh[2]: kill: 1764511766: No such process
+$ kill -0 1764511766
+/data/home/root/twinbench/run.sh[2]: kill: 1764511766: No such process
+$ kill -0 1764499480
+/data/home/root/twinbench/run.sh[2]: kill: 1764499480: No such process
+$ kill -0 1764499480
+/data/home/root/twinbench/run.sh[2]: kill: 1764499480: No such process
+$ kill -0 1763164182
+/data/home/root/twinbench/run.sh[2]: kill: 1763164182: No such process
+$ kill -0 1763164182
+/data/home/root/twinbench/run.sh[2]: kill: 1763164182: No such process
+$ kill -0 1763151896
+/data/home/root/twinbench/run.sh[2]: kill: 1763151896: No such process
+$ kill -0 1763151896
+/data/home/root/twinbench/run.sh[2]: kill: 1763151896: No such process
+$ kill -0 1761488913
+/data/home/root/twinbench/run.sh[2]: kill: 1761488913: No such process
+$ kill -0 1761488913
+/data/home/root/twinbench/run.sh[2]: kill: 1761488913: No such process
+$ kill -0 1761476632
+/data/home/root/twinbench/run.sh[2]: kill: 1761476632: No such process
+$ kill -0 1761476632
+/data/home/root/twinbench/run.sh[2]: kill: 1761476632: No such process
+$ kill -0 1760157718
+/data/home/root/twinbench/run.sh[2]: kill: 1760157718: No such process
+$ kill -0 1760157718
+/data/home/root/twinbench/run.sh[2]: kill: 1760157718: No such process
+$ kill -0 1760145432
+/data/home/root/twinbench/run.sh[2]: kill: 1760145432: No such process
+$ kill -0 1760145432
+/data/home/root/twinbench/run.sh[2]: kill: 1760145432: No such process
+$ kill -0 1758822422
+/data/home/root/twinbench/run.sh[2]: kill: 1758822422: No such process
+$ kill -0 1758822422
+/data/home/root/twinbench/run.sh[2]: kill: 1758822422: No such process
+$ kill -0 1758810136
+/data/home/root/twinbench/run.sh[2]: kill: 1758810136: No such process
+$ kill -0 1758810136
+/data/home/root/twinbench/run.sh[2]: kill: 1758810136: No such process
+$ kill -0 1757540374
+/data/home/root/twinbench/run.sh[2]: kill: 1757540374: No such process
+$ kill -0 1757540374
+/data/home/root/twinbench/run.sh[2]: kill: 1757540374: No such process
+$ kill -0 1757528088
+/data/home/root/twinbench/run.sh[2]: kill: 1757528088: No such process
+$ kill -0 1757528088
+/data/home/root/twinbench/run.sh[2]: kill: 1757528088: No such process
+$ kill -0 1756270614
+/data/home/root/twinbench/run.sh[2]: kill: 1756270614: No such process
+$ kill -0 1756270614
+/data/home/root/twinbench/run.sh[2]: kill: 1756270614: No such process
+$ kill -0 1756258328
+/data/home/root/twinbench/run.sh[2]: kill: 1756258328: No such process
+$ kill -0 1756258328
+/data/home/root/twinbench/run.sh[2]: kill: 1756258328: No such process
+$ kill -0 1754996758
+/data/home/root/twinbench/run.sh[2]: kill: 1754996758: No such process
+$ kill -0 1754996758
+/data/home/root/twinbench/run.sh[2]: kill: 1754996758: No such process
+$ kill -0 1754984472
+/data/home/root/twinbench/run.sh[2]: kill: 1754984472: No such process
+$ kill -0 1754984472
+/data/home/root/twinbench/run.sh[2]: kill: 1754984472: No such process
+$ kill -0 1753722902
+/data/home/root/twinbench/run.sh[2]: kill: 1753722902: No such process
+$ kill -0 1753722902
+/data/home/root/twinbench/run.sh[2]: kill: 1753722902: No such process
+$ kill -0 1753710616
+/data/home/root/twinbench/run.sh[2]: kill: 1753710616: No such process
+$ kill -0 1753710616
+/data/home/root/twinbench/run.sh[2]: kill: 1753710616: No such process
+$ kill -0 1752432662
+/data/home/root/twinbench/run.sh[2]: kill: 1752432662: No such process
+$ kill -0 1752432662
+/data/home/root/twinbench/run.sh[2]: kill: 1752432662: No such process
+$ kill -0 1752420376
+/data/home/root/twinbench/run.sh[2]: kill: 1752420376: No such process
+$ kill -0 1752420376
+/data/home/root/twinbench/run.sh[2]: kill: 1752420376: No such process
+$ kill -0 1751474196
+$ kill 1751474196
+$ kill -0 1751474196
+/data/home/root/twinbench/run.sh[2]: kill: 1751474196: No such process
+$ kill -0 1751461911
+/data/home/root/twinbench/run.sh[2]: kill: 1751461911: No such process
+$ kill -0 1751461911
+/data/home/root/twinbench/run.sh[2]: kill: 1751461911: No such process
+$ kill -0 1750646803
+$ kill 1750646803
+$ kill -0 1750646803
+/data/home/root/twinbench/run.sh[2]: kill: 1750646803: No such process
+$ kill -0 1750634517
+/data/home/root/twinbench/run.sh[2]: kill: 1750634517: No such process
+$ kill -0 1750634517
+/data/home/root/twinbench/run.sh[2]: kill: 1750634517: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ sh -c 'rm -f fault-daemon-supervisor.pid fault-daemon.log fault-daemon.pid fault-daemon.status fault-driver-supervisor.pid fault-driver.log fault-driver.pid fault-driver.status fault-gpio-baseline-supervisor.pid fault-gpio-baseline.log fault-gpio-baseline.pid fault-gpio-baseline.status fault-gpio-clear-supervisor.pid fault-gpio-clear.log fault-gpio-clear.pid fault-gpio-clear.status fault-gpio-input-supervisor.pid fault-gpio-input.log fault-gpio-input.pid fault-gpio-input.status fault-gpio-latch-clear-supervisor.pid fault-gpio-latch-clear.log fault-gpio-latch-clear.pid fault-gpio-latch-clear.status fault-gpio-latch-write-supervisor.pid fault-gpio-latch-write.log fault-gpio-latch-write.pid fault-gpio-latch-write.status fault-gpio-retained-baseline-supervisor.pid fault-gpio-retained-baseline.log fault-gpio-retained-baseline.pid fault-gpio-retained-baseline.status fault-gpio-retained-low-supervisor.pid fault-gpio-retained-low.log fault-gpio-retained-low.pid fault-gpio-retained-low.status fault-gpio-stuck-supervisor.pid fault-gpio-stuck.log fault-gpio-stuck.pid fault-gpio-stuck.status fault-i2c-baseline-supervisor.pid fault-i2c-baseline.log fault-i2c-baseline.pid fault-i2c-baseline.status fault-i2c-clear-supervisor.pid fault-i2c-clear.log fault-i2c-clear.pid fault-i2c-clear.status fault-i2c-disconnect-supervisor.pid fault-i2c-disconnect.log fault-i2c-disconnect.pid fault-i2c-disconnect.status fault-i2c-nak-supervisor.pid fault-i2c-nak.log fault-i2c-nak.pid fault-i2c-nak.status fault-i2c-recovered-supervisor.pid fault-i2c-recovered.log fault-i2c-recovered.pid fault-i2c-recovered.status i2c-twinbench run.sh test_fault twinbenchd || exit 1; for file in fault-daemon-supervisor.pid fault-daemon.log fault-daemon.pid fault-daemon.status fault-driver-supervisor.pid fault-driver.log fault-driver.pid fault-driver.status fault-gpio-baseline-supervisor.pid fault-gpio-baseline.log fault-gpio-baseline.pid fault-gpio-baseline.status fault-gpio-clear-supervisor.pid fault-gpio-clear.log fault-gpio-clear.pid fault-gpio-clear.status fault-gpio-input-supervisor.pid fault-gpio-input.log fault-gpio-input.pid fault-gpio-input.status fault-gpio-latch-clear-supervisor.pid fault-gpio-latch-clear.log fault-gpio-latch-clear.pid fault-gpio-latch-clear.status fault-gpio-latch-write-supervisor.pid fault-gpio-latch-write.log fault-gpio-latch-write.pid fault-gpio-latch-write.status fault-gpio-retained-baseline-supervisor.pid fault-gpio-retained-baseline.log fault-gpio-retained-baseline.pid fault-gpio-retained-baseline.status fault-gpio-retained-low-supervisor.pid fault-gpio-retained-low.log fault-gpio-retained-low.pid fault-gpio-retained-low.status fault-gpio-stuck-supervisor.pid fault-gpio-stuck.log fault-gpio-stuck.pid fault-gpio-stuck.status fault-i2c-baseline-supervisor.pid fault-i2c-baseline.log fault-i2c-baseline.pid fault-i2c-baseline.status fault-i2c-clear-supervisor.pid fault-i2c-clear.log fault-i2c-clear.pid fault-i2c-clear.status fault-i2c-disconnect-supervisor.pid fault-i2c-disconnect.log fault-i2c-disconnect.pid fault-i2c-disconnect.status fault-i2c-nak-supervisor.pid fault-i2c-nak.log fault-i2c-nak.pid fault-i2c-nak.status fault-i2c-recovered-supervisor.pid fault-i2c-recovered.log fault-i2c-recovered.pid fault-i2c-recovered.status i2c-twinbench run.sh test_fault twinbenchd; do test ! -e "$file" || exit 1; done'
+Cleanup PASS: own PIDs exited; exact owned files removed; /dev/gpio and /dev/i2c1 absent
+PASS: live checks completed

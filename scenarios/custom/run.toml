@@ -1,0 +1,32 @@
+name = "Custom light sensor"
+target = "twin"
+
+[[devices]]
+name = "light"
+kind = "custom"
+model = "light:LightSensor"
+bus = 1
+address = 35
+params = { illuminance_lux = 450.0 }
+
+[[steps]]
+name = "Begin measurement"
+kind = "twin"
+command = "I2C_SEND 1 35 1 1000000000 10"
+
+[[steps]]
+name = "Read light"
+kind = "twin"
+command = "I2C_RECV 1 35 1 1000000000 2"
+
+[[steps]]
+name = "Observe reading"
+kind = "wait"
+deadline_ms = 1000
+condition = { kind = "i2c", bus = 1, address = 35, read_len = 2, status = "ok" }
+
+[[checks]]
+name = "Configured light measured"
+kind = "eventually"
+condition = { kind = "display", device = "light", field = "illuminance_lux", op = "eq", value = 450.0 }
+after = "Read light"

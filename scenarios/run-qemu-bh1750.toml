@@ -1,0 +1,38 @@
+# Scoped compatibility assertions; all conditions use target timestamps.
+name = "QEMU matrix light-sensor-bh-1750"
+target = "qemu"
+[program]
+sample = "light-sensor-bh-1750"
+i2c = true
+
+[[devices]]
+name = "light"
+kind = "bh1750"
+bus = 1
+address = 35
+illuminance_lux = 100.0
+
+[[steps]]
+name = "First measurement"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 35, read_len = 2, status = "ok" }
+
+[[steps]]
+name = "Host light changes"
+kind = "set"
+device = "light"
+field = "illuminance_lux"
+value = 450.0
+
+[[steps]]
+name = "Changed light measured"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 35, read_len = 2, status = "ok" }
+
+[[checks]]
+name = "Light model reads new setting"
+kind = "eventually"
+condition = { kind = "display", device = "light", field = "illuminance_lux", op = "eq", value = 450.0, tolerance = 0.84 }
+after = "Changed light measured"

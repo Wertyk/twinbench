@@ -1,0 +1,51 @@
+# Official led-button in QEMU TCG. Ready means ADD_EVENT preceded LED OUTPUT.
+# 1 s is a generous target-time response bound for this virtual configuration.
+name = "QEMU led-button press"
+target = "qemu"
+[program]
+sample = "led-button"
+i2c = false
+[[devices]]
+name = "button"
+kind = "button"
+pin = 20
+contact_level = 0
+[[devices]]
+name = "led"
+kind = "led"
+pin = 16
+[[steps]]
+name = "Button configured"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "gpio", pin = 20, select = "input", pull = "up" }
+[[steps]]
+name = "Sample subscribed and LED configured"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "gpio", pin = 16, select = "output", level = "low" }
+[[steps]]
+name = "Press button"
+kind = "press"
+device = "button"
+[[steps]]
+name = "Applied press"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "notice", notice = "input_applied", pin = 20, level = "low" }
+[[steps]]
+name = "Cover response bound"
+kind = "observe"
+duration_ms = 1500
+[[checks]]
+name = "Applied press must exist"
+kind = "eventually"
+after = "Press button"
+condition = { kind = "notice", notice = "input_applied", pin = 20, level = "low" }
+[[checks]]
+name = "LED follows INPUT_APPLIED"
+kind = "within"
+after = "Press button"
+within_ms = 1000
+trigger = { kind = "notice", notice = "input_applied", pin = 20, level = "low" }
+condition = { kind = "gpio", pin = 16, select = "output", level = "high" }

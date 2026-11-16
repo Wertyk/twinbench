@@ -1,0 +1,7 @@
+
+[[devices]]
+name = "encoder"
+kind = "rotary_encoder"
+a = 17
+b = 18
+button = 27

@@ -1,0 +1,1753 @@
+$ uv run python -m target.tests.ontarget.run_matrix --vm-status-file vm-status.txt --report-dir matrix-out
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec sh -c 'set -eu
+probe_dir=$(mktemp -d /tmp/twinbench-compiler.XXXXXX)
+trap '"'"'rm -rf "$probe_dir"'"'"' EXIT
+printf '"'"'int main(void) { return 0; }\n'"'"' > "$probe_dir/probe.c"
+qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -c -o "$probe_dir/p.o" "$probe_dir/probe.c"
+qcc -Vgcc_ntoaarch64le -o "$probe_dir/probe" "$probe_dir/p.o"
+test -s "$probe_dir/probe"
+echo COMPILER_PROBE_OK
+'
+COMPILER_PROBE_OK
+COMPILER_PROBE_OK target=gcc_ntoaarch64le profile=debug compile_and_link=yes
+$ tools/qnx-build.sh
+ninja: no work to do.
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/led-blink/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/led-blink/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/led-blink.d,-MT,build/aarch64le-debug/src/led-blink.o -o build/aarch64le-debug/src/led-blink.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin -fPIC  src/led-blink.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/led-blink   build/aarch64le-debug/src/led-blink.o  -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/led-blink/c'
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/build/aarch64le-debug/led-blink 9c6e0e3404e0bb8caf37a2d1d3afdc785a7c79e7c99fb74c3b2e23cda8c5f305
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-blink.toml --port 0 --timeout 90 --guest-command matrix-out/led-blink/access --junit matrix-out/led-blink/junit.xml --html matrix-out/led-blink/report.html
+RUN_STARTED name="QEMU matrix led-blink" target=qemu port=63430
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=3.026517 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.093477 limit_s=10.0
+t_ns=418071188241008 STEP verdict=PASS name="LED lights" reason=Expected observation found
+t_ns=418071691771008 STEP verdict=PASS name="LED goes dark again" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=467095578
+TARGET_STOPPED target=qemu pid=467091478
+TARGET_STOPPED target=qemu pid=466919447
+TARGET_STOPPED target=qemu pid=466911253
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418071188241008 CHECK verdict=PASS name="Model LED lights" reason=Expected observation found
+t_ns=418071691771008 CHECK verdict=PASS name="Model LED goes dark" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix led-blink" reason=Check 'Model LED goes dark' at target t_ns=418071691771008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX led-blink GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=9c6e0e3404e0bb8caf37a2d1d3afdc785a7c79e7c99fb74c3b2e23cda8c5f305
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/led-button/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/led-button/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/led-button.d,-MT,build/aarch64le-debug/src/led-button.o -o build/aarch64le-debug/src/led-button.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/led-button.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/led-button   build/aarch64le-debug/src/led-button.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/led-button/c'
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/build/aarch64le-debug/led-button da50a37420db870878046b55caae33b8b9840b2a9478f870779a6560ee84d4bc
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml --port 0 --timeout 90 --guest-command matrix-out/led-button/access --junit matrix-out/led-button/junit.xml --html matrix-out/led-button/report.html
+RUN_STARTED name="QEMU led-button press" target=qemu port=63553
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.103841 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.906231 limit_s=10.0
+t_ns=418081211495999 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=418081211495999 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=418081215815999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=418081213822000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=418082715815999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=468226073
+TARGET_STOPPED target=qemu pid=468217878
+TARGET_STOPPED target=qemu pid=467968023
+TARGET_STOPPED target=qemu pid=467959829
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418081213822000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=418081213822000 CHECK verdict=PASS name="LED follows INPUT_APPLIED" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="QEMU led-button press" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=418081213822000: Every observed trigger has a response within its window
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX led-button GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=da50a37420db870878046b55caae33b8b9840b2a9478f870779a6560ee84d4bc
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/pir-sensor/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/pir-sensor/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/pir-sensor.d,-MT,build/aarch64le-debug/src/pir-sensor.o -o build/aarch64le-debug/src/pir-sensor.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin -fPIC  src/pir-sensor.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+echo src/pir-sensor.c  
+src/pir-sensor.c
+echo build/aarch64le-debug/src/pir-sensor.o
+build/aarch64le-debug/src/pir-sensor.o
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/pir-sensor   build/aarch64le-debug/src/pir-sensor.o  -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/pir-sensor/c'
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/build/aarch64le-debug/pir-sensor f158339d8540d41aaa639b9c3f3272260ed544a281595b80f6639c70c892a5e4
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-pir.toml --port 0 --timeout 90 --guest-command matrix-out/pir-sensor/access --junit matrix-out/pir-sensor/junit.xml --html matrix-out/pir-sensor/report.html
+RUN_STARTED name="QEMU matrix pir-sensor" target=qemu port=63587
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.138870 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.027881 limit_s=10.0
+t_ns=418092306345999 STEP verdict=PASS name="Program configures output" reason=Expected observation found
+t_ns=418092311049999 STEP verdict=PASS name="Motion" reason=Action acknowledged by shell
+t_ns=418092380914000 STEP verdict=PASS name="Motion lights LED" reason=Expected observation found
+t_ns=418096380914000 STEP verdict=PASS name="Cover PIR hold" reason=Target observation interval covered
+t_ns=418096380914000 STEP verdict=PASS name="LED off after hold" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=469397529
+TARGET_STOPPED target=qemu pid=469389334
+TARGET_STOPPED target=qemu pid=469221399
+TARGET_STOPPED target=qemu pid=469213205
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT Motion Detected!!!
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT No Motion
+PROGRAM_OUTPUT Exiting ...
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418092307573008 CHECK verdict=PASS name="Model detects motion" reason=Expected observation found
+t_ns=418092380914000 CHECK verdict=PASS name="Model LED lights on motion" reason=Expected observation found
+t_ns=418096380914000 CHECK verdict=PASS name="Model LED clears" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix pir-sensor" reason=Check 'Model LED clears' at target t_ns=418096380914000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX pir-sensor GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=f158339d8540d41aaa639b9c3f3272260ed544a281595b80f6639c70c892a5e4
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/servo/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/servo/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/servo.d,-MT,build/aarch64le-debug/src/servo.o -o build/aarch64le-debug/src/servo.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/servo.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/servo   build/aarch64le-debug/src/servo.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/servo/c'
+sha256 third_party/qnx/rpi-hw-samples/servo/c/build/aarch64le-debug/servo 6ca7ee7316ef13f6c3b1f58b74be7ca9d193fba3c0ce90905605b09067b0c93e
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-servo.toml --port 0 --timeout 90 --guest-command matrix-out/servo/access --junit matrix-out/servo/junit.xml --html matrix-out/servo/report.html
+RUN_STARTED name="QEMU matrix servo" target=qemu port=63676
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.054972 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.898115 limit_s=10.0
+t_ns=418106473007999 STEP verdict=PASS name="PWM configured" reason=Expected observation found
+t_ns=418115491056000 STEP verdict=PASS name="High angle" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=471183385
+TARGET_STOPPED target=qemu pid=471175190
+TARGET_STOPPED target=qemu pid=471007255
+TARGET_STOPPED target=qemu pid=470999061
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418106447481008 CHECK verdict=PASS name="SG90 low command" reason=Expected observation found
+t_ns=418115491056000 CHECK verdict=PASS name="SG90 high command" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix servo" reason=Check 'SG90 high command' at target t_ns=418115491056000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX servo GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=6ca7ee7316ef13f6c3b1f58b74be7ca9d193fba3c0ce90905605b09067b0c93e
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/motor-controller/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/motor-controller/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/drv8833-motor-driver.d,-MT,build/aarch64le-debug/src/drv8833-motor-driver.o -o build/aarch64le-debug/src/drv8833-motor-driver.o -Wall -fmessage-length=0 -g -O0 -fno-builtin -I../../common/system/gpio/ -I../../common/rpi_gpio/public src/drv8833-motor-driver.c
+make -C ../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/drv8833-motor-driver   build/aarch64le-debug/src/drv8833-motor-driver.o  -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/motor-controller/c'
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/build/aarch64le-debug/drv8833-motor-driver 059101c9f51ae21001edf716ff85410c3dcc3a4873748689d394f5d182c0816f
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-motor.toml --port 0 --timeout 90 --guest-command matrix-out/motor-controller/access --junit matrix-out/motor-controller/junit.xml --html matrix-out/motor-controller/report.html
+RUN_STARTED name="QEMU matrix motor-controller" target=qemu port=63732
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.068347 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.983287 limit_s=10.0
+t_ns=418126843186000 STEP verdict=PASS name="Forward motion" reason=Expected observation found
+t_ns=418168884471008 STEP verdict=PASS name="Reverse motion" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=472756249
+TARGET_STOPPED target=qemu pid=472748054
+TARGET_STOPPED target=qemu pid=472571927
+TARGET_STOPPED target=qemu pid=472563733
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418126843186000 CHECK verdict=PASS name="Right forward" reason=Expected observation found
+t_ns=418126843186000 CHECK verdict=PASS name="Left forward" reason=Expected observation found
+t_ns=418168884471008 CHECK verdict=PASS name="Right reverse" reason=Expected observation found
+t_ns=418168884471008 CHECK verdict=PASS name="Left reverse" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix motor-controller" reason=Check 'Left reverse' at target t_ns=418168884471008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX motor-controller GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=059101c9f51ae21001edf716ff85410c3dcc3a4873748689d394f5d182c0816f
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/Ultrasonic.d,-MT,build/aarch64le-debug/src/Ultrasonic.o -o build/aarch64le-debug/src/Ultrasonic.o -I../../common/system/gpio -I../../common/rpi_gpio/public/ -Wall -fmessage-length=0 -g -O0 -fno-builtin -I../../common/system/gpio -I../../common/rpi_gpio/public/  src/Ultrasonic.c
+make -C ../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/Ultrasonic   build/aarch64le-debug/src/Ultrasonic.o  -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c'
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/build/aarch64le-debug/Ultrasonic 88b0ea894efa279ee4db87f1c062b7008517a8788cb695f50ffd5ebb6b9836bd
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-hcsr04.toml --port 0 --timeout 90 --guest-command matrix-out/hc-sr04_ultrasonic_sensor/access --junit matrix-out/hc-sr04_ultrasonic_sensor/junit.xml --html matrix-out/hc-sr04_ultrasonic_sensor/report.html
+RUN_STARTED name="QEMU HC-SR04 distance changes" target=qemu port=64004
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.221850 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.944028 limit_s=10.0
+t_ns=418180363565008 STEP verdict=PASS name="Sample measures near echo" reason=Expected observation found
+t_ns=418180373837007 STEP verdict=PASS name="Far obstacle" reason=Action acknowledged by shell
+t_ns=418181373837007 STEP verdict=PASS name="Observe far echoes" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=476536857
+TARGET_STOPPED target=qemu pid=476528662
+TARGET_STOPPED target=qemu pid=476360727
+TARGET_STOPPED target=qemu pid=476352533
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 95.20 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.98 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.86 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.21 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 248.18 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 252.12 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 242.88 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.70 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 248.52 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.10 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 247.71 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.65 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.29 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 255.90 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 251.33 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 231.75 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 252.74 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 247.66 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 246.53 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 245.71 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.64 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.05 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.72 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.48 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.63 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.05 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 248.61 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.70 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 248.71 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 250.65 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 248.73 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.36 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.93 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.70 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.76 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Rising edge detected
+PROGRAM_OUTPUT Received one event, waiting for other ...
+PROGRAM_OUTPUT Falling edge detected
+PROGRAM_OUTPUT Distance: 249.52 cm
+PROGRAM_OUTPUT Sending trigger pulse...
+PROGRAM_OUTPUT Exiting ...
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418180363565008 CHECK verdict=PASS name="Near echo matches 1000 mm" reason=Expected observation found
+t_ns=418180489629008 CHECK verdict=PASS name="Far echo matches 2500 mm" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU HC-SR04 distance changes" reason=Check 'Far echo matches 2500 mm' at target t_ns=418180489629008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX hc-sr04_ultrasonic_sensor GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=88b0ea894efa279ee4db87f1c062b7008517a8788cb695f50ffd5ebb6b9836bd
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/7-segment-display/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/7-segment-display/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/7-segment-display.d,-MT,build/aarch64le-debug/src/7-segment-display.o -o build/aarch64le-debug/src/7-segment-display.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/7-segment-display.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/7-segment-display   build/aarch64le-debug/src/7-segment-display.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/7-segment-display/c'
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/build/aarch64le-debug/7-segment-display 6488cbd7040474ebc98318ac2eb9e917905ee72e89dc9c885d544b1fe85d0cb8
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-seven-segment.toml --port 0 --timeout 90 --guest-command matrix-out/7-segment-display/access --junit matrix-out/7-segment-display/junit.xml --html matrix-out/7-segment-display/report.html
+RUN_STARTED name="run-qemu-seven-segment" target=qemu port=64062
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.548426 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.399129 limit_s=10.0
+t_ns=418197046398000 STEP verdict=PASS name="Sign 0" reason=Expected observation found
+t_ns=418198059509008 STEP verdict=PASS name="Sign 1" reason=Expected observation found
+t_ns=418199060687008 STEP verdict=PASS name="Sign 2" reason=Expected observation found
+t_ns=418200065450000 STEP verdict=PASS name="Sign 3" reason=Expected observation found
+t_ns=418201071361008 STEP verdict=PASS name="Sign 4" reason=Expected observation found
+t_ns=418202074810000 STEP verdict=PASS name="Sign 5" reason=Expected observation found
+t_ns=418203074371008 STEP verdict=PASS name="Sign 6" reason=Expected observation found
+t_ns=418204077297008 STEP verdict=PASS name="Sign 7" reason=Expected observation found
+t_ns=418205086580000 STEP verdict=PASS name="Sign 8" reason=Expected observation found
+t_ns=418206088648000 STEP verdict=PASS name="Sign 9" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=479322137
+TARGET_STOPPED target=qemu pid=479313942
+TARGET_STOPPED target=qemu pid=479146007
+TARGET_STOPPED target=qemu pid=479137813
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418197046398000 CHECK verdict=PASS name="Digit 0 mask" reason=Expected observation found
+t_ns=418198059509008 CHECK verdict=PASS name="Digit 1 mask" reason=Expected observation found
+t_ns=418199060687008 CHECK verdict=PASS name="Digit 2 mask" reason=Expected observation found
+t_ns=418200065450000 CHECK verdict=PASS name="Digit 3 mask" reason=Expected observation found
+t_ns=418201071361008 CHECK verdict=PASS name="Digit 4 mask" reason=Expected observation found
+t_ns=418202074810000 CHECK verdict=PASS name="Digit 5 mask" reason=Expected observation found
+t_ns=418203074371008 CHECK verdict=PASS name="Digit 6 mask" reason=Expected observation found
+t_ns=418204077297008 CHECK verdict=PASS name="Digit 7 mask" reason=Expected observation found
+t_ns=418205086580000 CHECK verdict=PASS name="Digit 8 mask" reason=Expected observation found
+t_ns=418206088648000 CHECK verdict=PASS name="Digit 9 mask" reason=Expected observation found
+SCENARIO verdict=PASS name="run-qemu-seven-segment" reason=Check 'Digit 9 mask' at target t_ns=418206088648000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX 7-segment-display GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=6488cbd7040474ebc98318ac2eb9e917905ee72e89dc9c885d544b1fe85d0cb8
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/4-digit-7-segment-display.d,-MT,build/aarch64le-debug/src/4-digit-7-segment-display.o -o build/aarch64le-debug/src/4-digit-7-segment-display.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/4-digit-7-segment-display.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/4-digit-7-segment-display   build/aarch64le-debug/src/4-digit-7-segment-display.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c'
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/build/aarch64le-debug/4-digit-7-segment-display 6ff641572a7393a20ed1f112bb8ffe3b64557148c08404d97fead7a1aac2fc46
+MATRIX_GUEST_CLEAN checked_pids=0
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.154886 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.179016 limit_s=10.0
+MATRIX_EXCHANGE program=4-digit-7-segment-display matched=True frames=3754
+TARGET_STOPPED target=qemu pid=480878618
+TARGET_STOPPED target=qemu pid=480874518
+TARGET_STOPPED target=qemu pid=480706583
+TARGET_STOPPED target=qemu pid=480698389
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+MATRIX_GUEST_CLEAN checked_pids=4
+Recorded link exchange: 4-digit-7-segment-display/frames.jsonl
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX 4-digit-7-segment-display GPIO PARTIAL: Alive for 3 s; expected exchange observed; missing multiplexed four-digit seven-segment display model; sha256=6ff641572a7393a20ed1f112bb8ffe3b64557148c08404d97fead7a1aac2fc46
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+BUILD_PREPARATION eletromagnet-relay: Stock Makefile creates only the build root; eletromagnet-relay/c/Makefile:68
+$ tools/qnx-container.sh exec mkdir -p third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/build/aarch64le-debug/src
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/eletromagnet-relay/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/eletromagnet-relay/c'
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./src/eletromagnet-relay.d,-MT,build/aarch64le-debug/./src/eletromagnet-relay.o -o build/aarch64le-debug/./src/eletromagnet-relay.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  src/eletromagnet-relay.c
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/electromagnet-relay   build/aarch64le-debug/./src/eletromagnet-relay.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/eletromagnet-relay/c'
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/build/aarch64le-debug/electromagnet-relay 42dfcaa9f6fe9992fce50371dbb9ecf66ea25fc7234fe4f6eae43135a3c84fc7
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-relay.toml --port 0 --timeout 90 --guest-command matrix-out/eletromagnet-relay/access --junit matrix-out/eletromagnet-relay/junit.xml --html matrix-out/eletromagnet-relay/report.html
+RUN_STARTED name="run-qemu-relay" target=qemu port=64608
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.614777 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=2.371686 limit_s=10.0
+t_ns=418233065301999 STEP verdict=PASS name="Ready" reason=Expected observation found
+t_ns=418233065301999 STEP verdict=PASS name="Open initially" reason=Expected observation found
+t_ns=418233072009999 STEP verdict=PASS name="Press" reason=Action acknowledged by shell
+t_ns=418233072009999 STEP verdict=PASS name="Closed" reason=Expected observation found
+t_ns=418233322009999 STEP verdict=PASS name="Debounce interval" reason=Target observation interval covered
+t_ns=418233346127007 STEP verdict=PASS name="Release" reason=Action acknowledged by shell
+t_ns=418233346127007 STEP verdict=PASS name="Open again" reason=Expected observation found
+t_ns=418233366127007 STEP verdict=PASS name="Finish" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=482181145
+TARGET_STOPPED target=qemu pid=482172950
+TARGET_STOPPED target=qemu pid=482005015
+TARGET_STOPPED target=qemu pid=481996821
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418233069041008 CHECK verdict=PASS name="Contact closes" reason=Expected observation found
+t_ns=418233341212000 CHECK verdict=PASS name="Contact opens" reason=Expected observation found
+SCENARIO verdict=PASS name="run-qemu-relay" reason=Check 'Contact opens' at target t_ns=418233341212000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX eletromagnet-relay GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; Build preparation: mkdir -p build/aarch64le-debug/src before make (Stock Makefile creates only the build root; eletromagnet-relay/c/Makefile:68); sha256=42dfcaa9f6fe9992fce50371dbb9ecf66ea25fc7234fe4f6eae43135a3c84fc7
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/keypad-numeric/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/keypad-numeric/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/keypad-numeric.d,-MT,build/aarch64le-debug/src/keypad-numeric.o -o build/aarch64le-debug/src/keypad-numeric.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/keypad-numeric.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/keypad-numeric   build/aarch64le-debug/src/keypad-numeric.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/keypad-numeric/c'
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/build/aarch64le-debug/keypad-numeric cb5701fea45a0838b118a1c8f7ec96397b9986ac1cf49c7d58c59f2783079e53
+MATRIX_GUEST_CLEAN checked_pids=0
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.238433 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.096992 limit_s=10.0
+MATRIX_EXCHANGE program=keypad-numeric matched=True frames=128
+TARGET_STOPPED target=qemu pid=483266585
+TARGET_STOPPED target=qemu pid=483258390
+TARGET_STOPPED target=qemu pid=483086359
+TARGET_STOPPED target=qemu pid=483078165
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+MATRIX_GUEST_CLEAN checked_pids=4
+Recorded link exchange: keypad-numeric/frames.jsonl
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX keypad-numeric GPIO PARTIAL: Alive for 3 s; expected exchange observed; missing 4x4 matrix keypad model; sha256=cb5701fea45a0838b118a1c8f7ec96397b9986ac1cf49c7d58c59f2783079e53
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/led-rgb.d,-MT,build/aarch64le-debug/src/led-rgb.o -o build/aarch64le-debug/src/led-rgb.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/led-rgb.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/led-rgb   build/aarch64le-debug/src/led-rgb.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c'
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/build/aarch64le-debug/led-rgb 0e2781bbbecae4163fb5eb165411e52d6584abbd31cbc47265f5d20f43965e38
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-rgb-led.toml --port 0 --timeout 90 --guest-command matrix-out/led-rgb-4-wire/access --junit matrix-out/led-rgb-4-wire/junit.xml --html matrix-out/led-rgb-4-wire/report.html
+RUN_STARTED name="run-qemu-rgb-led" target=qemu port=64691
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.418919 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.235063 limit_s=10.0
+t_ns=418257295511007 STEP verdict=PASS name="Color black" reason=Expected observation found
+t_ns=418258271889008 STEP verdict=PASS name="Color red" reason=Expected observation found
+t_ns=418259275380000 STEP verdict=PASS name="Color green" reason=Expected observation found
+t_ns=418260280768000 STEP verdict=PASS name="Color blue" reason=Expected observation found
+t_ns=418261283072000 STEP verdict=PASS name="Color yellow" reason=Expected observation found
+t_ns=418262285504000 STEP verdict=PASS name="Color white" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=484593689
+TARGET_STOPPED target=qemu pid=484585494
+TARGET_STOPPED target=qemu pid=484413463
+TARGET_STOPPED target=qemu pid=484405269
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418257295511007 CHECK verdict=PASS name="Observed black" reason=Expected observation found
+t_ns=418258271889008 CHECK verdict=PASS name="Observed red" reason=Expected observation found
+t_ns=418259275380000 CHECK verdict=PASS name="Observed green" reason=Expected observation found
+t_ns=418260280768000 CHECK verdict=PASS name="Observed blue" reason=Expected observation found
+t_ns=418261283072000 CHECK verdict=PASS name="Observed yellow" reason=Expected observation found
+t_ns=418262285504000 CHECK verdict=PASS name="Observed white" reason=Expected observation found
+SCENARIO verdict=PASS name="run-qemu-rgb-led" reason=Check 'Observed white' at target t_ns=418262285504000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX led-rgb-4-wire GPIO PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=0e2781bbbecae4163fb5eb165411e52d6584abbd31cbc47265f5d20f43965e38
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/rotary-encoder/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/rotary-encoder/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/rotary-encoder.d,-MT,build/aarch64le-debug/src/rotary-encoder.o -o build/aarch64le-debug/src/rotary-encoder.o -I../../common/system/gpio -I../../common/rpi_gpio/public -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/rotary-encoder.c
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/rotary-encoder   build/aarch64le-debug/src/rotary-encoder.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/rotary-encoder/c'
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/build/aarch64le-debug/rotary-encoder 78002d2db5ee3698b810509dd5a628b97a6ef20b1f50d9523ac99f0c35f9f3c0
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-rotary-encoder.toml --port 0 --timeout 90 --guest-command matrix-out/rotary-encoder/access --junit matrix-out/rotary-encoder/junit.xml --html matrix-out/rotary-encoder/report.html
+RUN_STARTED name="run-qemu-rotary-encoder" target=qemu port=64742
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.389499 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=2.299254 limit_s=10.0
+t_ns=418274653849999 STEP verdict=PASS name="Pull 17" reason=Expected observation found
+t_ns=418274653849999 STEP verdict=PASS name="Pull 18" reason=Expected observation found
+t_ns=418274653849999 STEP verdict=PASS name="Pull 27" reason=Expected observation found
+t_ns=418274903849999 STEP verdict=PASS name="Receiver ready" reason=Target observation interval covered
+t_ns=418274929147007 STEP verdict=PASS name="Back one" reason=Action acknowledged by shell
+t_ns=418275320507008 STEP verdict=PASS name="Position minus one" reason=Expected observation found
+t_ns=418275346705999 STEP verdict=PASS name="Forward three" reason=Action acknowledged by shell
+t_ns=418276134665008 STEP verdict=PASS name="Position two" reason=Expected observation found
+t_ns=418276934845007 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=418276932760000 STEP verdict=PASS name="Button applied" reason=Expected observation found
+t_ns=418276941899007 STEP verdict=PASS name="Release button" reason=Action acknowledged by shell
+t_ns=418276939981008 STEP verdict=PASS name="Button released" reason=Expected observation found
+t_ns=418277191899007 STEP verdict=PASS name="Finish" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=485908505
+TARGET_STOPPED target=qemu pid=485900310
+TARGET_STOPPED target=qemu pid=485728279
+TARGET_STOPPED target=qemu pid=485720085
+PROGRAM_OUTPUT Rotated to -1
+PROGRAM_OUTPUT Rotated to 0
+PROGRAM_OUTPUT Rotated to 1
+PROGRAM_OUTPUT Rotated to 2
+PROGRAM_OUTPUT Button Pressed
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418275320507008 CHECK verdict=PASS name="Backwards" reason=Expected observation found
+t_ns=418276134665008 CHECK verdict=PASS name="Forward result" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'Rotated to -1\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'Rotated to 0\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 3" reason=Program output contains 'Rotated to 1\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 4" reason=Program output contains 'Rotated to 2\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 5" reason=Program output contains 'Button Pressed\\n' in order
+SCENARIO verdict=PASS name="run-qemu-rotary-encoder" reason=Check 'Forward result' at target t_ns=418276134665008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=4
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX rotary-encoder GPIO PARTIAL: Model scenario confirms a limited subset; Stock FALLING-only decoder loses repeated CCW steps (rotary-encoder.c:76,202-217); scenario confirms one CCW followed by three CW steps and button only; sha256=78002d2db5ee3698b810509dd5a628b97a6ef20b1f50d9523ac99f0c35f9f3c0
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/temp-humidity-sht3x.d,-MT,build/aarch64le-debug/src/temp-humidity-sht3x.o -o build/aarch64le-debug/src/temp-humidity-sht3x.o -I../../common/rpi_i2c/public/ -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/temp-humidity-sht3x.c
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/temp-humidity-sht3x   build/aarch64le-debug/src/temp-humidity-sht3x.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/build/aarch64le-debug/temp-humidity-sht3x 9cf900f4b3dbc3bad78a1f80dcc1a06d06de61be97dac9ba309ea619924d5136
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sht3x.toml --port 0 --timeout 90 --guest-command matrix-out/temp-humidity-sht3x/access --junit matrix-out/temp-humidity-sht3x/junit.xml --html matrix-out/temp-humidity-sht3x/report.html
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=64801
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.330882 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.109239 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.013397 limit_s=10.0
+t_ns=418290656626000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=418290661951999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=418290666809999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=418291162043008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=418291162043008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=418291186399008 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=418293186399008 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=487338010
+TARGET_STOPPED target=qemu pid=487329814
+TARGET_STOPPED target=qemu pid=487157785
+TARGET_STOPPED target=qemu pid=487149590
+TARGET_STOPPED target=qemu pid=486981655
+TARGET_STOPPED target=qemu pid=486973461
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418291162043008 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=418291162043008 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=418291186399008 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=418291186399008: Host model reply at target request timestamp: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX temp-humidity-sht3x I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=9cf900f4b3dbc3bad78a1f80dcc1a06d06de61be97dac9ba309ea619924d5136
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/light-sensor-bh-1750.d,-MT,build/aarch64le-debug/src/light-sensor-bh-1750.o -o build/aarch64le-debug/src/light-sensor-bh-1750.o -I../../common/rpi_i2c/public/ -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/light-sensor-bh-1750.c
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/light-sensor-bh-1750   build/aarch64le-debug/src/light-sensor-bh-1750.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c'
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/build/aarch64le-debug/light-sensor-bh-1750 826b6199657951655d3cc5183111dbf47529161556b05e2ddd677fa7994f8437
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-bh1750.toml --port 0 --timeout 90 --guest-command matrix-out/light-sensor-bh-1750/access --junit matrix-out/light-sensor-bh-1750/junit.xml --html matrix-out/light-sensor-bh-1750/report.html
+RUN_STARTED name="QEMU matrix light-sensor-bh-1750" target=qemu port=64852
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.168284 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.180620 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.970664 limit_s=10.0
+t_ns=418305130133008 STEP verdict=PASS name="First measurement" reason=Expected observation found
+t_ns=418305162631999 STEP verdict=PASS name="Host light changes" reason=Action acknowledged by shell
+t_ns=418305333343008 STEP verdict=PASS name="Changed light measured" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=488833050
+TARGET_STOPPED target=qemu pid=488824854
+TARGET_STOPPED target=qemu pid=488648729
+TARGET_STOPPED target=qemu pid=488640534
+TARGET_STOPPED target=qemu pid=488468503
+TARGET_STOPPED target=qemu pid=488460309
+PROGRAM_OUTPUT lux: 100
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+PROGRAM_OUTPUT lux: 450
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418305333343008 CHECK verdict=PASS name="Light model reads new setting" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix light-sensor-bh-1750" reason=Check 'Light model reads new setting' at target t_ns=418305333343008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX light-sensor-bh-1750 I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=826b6199657951655d3cc5183111dbf47529161556b05e2ddd677fa7994f8437
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/lcd-1602/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/lcd-1602/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/lcd-1602.d,-MT,build/aarch64le-debug/src/lcd-1602.o -o build/aarch64le-debug/src/lcd-1602.o -I../../common/rpi_i2c/public/ -Wall -fmessage-length=0 -g -O0 -fno-builtin  src/lcd-1602.c
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/lcd-1602   build/aarch64le-debug/src/lcd-1602.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/lcd-1602/c'
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/build/aarch64le-debug/lcd-1602 579a6ea8fb3dc2c018cbe7b6e9fbb9936767ea634377467e9a5d746d62e4ae62
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-lcd1602.toml --port 0 --timeout 90 --guest-command matrix-out/lcd-1602/access --junit matrix-out/lcd-1602/junit.xml --html matrix-out/lcd-1602/report.html
+RUN_STARTED name="QEMU matrix lcd-1602" target=qemu port=64907
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.144264 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.025231 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.917181 limit_s=10.0
+t_ns=418317584813008 STEP verdict=PASS name="Greeting rendered" reason=Expected observation found
+t_ns=418317826780000 STEP verdict=PASS name="Marquee rendered" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=490205210
+TARGET_STOPPED target=qemu pid=490197014
+TARGET_STOPPED target=qemu pid=490024985
+TARGET_STOPPED target=qemu pid=490016790
+TARGET_STOPPED target=qemu pid=489848855
+TARGET_STOPPED target=qemu pid=489840661
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418317584813008 CHECK verdict=PASS name="LCD model greeting" reason=Expected observation found
+t_ns=418317826780000 CHECK verdict=PASS name="LCD model marquee" reason=Expected observation found
+SCENARIO verdict=PASS name="QEMU matrix lcd-1602" reason=Check 'LCD model marquee' at target t_ns=418317826780000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX lcd-1602 I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=579a6ea8fb3dc2c018cbe7b6e9fbb9936767ea634377467e9a5d746d62e4ae62
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/imu-bno055.d,-MT,build/aarch64le-debug/src/imu-bno055.o -o build/aarch64le-debug/src/imu-bno055.o -Wall -fmessage-length=0 -g -O0 -fno-builtin -I../../common/rpi_i2c/public/ -I../../common/system/gpio/ -I../../common/rpi_gpio/public  src/imu-bno055.c
+make -C ../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+make -C ../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/imu-bno055 build/aarch64le-debug/src/imu-bno055.o -L../../common/rpi_i2c/build/aarch64le-debug -lrpi_i2c -lm -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c'
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/build/aarch64le-debug/imu-bno055 3a41ef848800f9667e2111f2eecd6c3e2419c89840edeaf139392cb7b065606f
+MATRIX_GUEST_CLEAN checked_pids=0
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=1.941945 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=1.962908 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.854547 limit_s=10.0
+PROGRAM_EXITED status=1
+MATRIX_EXCHANGE program=adafruit-imu-bno055 matched=True frames=2
+TARGET_STOPPED target=qemu pid=491491354
+TARGET_STOPPED target=qemu pid=491483158
+TARGET_STOPPED target=qemu pid=491311129
+TARGET_STOPPED target=qemu pid=491302934
+TARGET_STOPPED target=qemu pid=491130903
+TARGET_STOPPED target=qemu pid=491122709
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT BNO055 not found at I2C address 0x28. Check wiring.: No error
+PROGRAM_OUTPUT BOOT MODE: Normal
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+MATRIX_GUEST_CLEAN checked_pids=6
+Recorded link exchange: adafruit-imu-bno055/frames.jsonl
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX adafruit-imu-bno055 I2C PARTIAL: NAK on chip-ID read; exits 1 before calibration; expected exchange observed; missing BNO055 IMU model; sha256=3a41ef848800f9667e2111f2eecd6c3e2419c89840edeaf139392cb7b065606f
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/imu-icm20948/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/imu-icm20948/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/imu-icm-20948.d,-MT,build/aarch64le-debug/src/imu-icm-20948.o -o build/aarch64le-debug/src/imu-icm-20948.o -Wall -fmessage-length=0 -g -O0 -fno-builtin -I../../common/rpi_i2c/public/ src/imu-icm-20948.c
+make -C ../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/imu-icm-20948   build/aarch64le-debug/src/imu-icm-20948.o  -L../../common/rpi_i2c/build/aarch64le-debug -lrpi_i2c -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/imu-icm20948/c'
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/build/aarch64le-debug/imu-icm-20948 99d77ad45658110aced03bd11a11595e6306cba2d3d11a4182d150d8d4e35a15
+MATRIX_GUEST_CLEAN checked_pids=0
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=1.929458 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=1.986455 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.861292 limit_s=10.0
+PROGRAM_EXITED status=1
+MATRIX_EXCHANGE program=imu-icm20948 matched=True frames=2
+TARGET_STOPPED target=qemu pid=492789786
+TARGET_STOPPED target=qemu pid=492781590
+TARGET_STOPPED target=qemu pid=492609561
+TARGET_STOPPED target=qemu pid=492601366
+TARGET_STOPPED target=qemu pid=492433431
+TARGET_STOPPED target=qemu pid=492425237
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT ERROR: Could not switch to BANK_0
+PROGRAM_OUTPUT ERROR: icm20948_init() failed.
+PROGRAM_OUTPUT === SparkFun ICM‑20948 Demo (IMU) ===
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+MATRIX_GUEST_CLEAN checked_pids=6
+Recorded link exchange: imu-icm20948/frames.jsonl
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX imu-icm20948 I2C PARTIAL: NAK on bank selection; initialization fails and exits 1; expected exchange observed; missing ICM-20948 IMU model; sha256=99d77ad45658110aced03bd11a11595e6306cba2d3d11a4182d150d8d4e35a15
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/src/sn3218a-rgb-led.d,-MT,build/aarch64le-debug/src/sn3218a-rgb-led.o -o build/aarch64le-debug/src/sn3218a-rgb-led.o -Wall -fmessage-length=0 -g -O0 -fno-builtin -I../../common/rpi_i2c/public/ -I../../common/rpi_gpio/public/ -I../../common/system/gpio/  src/sn3218a-rgb-led.c
+src/sn3218a-rgb-led.c:232:13: warning: 'channel_walk_test' defined but not used [-Wunused-function]
+  232 | static void channel_walk_test(void)
+      |             ^~~~~~~~~~~~~~~~~
+make -C ../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+make -C ../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/sn3218a-rgb-led   build/aarch64le-debug/src/sn3218a-rgb-led.o  -L../../common/rpi_i2c/build/aarch64le-debug -lrpi_i2c -lm -L../../common/rpi_gpio/build/aarch64le-debug -lrpi_gpio -lm
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c'
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/build/aarch64le-debug/sn3218a-rgb-led 29714269b6ca4e51fa65224e17656442fe81a315aa60b704891874a5c1de05b1
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sn3218a-rgb-led.toml --port 0 --timeout 90 --guest-command matrix-out/sn3218a-rgb-led/access --junit matrix-out/sn3218a-rgb-led/junit.xml --html matrix-out/sn3218a-rgb-led/report.html
+RUN_STARTED name="QEMU matrix sn3218a-rgb-led" target=qemu port=65101
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.173416 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.026795 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.899553 limit_s=10.0
+t_ns=418351173646000 STEP verdict=PASS name="Initial pattern" reason=Expected observation found
+t_ns=418354241491008 STEP verdict=PASS name="Red" reason=Expected observation found
+t_ns=418355317035008 STEP verdict=PASS name="Green" reason=Expected observation found
+t_ns=418356402588000 STEP verdict=PASS name="Blue" reason=Expected observation found
+t_ns=418357475587008 STEP verdict=PASS name="Off" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=494100506
+TARGET_STOPPED target=qemu pid=494092310
+TARGET_STOPPED target=qemu pid=493920281
+TARGET_STOPPED target=qemu pid=493912086
+TARGET_STOPPED target=qemu pid=493744151
+TARGET_STOPPED target=qemu pid=493735957
+PROGRAM_OUTPUT SN3218 initialization complete.
+PROGRAM_OUTPUT Check that LED0..LED5 each show a unique color.
+PROGRAM_OUTPUT SN3218 has been reset. Exiting now.
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418351173646000 CHECK verdict=PASS name="Initial pattern all channels" reason=Expected observation found
+t_ns=418354241491008 CHECK verdict=PASS name="Red all channels" reason=Expected observation found
+t_ns=418355317035008 CHECK verdict=PASS name="Green all channels" reason=Expected observation found
+t_ns=418356402588000 CHECK verdict=PASS name="Blue all channels" reason=Expected observation found
+t_ns=418357475587008 CHECK verdict=PASS name="Off all channels" reason=Expected observation found
+t_ns=418351008041008 CHECK verdict=PASS name="Running enabled" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'SN3218 initialization complete.' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'Check that LED0..LED5 each show a unique color.' in order
+t_ns=- CHECK verdict=PASS name="Program output 3" reason=Program output contains 'SN3218 has been reset. Exiting now.' in order
+SCENARIO verdict=PASS name="QEMU matrix sn3218a-rgb-led" reason=Check 'Running enabled' at target t_ns=418351008041008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX sn3218a-rgb-led I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=29714269b6ca4e51fa65224e17656442fe81a315aa60b704891874a5c1de05b1
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+find: 'build': No such file or directory
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./pcf8591-10kpot.d,-MT,build/aarch64le-debug/./pcf8591-10kpot.o -o build/aarch64le-debug/./pcf8591-10kpot.o -I../../../common/system/gpio -I../../../common/rpi_i2c/public -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  pcf8591-10kpot.c
+make -C../../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/pcf8591-10kpot   build/aarch64le-debug/./pcf8591-10kpot.o  -L../../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c'
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/build/aarch64le-debug/pcf8591-10kpot 68982da45e6cf8b171a1d1b4229ad5d06085e8b71c9c0e822ac8cf1df8359682
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-pcf8591-10kpot.toml --port 0 --timeout 90 --guest-command matrix-out/pcf8591-10kpot/access --junit matrix-out/pcf8591-10kpot/junit.xml --html matrix-out/pcf8591-10kpot/report.html
+RUN_STARTED name="QEMU matrix pcf8591-10kpot" target=qemu port=65165
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.458970 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.263708 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.136315 limit_s=10.0
+t_ns=418372355739007 STEP verdict=PASS name="Initial value" reason=Expected observation found
+t_ns=418372359655007 STEP verdict=PASS name="Set ain0" reason=Action acknowledged by shell
+t_ns=418372376068000 STEP verdict=PASS name="Updated result" reason=Expected observation found
+t_ns=418372406068000 STEP verdict=PASS name="Finish iteration" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=495853594
+TARGET_STOPPED target=qemu pid=495845398
+TARGET_STOPPED target=qemu pid=495673369
+TARGET_STOPPED target=qemu pid=495665174
+TARGET_STOPPED target=qemu pid=495493143
+TARGET_STOPPED target=qemu pid=495484949
+PROGRAM_OUTPUT New 10K POT value: 17
+PROGRAM_OUTPUT New 10K POT value: 222
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418372376068000 CHECK verdict=PASS name="New ADC value" reason=Expected observation found
+t_ns=418372320092000 CHECK verdict=PASS name="Analog output enabled" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'New 10K POT value: 17\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'New 10K POT value: 222\\n' in order
+SCENARIO verdict=PASS name="QEMU matrix pcf8591-10kpot" reason=Check 'Analog output enabled' at target t_ns=418372320092000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX pcf8591-10kpot I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=68982da45e6cf8b171a1d1b4229ad5d06085e8b71c9c0e822ac8cf1df8359682
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+find: 'build': No such file or directory
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./pcf8591-10kpot-led-control.d,-MT,build/aarch64le-debug/./pcf8591-10kpot-led-control.o -o build/aarch64le-debug/./pcf8591-10kpot-led-control.o -I../../../common/system/gpio -I../../../common/rpi_i2c/public -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  pcf8591-10kpot-led-control.c
+make -C../../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/pcf8591-10kpot-led-control   build/aarch64le-debug/./pcf8591-10kpot-led-control.o  -L../../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c'
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/build/aarch64le-debug/pcf8591-10kpot-led-control d4c39c468916e7e3ccc55a11e46d83efe7d4efe8b264fc1dc76f21108e3a8750
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-pcf8591-10kpot-led-control.toml --port 0 --timeout 90 --guest-command matrix-out/pcf8591-10kpot-led-control/access --junit matrix-out/pcf8591-10kpot-led-control/junit.xml --html matrix-out/pcf8591-10kpot-led-control/report.html
+RUN_STARTED name="QEMU matrix pcf8591-10kpot-led-control" target=qemu port=65192
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.333453 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.174376 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=2.139447 limit_s=10.0
+t_ns=418386077727999 STEP verdict=PASS name="Initial value" reason=Expected observation found
+t_ns=418386083145007 STEP verdict=PASS name="Set ain0" reason=Action acknowledged by shell
+t_ns=418386097268000 STEP verdict=PASS name="Updated result" reason=Expected observation found
+t_ns=418386127268000 STEP verdict=PASS name="Finish iteration" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=497164314
+TARGET_STOPPED target=qemu pid=497156118
+TARGET_STOPPED target=qemu pid=496984089
+TARGET_STOPPED target=qemu pid=496975894
+TARGET_STOPPED target=qemu pid=496807959
+TARGET_STOPPED target=qemu pid=496799765
+PROGRAM_OUTPUT New 10K POT value: 17
+PROGRAM_OUTPUT Outputting value to DAC (255 = 3.3V): 17
+PROGRAM_OUTPUT New 10K POT value: 222
+PROGRAM_OUTPUT Outputting value to DAC (255 = 3.3V): 222
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418386095462000 CHECK verdict=PASS name="New ADC value" reason=Expected observation found
+t_ns=418384976783008 CHECK verdict=PASS name="Analog output enabled" reason=Expected observation found
+t_ns=418386097268000 CHECK verdict=PASS name="New DAC output" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'New 10K POT value: 17\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'Outputting value to DAC (255 = 3.3V): 17\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 3" reason=Program output contains 'New 10K POT value: 222\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 4" reason=Program output contains 'Outputting value to DAC (255 = 3.3V): 222\\n' in order
+SCENARIO verdict=PASS name="QEMU matrix pcf8591-10kpot-led-control" reason=Check 'New DAC output' at target t_ns=418386097268000: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX pcf8591-10kpot-led-control I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=d4c39c468916e7e3ccc55a11e46d83efe7d4efe8b264fc1dc76f21108e3a8750
+MATRIX_GUEST_CLEAN checked_pids=0
+$ tools/qnx-container.sh exec true
+
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c -B all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+find: 'build': No such file or directory
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./pcf8591-ggboard.d,-MT,build/aarch64le-debug/./pcf8591-ggboard.o -o build/aarch64le-debug/./pcf8591-ggboard.o -I../../../common/system/gpio -I../../../common/rpi_i2c/public -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  pcf8591-ggboard.c
+make -C../../../common/rpi_i2c
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/pcf8591-ggboard   build/aarch64le-debug/./pcf8591-ggboard.o  -L../../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c'
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/build/aarch64le-debug/pcf8591-ggboard ea5bacae6e2da25713bc8a3aaabc656259a9f6ea7d570f796d18fa66e046f0ff
+MATRIX_GUEST_CLEAN checked_pids=0
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-pcf8591-ggboard.toml --port 0 --timeout 90 --guest-command matrix-out/pcf8591-ggboard/access --junit matrix-out/pcf8591-ggboard/junit.xml --html matrix-out/pcf8591-ggboard/report.html
+RUN_STARTED name="QEMU matrix pcf8591-ggboard" target=qemu port=65234
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.389532 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.262579 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.116297 limit_s=10.0
+t_ns=418398909394000 STEP verdict=PASS name="Initial scan" reason=Expected observation found
+t_ns=418398921859999 STEP verdict=PASS name="Set ain0" reason=Action acknowledged by shell
+t_ns=418398933635999 STEP verdict=PASS name="Set ain1" reason=Action acknowledged by shell
+t_ns=418398944207007 STEP verdict=PASS name="Set ain2" reason=Action acknowledged by shell
+t_ns=418398949971999 STEP verdict=PASS name="Set ain3" reason=Action acknowledged by shell
+t_ns=418398941420000 STEP verdict=PASS name="Updated scan" reason=Expected observation found
+t_ns=418398949971999 STEP verdict=PASS name="Updated result" reason=Expected observation found
+t_ns=418398979971999 STEP verdict=PASS name="Finish iteration" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=498536474
+TARGET_STOPPED target=qemu pid=498528278
+TARGET_STOPPED target=qemu pid=498352153
+TARGET_STOPPED target=qemu pid=498343958
+TARGET_STOPPED target=qemu pid=498167831
+TARGET_STOPPED target=qemu pid=498159637
+PROGRAM_OUTPUT New 10K POT value: 17
+PROGRAM_OUTPUT New 5537 Photoresistor value: 63
+PROGRAM_OUTPUT New MF58 Thermistor value: 129
+PROGRAM_OUTPUT New AIN3 value: 241
+PROGRAM_OUTPUT New input values:  17 63 129 241
+PROGRAM_OUTPUT New 10K POT value: 222
+PROGRAM_OUTPUT New 5537 Photoresistor value: 88
+PROGRAM_OUTPUT New MF58 Thermistor value: 144
+PROGRAM_OUTPUT New AIN3 value: 233
+PROGRAM_OUTPUT New input values:  222 88 144 233
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=418398941420000 CHECK verdict=PASS name="New ADC value" reason=Expected observation found
+t_ns=418398890669008 CHECK verdict=PASS name="Analog output enabled" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'New 10K POT value: 17\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'New 5537 Photoresistor value: 63\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 3" reason=Program output contains 'New MF58 Thermistor value: 129\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 4" reason=Program output contains 'New AIN3 value: 241\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 5" reason=Program output contains 'New input values:  17 63 129 241\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 6" reason=Program output contains 'New 10K POT value: 222\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 7" reason=Program output contains 'New 5537 Photoresistor value: 88\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 8" reason=Program output contains 'New MF58 Thermistor value: 144\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 9" reason=Program output contains 'New AIN3 value: 233\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 10" reason=Program output contains 'New input values:  222 88 144 233\\n' in order
+SCENARIO verdict=PASS name="QEMU matrix pcf8591-ggboard" reason=Check 'Analog output enabled' at target t_ns=418398890669008: Expected observation found
+MATRIX_GUEST_CLEAN checked_pids=6
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/src/led-blink.c 1a92fc8b6d97a26768969633812a166aabedbb23370e12d080819238303aeca5
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/pir-sensor/c/src/pir-sensor.c 9a1836dd9d19576967a8d0ae0f8e45cda422c5504d0c4d7036fe89f36ed7fe7b
+sha256 third_party/qnx/rpi-hw-samples/servo/c/src/servo.c 8ffb5d59eb399e96532622dfa54b91a1183aed385ee1ccf557adf084d804dc93
+sha256 third_party/qnx/rpi-hw-samples/motor-controller/c/src/drv8833-motor-driver.c f7a5355ab92a75221ba869857b7e94156411be1598988e70600c6b53bb654951
+sha256 third_party/qnx/rpi-hw-samples/hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c d4fc9c7b98447a759f5023ddd54a0b35802395882f837bf0af2a154ae7b949f5
+sha256 third_party/qnx/rpi-hw-samples/7-segment-display/c/src/7-segment-display.c 8b1548ab2e7eea7b67d5dc36ea61e04c540040219024b20e95e1135004ca5cfe
+sha256 third_party/qnx/rpi-hw-samples/4-digit-7-segment-display/c/src/4-digit-7-segment-display.c 6dd5c5745eaea0db5c8e824b1c1fff677ed9db7afac37dd0555cc17eedc7d68c
+sha256 third_party/qnx/rpi-hw-samples/eletromagnet-relay/c/src/eletromagnet-relay.c 46a6619da3f234e39bf61091ad86b647681aba1806f9e40b02869b66665e0a66
+sha256 third_party/qnx/rpi-hw-samples/keypad-numeric/c/src/keypad-numeric.c 7346aa7bec58d20b3dcd0c59a2fe05cafa4988362fb7c9971714513d1dadd285
+sha256 third_party/qnx/rpi-hw-samples/led-rgb-4-wire/c/src/led-rgb.c 7628069e6b3821a8cab6b7eb71c667f50dd1759361977aba4a822ceac104e3c1
+sha256 third_party/qnx/rpi-hw-samples/rotary-encoder/c/src/rotary-encoder.c 3c4ce85a2a2be459592f42e4089df9b1334dae423f776f3bd708e7c0ae7d33d0
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 third_party/qnx/rpi-hw-samples/adafruit-imu-bno055/c/src/imu-bno055.c 758b3a05075a1e9a4aad0a02d91d5184950d39b0b7d9767048e3d0a69f3938fb
+sha256 third_party/qnx/rpi-hw-samples/imu-icm20948/c/src/imu-icm-20948.c 77540affc65a7f323b9bc02fe967c693d4df10e2f3ffe4466f8443895f0bf176
+sha256 third_party/qnx/rpi-hw-samples/sn3218a-rgb-led/c/src/sn3218a-rgb-led.c 36960ede1f9d5d7c335116db7b7a06cf33c837a4de5ef5dd1f239fce636e4cc2
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c 26610d6cf927c46b023b4178ef36ebebc8660fab714c66f083d24349709b39ba
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c 8926ce48651e15484aa4ef3a7732becf77a693c4b5903a0f22e8408254eda5c0
+sha256 third_party/qnx/rpi-hw-samples/pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c fa0dc3e1e26fde7fb9064ffc18151b0bff3c0aa040ee309bed91ec671402ee1a
+Official samples: no extra untracked/ignored build inputs; known build outputs allowed
+MATRIX pcf8591-ggboard I2C PASS: Observed device behavior confirmed by model checks using target timestamps; sha256=ea5bacae6e2da25713bc8a3aaabc656259a9f6ea7d570f796d18fa66e046f0ff
+MATRIX_GUEST_CLEAN checked_pids=0
+### Recorded compatibility matrix — 2026-11-15T17:58:10+00:00 — QNX 8.0 aarch64le / QEMU accelerator=tcg
+
+| Program | Bus | Status | Reason | Binary sha256 (12) |
+| --- | --- | --- | --- | --- |
+| led-blink | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 9c6e0e3404e0 |
+| led-button | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | da50a37420db |
+| pir-sensor | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | f158339d8540 |
+| servo | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 6ca7ee7316ef |
+| motor-controller | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 059101c9f51a |
+| hc-sr04_ultrasonic_sensor | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 88b0ea894efa |
+| 7-segment-display | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 6488cbd70404 |
+| 4-digit-7-segment-display | GPIO | PARTIAL | Alive for 3 s; expected exchange observed; missing multiplexed four-digit seven-segment display model | 6ff641572a73 |
+| eletromagnet-relay | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps; Build preparation: mkdir -p build/aarch64le-debug/src before make (Stock Makefile creates only the build root; eletromagnet-relay/c/Makefile:68) | 42dfcaa9f6fe |
+| keypad-numeric | GPIO | PARTIAL | Alive for 3 s; expected exchange observed; missing 4x4 matrix keypad model | cb5701fea45a |
+| led-rgb-4-wire | GPIO | PASS | Observed device behavior confirmed by model checks using target timestamps | 0e2781bbbeca |
+| rotary-encoder | GPIO | PARTIAL | Model scenario confirms a limited subset; Stock FALLING-only decoder loses repeated CCW steps (rotary-encoder.c:76,202-217); scenario confirms one CCW followed by three CW steps and button only | 78002d2db5ee |
+| temp-humidity-sht3x | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | 9cf900f4b3db |
+| light-sensor-bh-1750 | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | 826b61996579 |
+| lcd-1602 | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | 579a6ea8fb3d |
+| adafruit-imu-bno055 | I2C | PARTIAL | NAK on chip-ID read; exits 1 before calibration; expected exchange observed; missing BNO055 IMU model | 3a41ef848800 |
+| imu-icm20948 | I2C | PARTIAL | NAK on bank selection; initialization fails and exits 1; expected exchange observed; missing ICM-20948 IMU model | 99d77ad45658 |
+| sn3218a-rgb-led | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | 29714269b6ca |
+| pcf8591-10kpot | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | 68982da45e6c |
+| pcf8591-10kpot-led-control | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | d4c39c468916 |
+| pcf8591-ggboard | I2C | PASS | Observed device behavior confirmed by model checks using target timestamps | ea5bacae6e2d |
+
+PASS: 16, PARTIAL: 5, FAIL: 0, INCONCLUSIVE: 0.
+
+- Outside scope: joystick-matrix-game — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: led-max7219-matrix-8x8 — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: color-temperature — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: demo-reel-100 — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: rgb-set-demo — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: rpi_ws281x_rainbow — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: mcp-3008-joystick — SPI devices are outside this GPIO/I2C compatibility matrix.
+- Outside scope: Python samples — This matrix covers C programs; Python clients are outside its scope.

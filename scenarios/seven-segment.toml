@@ -1,0 +1,12 @@
+
+[[devices]]
+name = "display"
+kind = "seven_segment"
+a = 19
+b = 26
+c = 25
+d = 20
+e = 21
+f = 13
+g = 6
+dp = 12

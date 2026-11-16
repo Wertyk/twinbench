@@ -1,0 +1,320 @@
+{
+  "recorded": true,
+  "configuration": "QNX 8.0 aarch64le / QEMU TCG",
+  "control": "Program startup returns only after stable sign 1 is observed; no sleep",
+  "runs": [
+    {
+      "label": "original",
+      "verdict": "INCONCLUSIVE",
+      "deadline_ns": 4000000000,
+      "readings": [
+        {
+          "t_ns": 397007394470000,
+          "mask": 63,
+          "symbol": "0",
+          "transitional": false
+        },
+        {
+          "t_ns": 397008407985008,
+          "mask": 6,
+          "symbol": "1",
+          "transitional": false
+        },
+        {
+          "t_ns": 397009408885008,
+          "mask": 91,
+          "symbol": "2",
+          "transitional": false
+        },
+        {
+          "t_ns": 397010417317008,
+          "mask": 79,
+          "symbol": "3",
+          "transitional": false
+        },
+        {
+          "t_ns": 397011422034000,
+          "mask": 102,
+          "symbol": "4",
+          "transitional": false
+        },
+        {
+          "t_ns": 397012425556000,
+          "mask": 109,
+          "symbol": "5",
+          "transitional": false
+        },
+        {
+          "t_ns": 397013427641008,
+          "mask": 125,
+          "symbol": "6",
+          "transitional": false
+        },
+        {
+          "t_ns": 397014431010000,
+          "mask": 7,
+          "symbol": "7",
+          "transitional": false
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sign 0",
+          "start_ns": null,
+          "t_ns": 397013270541007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 1",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 2",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 3",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 4",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 5",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 6",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 7",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 8",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "name": "Sign 9",
+          "start_ns": null,
+          "t_ns": 397013427641007,
+          "verdict": "INCONCLUSIVE"
+        }
+      ]
+    },
+    {
+      "label": "next-cycle",
+      "verdict": "PASS",
+      "deadline_ns": 20000000000,
+      "readings": [
+        {
+          "t_ns": 397017959144000,
+          "mask": 63,
+          "symbol": "0",
+          "transitional": false
+        },
+        {
+          "t_ns": 397018976517008,
+          "mask": 6,
+          "symbol": "1",
+          "transitional": false
+        },
+        {
+          "t_ns": 397019976371008,
+          "mask": 91,
+          "symbol": "2",
+          "transitional": false
+        },
+        {
+          "t_ns": 397020985228000,
+          "mask": 79,
+          "symbol": "3",
+          "transitional": false
+        },
+        {
+          "t_ns": 397021992333008,
+          "mask": 102,
+          "symbol": "4",
+          "transitional": false
+        },
+        {
+          "t_ns": 397022994658000,
+          "mask": 109,
+          "symbol": "5",
+          "transitional": false
+        },
+        {
+          "t_ns": 397024004317008,
+          "mask": 125,
+          "symbol": "6",
+          "transitional": false
+        },
+        {
+          "t_ns": 397025002936000,
+          "mask": 7,
+          "symbol": "7",
+          "transitional": false
+        },
+        {
+          "t_ns": 397026011685008,
+          "mask": 127,
+          "symbol": "8",
+          "transitional": false
+        },
+        {
+          "t_ns": 397027013341008,
+          "mask": 239,
+          "symbol": "9.",
+          "transitional": false
+        },
+        {
+          "t_ns": 397028025409008,
+          "mask": 63,
+          "symbol": "0",
+          "transitional": false
+        },
+        {
+          "t_ns": 397029023327008,
+          "mask": 6,
+          "symbol": "1",
+          "transitional": false
+        },
+        {
+          "t_ns": 397030038369008,
+          "mask": 91,
+          "symbol": "2",
+          "transitional": false
+        },
+        {
+          "t_ns": 397031034522000,
+          "mask": 79,
+          "symbol": "3",
+          "transitional": false
+        },
+        {
+          "t_ns": 397032046550000,
+          "mask": 102,
+          "symbol": "4",
+          "transitional": false
+        },
+        {
+          "t_ns": 397033047034000,
+          "mask": 109,
+          "symbol": "5",
+          "transitional": false
+        },
+        {
+          "t_ns": 397034050501008,
+          "mask": 125,
+          "symbol": "6",
+          "transitional": false
+        },
+        {
+          "t_ns": 397035055703008,
+          "mask": 7,
+          "symbol": "7",
+          "transitional": false
+        },
+        {
+          "t_ns": 397036062897008,
+          "mask": 127,
+          "symbol": "8",
+          "transitional": false
+        },
+        {
+          "t_ns": 397037073632000,
+          "mask": 239,
+          "symbol": "9.",
+          "transitional": false
+        },
+        {
+          "t_ns": 397038072539008,
+          "mask": 63,
+          "symbol": "0",
+          "transitional": false
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sign 0",
+          "start_ns": null,
+          "t_ns": 397028025409008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 1",
+          "start_ns": null,
+          "t_ns": 397029023327008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 2",
+          "start_ns": null,
+          "t_ns": 397030038369008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 3",
+          "start_ns": null,
+          "t_ns": 397031034522000,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 4",
+          "start_ns": null,
+          "t_ns": 397032046550000,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 5",
+          "start_ns": null,
+          "t_ns": 397033047034000,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 6",
+          "start_ns": null,
+          "t_ns": 397034050501008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 7",
+          "start_ns": null,
+          "t_ns": 397035055703008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 8",
+          "start_ns": null,
+          "t_ns": 397036062897008,
+          "verdict": "PASS"
+        },
+        {
+          "name": "Sign 9",
+          "start_ns": null,
+          "t_ns": 397037073632000,
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "date": "2026-11-15"
+}

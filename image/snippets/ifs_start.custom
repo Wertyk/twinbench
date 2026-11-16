@@ -1,0 +1,6 @@
+# local/snippets/ifs_start.custom — copied into the mkqnximage work directory by tools/qnx-image.sh
+#
+# sshd looks for its auth helper at the compiled-in path /usr/libexec/sshd-auth; the system partition puts it at
+# /system/bin/sshd-auth (system_files.custom). A process-manager symlink resolves at lookup time, so it can be
+# created here before /system is mounted.
+procmgr_symlink /system/bin/sshd-auth /usr/libexec/sshd-auth

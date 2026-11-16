@@ -1,0 +1,6 @@
+[[devices]]
+name = "range"
+kind = "hcsr04"
+trigger = 13
+echo = 25
+distance_mm = 1000

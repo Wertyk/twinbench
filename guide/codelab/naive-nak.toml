@@ -1,0 +1,70 @@
+name = "Codelab naive: nak"
+target = "qemu"
+
+[program]
+binary = "guide/codelab/build/aarch64le/level-naive"
+i2c = true
+output_contains = ["LEVEL level_mm=1234\n", "error with devctl:", "LEVEL level_mm=1234\n"]
+
+[[devices]]
+name = "tank"
+kind = "custom"
+model = "level:LevelSensor"
+bus = 1
+address = 0x31
+params = { level_mm = 750 }
+
+[[devices]]
+name = "alarm"
+kind = "led"
+pin = 21
+
+[[steps]]
+name = "Alarm starts LOW"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "gpio", pin = 21, select = "output", level = "low" }
+
+[[steps]]
+name = "Client reads level"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x31, read_len = 2, status = "ok" }
+
+[[steps]]
+name = "Fill tank"
+kind = "set"
+device = "tank"
+field = "level_mm"
+value = 1234
+
+[[steps]]
+name = "Client reads changed level"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x31, read_len = 2, status = "ok" }
+
+[[steps]]
+name = "Sensor NAK"
+kind = "target_fault"
+scope = "i2c"
+fault = "nak"
+bus = 1
+address = 0x31
+
+[[steps]]
+name = "Observe rejected reads"
+kind = "observe"
+duration_ms = 3000
+
+[[checks]]
+name = "NAK raises sensor alarm"
+kind = "eventually"
+after = "Sensor NAK"
+condition = { kind = "gpio", pin = 21, select = "output", level = "high" }
+
+[[checks]]
+name = "Host level measured"
+kind = "eventually"
+after = "Fill tank"
+condition = { kind = "display", device = "tank", field = "level_mm", op = "eq", value = 1234 }

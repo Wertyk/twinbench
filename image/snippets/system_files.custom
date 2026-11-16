@@ -1,0 +1,7 @@
+# local/snippets/system_files.custom — copied into the mkqnximage work directory by tools/qnx-image.sh
+#
+# OpenSSH 10 (com.qnx.qnx800.target.net.openSSH, 2026-08) splits sshd into sshd, sshd-session and sshd-auth.
+# mkqnximage's template only adds sshd-session, so sshd fails at boot with
+# "/usr/libexec/sshd-auth does not exist or is not executable". Add the binary; ifs_start.custom links it
+# to the path sshd expects.
+bin/sshd-auth=usr/libexec/sshd-auth

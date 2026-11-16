@@ -1,0 +1,8 @@
+# Ideal SHT3x: set climate temperature_c 22.5; set climate humidity_pct 65.
+[[devices]]
+name = "climate"
+kind = "sht3x"
+bus = 1
+address = 0x44
+temperature_c = 25.0
+humidity_pct = 50.0

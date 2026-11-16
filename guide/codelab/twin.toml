@@ -1,0 +1,27 @@
+name = "Codelab level on twin"
+target = "twin"
+
+[[devices]]
+name = "tank"
+kind = "custom"
+model = "level:LevelSensor"
+bus = 1
+address = 0x31
+params = { level_mm = 750 }
+
+[[steps]]
+name = "Read level"
+kind = "twin"
+command = "I2C_SENDRECV 1 49 1 1000000000 2 a1"
+
+[[steps]]
+name = "Read completes"
+kind = "wait"
+deadline_ms = 1000
+condition = { kind = "i2c", bus = 1, address = 0x31, read_len = 2, status = "ok" }
+
+[[checks]]
+name = "Host level measured"
+kind = "eventually"
+after = "Read level"
+condition = { kind = "display", device = "tank", field = "level_mm", op = "eq", value = 750 }

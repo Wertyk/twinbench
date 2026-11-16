@@ -1,0 +1,78 @@
+# QNX 8.0 aarch64le / QEMU TCG; budgets and measurements: guide/examples/README.md.
+name = "Climate timeout: healthy"
+target = "qemu"
+[program]
+binary = "guide/examples/build/aarch64le/climate-timeout"
+i2c = true
+[[devices]]
+name = "climate"
+kind = "sht3x"
+bus = 1
+address = 0x44
+temperature_c = 22.5
+humidity_pct = 50.0
+[[devices]]
+name = "heartbeat"
+kind = "led"
+pin = 16
+[[devices]]
+name = "alarm"
+kind = "led"
+pin = 21
+[[steps]]
+name = "Alarm configured LOW"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "gpio", pin = 21, select = "output", level = "low" }
+[[steps]]
+name = "Heartbeat configured"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "gpio", pin = 16, select = "output" }
+[[steps]]
+name = "Client reads sensor"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x44, read_len = 6, status = "ok" }
+[[steps]]
+name = "Set host temperature"
+kind = "set"
+device = "climate"
+field = "temperature_c"
+value = 31.25
+[[steps]]
+name = "Set host humidity"
+kind = "set"
+device = "climate"
+field = "humidity_pct"
+value = 65.0
+[[steps]]
+name = "Model measures configured temperature"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "display", device = "climate", field = "temperature_c", op = "eq", value = 31.25, tolerance = 0.01 }
+[[steps]]
+name = "Model measures configured humidity"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "display", device = "climate", field = "humidity_pct", op = "eq", value = 65.0, tolerance = 0.01 }
+[[steps]]
+name = "Client receives configured measurement"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x44, read_len = 6, status = "ok" }
+[[steps]]
+name = "Observe heartbeat"
+kind = "observe"
+duration_ms = 5500
+[[checks]]
+name = "Heartbeat max_gap stays within 1000 ms"
+kind = "max_gap"
+after = "Client receives configured measurement"
+max_gap_ms = 1000
+condition = { kind = "gpio_edge", pin = 16, source = "out", edge = "either" }
+[[checks]]
+name = "Healthy sensor keeps alarm LOW"
+kind = "never"
+after = "Client receives configured measurement"
+condition = { kind = "gpio", pin = 21, select = "output", level = "high" }

@@ -1,0 +1,75 @@
+name = "PCF8591 host-driven inputs"
+target = "twin"
+
+[[devices]]
+name = "adc"
+kind = "pcf8591"
+bus = 1
+address = 72
+ain0 = 17
+ain1 = 63
+ain2 = 129
+ain3 = 241
+
+[[steps]]
+name = "Read previous"
+kind = "twin"
+command = "I2C_SENDRECV 1 72 1 1000000000 1 40"
+
+[[steps]]
+name = "POR result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 128 }
+
+[[steps]]
+name = "Read initial"
+kind = "twin"
+command = "I2C_SENDRECV 1 72 1 1000000000 1 40"
+
+[[steps]]
+name = "Initial result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 17 }
+
+[[steps]]
+name = "Set ain0"
+kind = "set"
+device = "adc"
+field = "ain0"
+value = 222
+
+[[steps]]
+name = "Read changed"
+kind = "twin"
+command = "I2C_SENDRECV 1 72 1 1000000000 2 40"
+
+[[steps]]
+name = "Changed result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 72, data = [64], read_len = 2, status = "ok" }
+
+[[steps]]
+name = "Drive DAC"
+kind = "twin"
+command = "I2C_SEND 1 72 1 1000000000 40de"
+
+[[steps]]
+name = "DAC result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "analog_output", op = "eq", value = 222 }
+
+[[checks]]
+name = "ADC follows host"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 222 }
+after = "Read changed"
+
+[[checks]]
+name = "DAC follows program"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "analog_output", op = "eq", value = 222 }
+after = "Drive DAC"

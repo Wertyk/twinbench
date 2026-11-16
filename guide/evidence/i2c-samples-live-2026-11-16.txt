@@ -1,0 +1,581 @@
+TwinBench I2C sample evidence — live checks, recorded 2026-11-16T04:41:59+00:00
+$ uv run python -m target.tests.ontarget.run_i2c_sample_checks --vm-status-file vm-status.txt --report guide/evidence/i2c-samples-live-2026-11-16.txt
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+QNX 8.0 aarch64le; QEMU TCG; no timing accuracy claim
+Ideal sensor conversion, no latency/noise; LCD text/PCF8574 interface, no electrical timing model.
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+Build: make all (the sample Makefile's existing all target); lcd-1602's default make target builds only librpi_i2c.a, so all is needed to build its executable.
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_i2c.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/temp-humidity-sht3x   build/aarch64le-debug/src/temp-humidity-sht3x.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_i2c.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/light-sensor-bh-1750   build/aarch64le-debug/src/light-sensor-bh-1750.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/lcd-1602/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/lcd-1602/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_i2c.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/lcd-1602   build/aarch64le-debug/src/lcd-1602.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/lcd-1602/c'
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/common/config.mk 572d47783f2290cf20510d579f04936d2e35eaae832b95653f531c4f564c3699
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_i2c/Makefile 873b0d9075d42fbe760e3574d0a2413d79d12c9a851559f929085c7c9799b5b5
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_i2c/rpi_i2c.c 285bb7f32fbe5aaf8d9b6f2866a33319aeb91082c06af0680c336e6280ab10f9
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_i2c/public/rpi_i2c.h d58e077b553f187ba939f71a65037a321a5703500bf91beeaffcef2b04be5cc6
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_i2c/build/aarch64le-debug/librpi_i2c.a 7e34616749f467cd162c01b87dc5d37b8e71383f24953c792ea5a40cdb17b539
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/Makefile 88a6143d0662398ec384c663ea06caca7ae78821ac5221888a2c980c2def80e8
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/Makefile 03656b09550bb819fe6a2db789c8a3094d588f3ec9ae6fbf542389e740aae3eb
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/src/light-sensor-bh-1750.c c465880ffa1af2b1f4696ab1a3b15337bb58596ec6ad97ee4d7c5647aee40151
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/Makefile 695ac4a3f6088de12c45387a9837d6effcdbda85680a9176c17486d519fd651b
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/src/lcd-1602.c 394430752c2a8f6d52cb41b99809d88d035d32c8b7980d99102ca85ce55a5f3e
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd f752aef3b6632977b3b83a27d7b2713a5df05c099315b91df0f34cc2b644fe93
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/build/aarch64le-debug/temp-humidity-sht3x 9cf900f4b3dbc3bad78a1f80dcc1a06d06de61be97dac9ba309ea619924d5136
+sha256 third_party/qnx/rpi-hw-samples/light-sensor-bh-1750/c/build/aarch64le-debug/light-sensor-bh-1750 826b6199657951655d3cc5183111dbf47529161556b05e2ddd677fa7994f8437
+sha256 third_party/qnx/rpi-hw-samples/lcd-1602/c/build/aarch64le-debug/lcd-1602 579a6ea8fb3dc2c018cbe7b6e9fbb9936767ea634377467e9a5d746d62e4ae62
+$ chmod +x twinbenchd i2c-twinbench temp-humidity-sht3x light-sensor-bh-1750 lcd-1602
+$ uv run twinbench sim --bench scenarios/sht3x.toml --port 0
+$ sh -c './twinbenchd 10.0.2.2 58521 >i2c-samples-twinbenchd.log 2>&1 < /dev/null & echo $!'
+713691157
+$ sh -c './i2c-twinbench --u1 >i2c-samples-i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+713814038
+$ test -e /dev/i2c1
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-16 04:42 /dev/i2c1
+sim stdin: set climate temperature_c 22.5
+sim stdin: set climate humidity_pct 65.0
+$ rm -f i2c-sht3x-supervisor.pid i2c-sht3x.pid i2c-sht3x.status
+$ sh -c 'sh -c '"'"'./temp-humidity-sht3x >i2c-sht3x.log 2>&1 < /dev/null & child=$!; echo "$child" >i2c-sht3x.pid; wait "$child"; echo $? >i2c-sht3x.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >i2c-sht3x-supervisor.pid; echo "$supervisor"'
+714285079
+Launch temp-humidity-sht3x: elapsed_s=1.119355 limit_s=5
+$ cat i2c-sht3x-supervisor.pid
+714285079
+$ cat i2c-sht3x.pid
+714297361
+$ test -s i2c-sht3x.pid
+$ cat i2c-sht3x.pid
+714297361
+Started temp-humidity-sht3x pid=714297361
+$ cat i2c-sht3x-supervisor.pid
+714285079
+sim stdin: set climate temperature_c 31.25
+sim stdin: set climate humidity_pct 65.0
+$ kill -TERM 714297361
+$ test -s i2c-sht3x.status
+$ cat i2c-sht3x.status
+0
+$ cat i2c-sht3x.log
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 22.50°C, Humidity: 65.00%
+Temp: 31.25°C, Humidity: 65.00%
+Temp: 31.25°C, Humidity: 65.00%
+Temp: 31.25°C, Humidity: 65.00%
+Temp: 31.25°C, Humidity: 65.00%
+Temp: 31.25°C, Humidity: 65.00%
+sim stdin: quit
+PASS sht3x seq=32 t_ns=456701246478000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=34 t_ns=456701769956000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=36 t_ns=456702292193008 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=38 t_ns=456702816866000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=40 t_ns=456703340956000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=42 t_ns=456703863632000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=44 t_ns=456704386503008 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=46 t_ns=456704911887008 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=48 t_ns=456705435354000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=50 t_ns=456705958038000 raw=62beada66639 sample=(22.5, 65.0)
+PASS sht3x seq=52 t_ns=456706487662000 raw=6f8bdda66639 sample=(31.25, 65.0)
+PASS sht3x seq=54 t_ns=456707018723008 raw=6f8bdda66639 sample=(31.25, 65.0)
+PASS sht3x seq=56 t_ns=456707552784000 raw=6f8bdda66639 sample=(31.25, 65.0)
+PASS sht3x seq=58 t_ns=456708081070000 raw=6f8bdda66639 sample=(31.25, 65.0)
+PASS sht3x seq=60 t_ns=456708604732000 raw=6f8bdda66639 sample=(31.25, 65.0)
+PASS: sht3x host A -> B; 15 sample lines equal 15 read transactions
+$ cat i2c-samples-twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=58521
+TB_LINK_CONNECTED
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+$ cat i2c-samples-i2c-twinbench.log
+$ kill -0 714297361
+/data/home/root/twinbench/run.sh[2]: kill: 714297361: No such process
+$ kill -0 714297361
+/data/home/root/twinbench/run.sh[2]: kill: 714297361: No such process
+$ kill -0 714297361
+/data/home/root/twinbench/run.sh[2]: kill: 714297361: No such process
+$ kill -0 714285079
+/data/home/root/twinbench/run.sh[2]: kill: 714285079: No such process
+$ kill -0 714285079
+/data/home/root/twinbench/run.sh[2]: kill: 714285079: No such process
+$ kill -0 714285079
+/data/home/root/twinbench/run.sh[2]: kill: 714285079: No such process
+$ kill -0 713814038
+$ kill -TERM 713814038
+$ kill -0 713814038
+/data/home/root/twinbench/run.sh[2]: kill: 713814038: No such process
+$ kill -0 713814038
+/data/home/root/twinbench/run.sh[2]: kill: 713814038: No such process
+$ kill -0 713691157
+$ kill -TERM 713691157
+$ kill -0 713691157
+/data/home/root/twinbench/run.sh[2]: kill: 713691157: No such process
+$ kill -0 713691157
+/data/home/root/twinbench/run.sh[2]: kill: 713691157: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ uv run twinbench sim --bench scenarios/bh1750.toml --port 0
+$ sh -c './twinbenchd 10.0.2.2 58743 >i2c-samples-twinbenchd.log 2>&1 < /dev/null & echo $!'
+717475861
+$ sh -c './i2c-twinbench --u1 >i2c-samples-i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+717602838
+$ test -e /dev/i2c1
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-16 04:42 /dev/i2c1
+sim stdin: set light illuminance_lux 123.0
+$ rm -f i2c-bh1750-supervisor.pid i2c-bh1750.pid i2c-bh1750.status
+$ sh -c 'sh -c '"'"'./light-sensor-bh-1750 >i2c-bh1750.log 2>&1 < /dev/null & child=$!; echo "$child" >i2c-bh1750.pid; wait "$child"; echo $? >i2c-bh1750.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >i2c-bh1750-supervisor.pid; echo "$supervisor"'
+718073879
+Launch light-sensor-bh-1750: elapsed_s=1.022504 limit_s=5
+$ cat i2c-bh1750-supervisor.pid
+718073879
+$ cat i2c-bh1750.pid
+718086163
+$ test -s i2c-bh1750.pid
+$ cat i2c-bh1750.pid
+718086163
+Started light-sensor-bh-1750 pid=718086163
+$ cat i2c-bh1750-supervisor.pid
+718073879
+sim stdin: set light illuminance_lux 456.0
+$ kill -TERM 718086163
+$ test -s i2c-bh1750.status
+$ cat i2c-bh1750.status
+0
+$ cat i2c-bh1750.log
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 123
+lux: 456
+lux: 456
+lux: 456
+lux: 456
+lux: 456
+lux: 456
+lux: 456
+sim stdin: quit
+PASS bh1750 seq=30 t_ns=456735310658000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=31 t_ns=456735514562000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=32 t_ns=456735718496000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=33 t_ns=456735921583008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=34 t_ns=456736125447008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=35 t_ns=456736331013008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=36 t_ns=456736535781008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=37 t_ns=456736738938000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=38 t_ns=456736941903008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=39 t_ns=456737146535008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=40 t_ns=456737349549008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=41 t_ns=456737553125008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=42 t_ns=456737757135008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=43 t_ns=456737960991008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=44 t_ns=456738165696000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=45 t_ns=456738369819008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=46 t_ns=456738572992000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=47 t_ns=456738775532000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=48 t_ns=456738979421008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=49 t_ns=456739186521008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=50 t_ns=456739390489008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=51 t_ns=456739593964000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=52 t_ns=456739797602000 raw=0094 sample=(123.0,)
+PASS bh1750 seq=53 t_ns=456740000389008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=54 t_ns=456740203573008 raw=0094 sample=(123.0,)
+PASS bh1750 seq=55 t_ns=456740408887008 raw=0224 sample=(456.0,)
+PASS bh1750 seq=56 t_ns=456740615467008 raw=0224 sample=(456.0,)
+PASS bh1750 seq=57 t_ns=456740823141008 raw=0224 sample=(456.0,)
+PASS bh1750 seq=58 t_ns=456741028695008 raw=0224 sample=(456.0,)
+PASS bh1750 seq=59 t_ns=456741233430000 raw=0224 sample=(456.0,)
+PASS bh1750 seq=60 t_ns=456741438054000 raw=0224 sample=(456.0,)
+PASS bh1750 seq=61 t_ns=456741641621008 raw=0224 sample=(456.0,)
+PASS: bh1750 host A -> B; 32 sample lines equal 32 read transactions
+$ cat i2c-samples-twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=58743
+TB_LINK_CONNECTED
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+$ cat i2c-samples-i2c-twinbench.log
+$ kill -0 718086163
+/data/home/root/twinbench/run.sh[2]: kill: 718086163: No such process
+$ kill -0 718086163
+/data/home/root/twinbench/run.sh[2]: kill: 718086163: No such process
+$ kill -0 718086163
+/data/home/root/twinbench/run.sh[2]: kill: 718086163: No such process
+$ kill -0 718073879
+/data/home/root/twinbench/run.sh[2]: kill: 718073879: No such process
+$ kill -0 718073879
+/data/home/root/twinbench/run.sh[2]: kill: 718073879: No such process
+$ kill -0 718073879
+/data/home/root/twinbench/run.sh[2]: kill: 718073879: No such process
+$ kill -0 717602838
+$ kill -TERM 717602838
+$ kill -0 717602838
+/data/home/root/twinbench/run.sh[2]: kill: 717602838: No such process
+$ kill -0 717602838
+/data/home/root/twinbench/run.sh[2]: kill: 717602838: No such process
+$ kill -0 717475861
+$ kill -TERM 717475861
+$ kill -0 717475861
+/data/home/root/twinbench/run.sh[2]: kill: 717475861: No such process
+$ kill -0 717475861
+/data/home/root/twinbench/run.sh[2]: kill: 717475861: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ uv run twinbench sim --bench scenarios/lcd1602.toml --port 0
+$ sh -c './twinbenchd 10.0.2.2 58994 >i2c-samples-twinbenchd.log 2>&1 < /dev/null & echo $!'
+721186837
+$ sh -c './i2c-twinbench --u1 >i2c-samples-i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+721305622
+$ test -e /dev/i2c1
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-16 04:43 /dev/i2c1
+$ rm -f i2c-lcd1602-supervisor.pid i2c-lcd1602.pid i2c-lcd1602.status
+$ sh -c 'sh -c '"'"'./lcd-1602 >i2c-lcd1602.log 2>&1 < /dev/null & child=$!; echo "$child" >i2c-lcd1602.pid; wait "$child"; echo $? >i2c-lcd1602.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >i2c-lcd1602-supervisor.pid; echo "$supervisor"'
+721780759
+Launch lcd-1602: elapsed_s=0.949010 limit_s=5
+$ cat i2c-lcd1602-supervisor.pid
+721780759
+$ cat i2c-lcd1602.pid
+721793043
+$ test -s i2c-lcd1602.pid
+$ cat i2c-lcd1602.pid
+721793043
+Started lcd-1602 pid=721793043
+$ cat i2c-lcd1602-supervisor.pid
+721780759
+$ test -s i2c-lcd1602.status
+$ cat i2c-lcd1602.status
+0
+$ cat i2c-lcd1602.log
+sim stdin: quit
+PASS LCD window=0 t_ns=456768937545008 lines=('Hello, world!   ', 'C on QNX!       ')
+PASS LCD window=1 t_ns=456769604383008 lines=('Hello, world!   ', ' on QNX!        ')
+PASS LCD window=2 t_ns=456770308019008 lines=('Hello, world!   ', 'on QNX!         ')
+PASS LCD window=3 t_ns=456771007939008 lines=('Hello, world!   ', 'n QNX!          ')
+PASS LCD window=4 t_ns=456771706724000 lines=('Hello, world!   ', ' QNX!           ')
+PASS LCD window=5 t_ns=456772416155008 lines=('Hello, world!   ', 'QNX!            ')
+PASS LCD window=6 t_ns=456773084275008 lines=('Hello, world!   ', 'NX!             ')
+PASS LCD window=7 t_ns=456773993246000 lines=('Hello, world!   ', 'X!              ')
+PASS LCD window=8 t_ns=456774892684000 lines=('Hello, world!   ', '!               ')
+PASS LCD window=9 t_ns=456775707769008 lines=('Hello, world!   ', '                ')
+PASS LCD window=10 t_ns=456776552576000 lines=('Hello, world!   ', '               C')
+PASS LCD window=11 t_ns=456777380975008 lines=('Hello, world!   ', '              C ')
+PASS LCD window=12 t_ns=456778271735008 lines=('Hello, world!   ', '             C o')
+PASS LCD window=13 t_ns=456779172883008 lines=('Hello, world!   ', '            C on')
+PASS LCD window=14 t_ns=456780090267008 lines=('Hello, world!   ', '           C on ')
+PASS LCD window=15 t_ns=456780964382000 lines=('Hello, world!   ', '          C on Q')
+PASS LCD window=16 t_ns=456781824924000 lines=('Hello, world!   ', '         C on QN')
+PASS LCD window=17 t_ns=456782673771008 lines=('Hello, world!   ', '        C on QNX')
+PASS LCD window=18 t_ns=456783497144000 lines=('Hello, world!   ', '       C on QNX!')
+PASS LCD window=19 t_ns=456784404064000 lines=('Hello, world!   ', '      C on QNX! ')
+PASS LCD window=20 t_ns=456785263703008 lines=('Hello, world!   ', '     C on QNX!  ')
+PASS LCD window=21 t_ns=456786160204000 lines=('Hello, world!   ', '    C on QNX!   ')
+PASS LCD window=22 t_ns=456787028574000 lines=('Hello, world!   ', '   C on QNX!    ')
+PASS LCD window=23 t_ns=456787869600000 lines=('Hello, world!   ', '  C on QNX!     ')
+PASS LCD window=24 t_ns=456788713041008 lines=('Hello, world!   ', ' C on QNX!      ')
+PASS LCD window=25 t_ns=456789609062000 lines=('Hello, world!   ', 'C on QNX!       ')
+PASS LCD window=26 t_ns=456790500135008 lines=('Hello, world!   ', ' on QNX!        ')
+PASS LCD window=27 t_ns=456791390762000 lines=('Hello, world!   ', 'on QNX!         ')
+PASS LCD window=28 t_ns=456792247702000 lines=('Hello, world!   ', 'n QNX!          ')
+PASS LCD window=29 t_ns=456793094911008 lines=('Hello, world!   ', ' QNX!           ')
+PASS LCD window=30 t_ns=456793900899008 lines=('Hello, world!   ', 'QNX!            ')
+PASS LCD window=31 t_ns=456794783429008 lines=('Hello, world!   ', 'NX!             ')
+PASS LCD window=32 t_ns=456795680593008 lines=('Hello, world!   ', 'X!              ')
+PASS LCD window=33 t_ns=456796588718000 lines=('Hello, world!   ', '!               ')
+PASS LCD window=34 t_ns=456797480572000 lines=('Hello, world!   ', '                ')
+PASS LCD window=35 t_ns=456798327657008 lines=('Hello, world!   ', '               C')
+PASS LCD window=36 t_ns=456799151275008 lines=('Hello, world!   ', '              C ')
+PASS LCD window=37 t_ns=456800015649008 lines=('Hello, world!   ', '             C o')
+PASS LCD window=38 t_ns=456800929277008 lines=('Hello, world!   ', '            C on')
+PASS LCD window=39 t_ns=456801832519008 lines=('Hello, world!   ', '           C on ')
+PASS LCD window=40 t_ns=456802763746000 lines=('Hello, world!   ', '          C on Q')
+PASS LCD window=41 t_ns=456803682572000 lines=('Hello, world!   ', '         C on QN')
+PASS LCD window=42 t_ns=456804493762000 lines=('Hello, world!   ', '        C on QNX')
+PASS LCD window=43 t_ns=456805323005008 lines=('Hello, world!   ', '       C on QNX!')
+PASS LCD window=44 t_ns=456806158078000 lines=('Hello, world!   ', '      C on QNX! ')
+PASS LCD window=45 t_ns=456807045790000 lines=('Hello, world!   ', '     C on QNX!  ')
+PASS LCD window=46 t_ns=456807966039008 lines=('Hello, world!   ', '    C on QNX!   ')
+PASS LCD window=47 t_ns=456808872727008 lines=('Hello, world!   ', '   C on QNX!    ')
+PASS LCD window=48 t_ns=456809732267008 lines=('Hello, world!   ', '  C on QNX!     ')
+PASS LCD window=49 t_ns=456810583273008 lines=('Hello, world!   ', ' C on QNX!      ')
+PASS LCD window=50 t_ns=456811467098000 lines=('Hello, world!   ', 'C on QNX!       ')
+PASS LCD window=51 t_ns=456812319350000 lines=('Hello, world!   ', ' on QNX!        ')
+PASS LCD window=52 t_ns=456813212018000 lines=('Hello, world!   ', 'on QNX!         ')
+PASS LCD window=53 t_ns=456814071020000 lines=('Hello, world!   ', 'n QNX!          ')
+PASS LCD window=54 t_ns=456814907239008 lines=('Hello, world!   ', ' QNX!           ')
+PASS LCD window=55 t_ns=456815755371008 lines=('Hello, world!   ', 'QNX!            ')
+PASS LCD window=56 t_ns=456816607823008 lines=('Hello, world!   ', 'NX!             ')
+PASS LCD window=57 t_ns=456817455279008 lines=('Hello, world!   ', 'X!              ')
+PASS LCD window=58 t_ns=456818335883008 lines=('Hello, world!   ', '!               ')
+PASS LCD window=59 t_ns=456819225380000 lines=('Hello, world!   ', '                ')
+PASS LCD window=60 t_ns=456820106753008 lines=('Hello, world!   ', '               C')
+PASS LCD window=61 t_ns=456820950341008 lines=('Hello, world!   ', '              C ')
+PASS LCD window=62 t_ns=456821765855008 lines=('Hello, world!   ', '             C o')
+PASS LCD window=63 t_ns=456822631641008 lines=('Hello, world!   ', '            C on')
+PASS LCD window=64 t_ns=456823537379008 lines=('Hello, world!   ', '           C on ')
+PASS LCD window=65 t_ns=456824432608000 lines=('Hello, world!   ', '          C on Q')
+PASS LCD window=66 t_ns=456825349842000 lines=('Hello, world!   ', '         C on QN')
+PASS LCD window=67 t_ns=456826190239008 lines=('Hello, world!   ', '        C on QNX')
+PASS LCD window=68 t_ns=456827008796000 lines=('Hello, world!   ', '       C on QNX!')
+PASS LCD window=69 t_ns=456827866956000 lines=('Hello, world!   ', '      C on QNX! ')
+PASS LCD window=70 t_ns=456828752305008 lines=('Hello, world!   ', '     C on QNX!  ')
+PASS LCD window=71 t_ns=456829654361008 lines=('Hello, world!   ', '    C on QNX!   ')
+PASS LCD window=72 t_ns=456830551866000 lines=('Hello, world!   ', '   C on QNX!    ')
+PASS LCD window=73 t_ns=456831430520000 lines=('Hello, world!   ', '  C on QNX!     ')
+PASS LCD window=74 t_ns=456832290844000 lines=('Hello, world!   ', ' C on QNX!      ')
+PASS: LCD Hello, world!; all 75 marquee windows C on QNX!; final clear; 7794 writes
+$ cat i2c-samples-twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=58994
+TB_LINK_CONNECTED
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+$ cat i2c-samples-i2c-twinbench.log
+$ kill -0 721793043
+/data/home/root/twinbench/run.sh[2]: kill: 721793043: No such process
+$ kill -0 721793043
+/data/home/root/twinbench/run.sh[2]: kill: 721793043: No such process
+$ kill -0 721793043
+/data/home/root/twinbench/run.sh[2]: kill: 721793043: No such process
+$ kill -0 721780759
+/data/home/root/twinbench/run.sh[2]: kill: 721780759: No such process
+$ kill -0 721780759
+/data/home/root/twinbench/run.sh[2]: kill: 721780759: No such process
+$ kill -0 721780759
+/data/home/root/twinbench/run.sh[2]: kill: 721780759: No such process
+$ kill -0 721305622
+$ kill -TERM 721305622
+$ kill -0 721305622
+/data/home/root/twinbench/run.sh[2]: kill: 721305622: No such process
+$ kill -0 721305622
+/data/home/root/twinbench/run.sh[2]: kill: 721305622: No such process
+$ kill -0 721186837
+$ kill -TERM 721186837
+$ kill -0 721186837
+/data/home/root/twinbench/run.sh[2]: kill: 721186837: No such process
+$ kill -0 721186837
+/data/home/root/twinbench/run.sh[2]: kill: 721186837: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ uv run twinbench sim --bench scenarios/sht3x.toml --port 0
+$ sh -c './twinbenchd 10.0.2.2 59273 >i2c-samples-twinbenchd.log 2>&1 < /dev/null & echo $!'
+724803605
+$ sh -c './i2c-twinbench --u1 >i2c-samples-i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+724926486
+$ test -e /dev/i2c1
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-16 04:44 /dev/i2c1
+$ rm -f i2c-missing-supervisor.pid i2c-missing.pid i2c-missing.status
+$ sh -c 'sh -c '"'"'./light-sensor-bh-1750 >i2c-missing.log 2>&1 < /dev/null & child=$!; echo "$child" >i2c-missing.pid; wait "$child"; echo $? >i2c-missing.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >i2c-missing-supervisor.pid; echo "$supervisor"'
+725405719
+Launch light-sensor-bh-1750: elapsed_s=1.008862 limit_s=5
+$ cat i2c-missing-supervisor.pid
+725405719
+$ cat i2c-missing.pid
+725418003
+$ test -s i2c-missing.pid
+$ cat i2c-missing.pid
+725418003
+Started light-sensor-bh-1750 pid=725418003
+$ cat i2c-missing-supervisor.pid
+725405719
+$ test -s i2c-missing.status
+$ cat i2c-missing.status
+255
+$ cat i2c-missing.log
+error with devctl: Input/output error
+Failed to write byte
+Missing-model sample exit: elapsed_s=3.001074 limit_s=8
+sim stdin: quit
+PASS: absent model host NAK seq=29 t_ns=456863192543008 bus=1 address=0x23 status=1
+PASS: expected error without hanging; exit=255; sample says 'Failed to write byte'
+$ cat i2c-samples-twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=59273
+TB_LINK_CONNECTED
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+$ cat i2c-samples-i2c-twinbench.log
+TB_I2C_RPC_FAILED status=-1 errno=6
+$ kill -0 725418003
+/data/home/root/twinbench/run.sh[2]: kill: 725418003: No such process
+$ kill -0 725418003
+/data/home/root/twinbench/run.sh[2]: kill: 725418003: No such process
+$ kill -0 725418003
+/data/home/root/twinbench/run.sh[2]: kill: 725418003: No such process
+$ kill -0 725405719
+/data/home/root/twinbench/run.sh[2]: kill: 725405719: No such process
+$ kill -0 725405719
+/data/home/root/twinbench/run.sh[2]: kill: 725405719: No such process
+$ kill -0 725405719
+/data/home/root/twinbench/run.sh[2]: kill: 725405719: No such process
+$ kill -0 724926486
+$ kill -TERM 724926486
+$ kill -0 724926486
+/data/home/root/twinbench/run.sh[2]: kill: 724926486: No such process
+$ kill -0 724926486
+/data/home/root/twinbench/run.sh[2]: kill: 724926486: No such process
+$ kill -0 724803605
+$ kill -TERM 724803605
+$ kill -0 724803605
+/data/home/root/twinbench/run.sh[2]: kill: 724803605: No such process
+$ kill -0 724803605
+/data/home/root/twinbench/run.sh[2]: kill: 724803605: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ uv run twinbench sim --bench scenarios/bh1750.toml --port 0
+$ sh -c './twinbenchd 10.0.2.2 59439 >i2c-samples-twinbenchd.log 2>&1 < /dev/null & echo $!'
+728465429
+$ sh -c './i2c-twinbench --u1 >i2c-samples-i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+728592406
+$ test -e /dev/i2c1
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-16 04:45 /dev/i2c1
+$ rm -f i2c-disconnected-supervisor.pid i2c-disconnected.pid i2c-disconnected.status
+$ sh -c 'sh -c '"'"'./light-sensor-bh-1750 >i2c-disconnected.log 2>&1 < /dev/null & child=$!; echo "$child" >i2c-disconnected.pid; wait "$child"; echo $? >i2c-disconnected.status'"'"' < /dev/null > /dev/null 2>&1 & supervisor=$!; echo "$supervisor" >i2c-disconnected-supervisor.pid; echo "$supervisor"'
+729067543
+Launch light-sensor-bh-1750: elapsed_s=0.953588 limit_s=5
+$ cat i2c-disconnected-supervisor.pid
+729067543
+$ cat i2c-disconnected.pid
+729079825
+$ test -s i2c-disconnected.pid
+$ cat i2c-disconnected.pid
+729079825
+Started light-sensor-bh-1750 pid=729079825
+$ cat i2c-disconnected-supervisor.pid
+729067543
+sim stdin: quit
+$ test -s i2c-disconnected.status
+$ cat i2c-disconnected.status
+255
+$ cat i2c-disconnected.log
+error with devctl: Input/output error
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+lux: 100
+Failed to read bytes
+Failed to read lux
+Disconnected sample exit: elapsed_s=2.695303 limit_s=8
+PASS: expected error without hanging; exit=255; sample says 'Failed to read lux'
+$ cat i2c-samples-twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=59439
+TB_LINK_CONNECTED
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+$ cat i2c-samples-i2c-twinbench.log
+TB_I2C_RPC_FAILED status=-1 errno=5
+$ kill -0 729079825
+/data/home/root/twinbench/run.sh[2]: kill: 729079825: No such process
+$ kill -0 729079825
+/data/home/root/twinbench/run.sh[2]: kill: 729079825: No such process
+$ kill -0 729079825
+/data/home/root/twinbench/run.sh[2]: kill: 729079825: No such process
+$ kill -0 729067543
+/data/home/root/twinbench/run.sh[2]: kill: 729067543: No such process
+$ kill -0 729067543
+/data/home/root/twinbench/run.sh[2]: kill: 729067543: No such process
+$ kill -0 729067543
+/data/home/root/twinbench/run.sh[2]: kill: 729067543: No such process
+$ kill -0 728592406
+$ kill -TERM 728592406
+$ kill -0 728592406
+/data/home/root/twinbench/run.sh[2]: kill: 728592406: No such process
+$ kill -0 728592406
+/data/home/root/twinbench/run.sh[2]: kill: 728592406: No such process
+$ kill -0 728465429
+$ kill -TERM 728465429
+$ kill -0 728465429
+/data/home/root/twinbench/run.sh[2]: kill: 728465429: No such process
+$ kill -0 728465429
+/data/home/root/twinbench/run.sh[2]: kill: 728465429: No such process
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+Not covered (no models): adafruit-imu-bno055, imu-icm20948, sn3218a-rgb-led, pcf8591-ggboard, pcf8591-10kpot, pcf8591-10kpot-led-control; see README.md#official-sample-compatibility for the full compatibility matrix
+Full CLI observations retained in --output: sht3x-0.log
+Full CLI observations retained in --output: bh1750-1.log
+Full CLI observations retained in --output: lcd1602-2.log
+Full CLI observations retained in --output: sht3x-3.log
+Full CLI observations retained in --output: bh1750-4.log
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ rm -f run.sh i2c-bh1750-supervisor.pid i2c-bh1750.log i2c-bh1750.pid i2c-bh1750.status i2c-disconnected-supervisor.pid i2c-disconnected.log i2c-disconnected.pid i2c-disconnected.status i2c-lcd1602-supervisor.pid i2c-lcd1602.log i2c-lcd1602.pid i2c-lcd1602.status i2c-missing-supervisor.pid i2c-missing.log i2c-missing.pid i2c-missing.status i2c-samples-i2c-twinbench.log i2c-samples-twinbenchd.log i2c-sht3x-supervisor.pid i2c-sht3x.log i2c-sht3x.pid i2c-sht3x.status i2c-twinbench lcd-1602 light-sensor-bh-1750 temp-humidity-sht3x twinbenchd
+Cleanup: tracked guest PIDs remaining=[]; /dev/gpio and /dev/i2c1 absent checked
+PASS: live checks completed

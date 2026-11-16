@@ -1,0 +1,89 @@
+name = "run-relay"
+target = "twin"
+
+[[devices]]
+name = "relay"
+kind = "relay"
+pin = 17
+
+[[devices]]
+name = "button"
+kind = "button"
+pin = 19
+contact_level = 1
+
+[[steps]]
+name = "Button pull"
+kind = "twin"
+command = "PUD 19 1"
+
+[[steps]]
+name = "Relay output"
+kind = "twin"
+command = "SELECT 17 1"
+
+[[steps]]
+name = "Ready"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "gpio", pin = 17, select = "output" }
+
+[[steps]]
+name = "Open initially"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+
+[[steps]]
+name = "Press"
+kind = "press"
+device = "button"
+
+[[steps]]
+name = "Program activates"
+kind = "twin"
+command = "WRITE 17 1"
+
+[[steps]]
+name = "Closed"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = true }
+
+[[steps]]
+name = "Debounce interval"
+kind = "observe"
+duration_ms = 250
+
+[[steps]]
+name = "Release"
+kind = "release"
+device = "button"
+
+[[steps]]
+name = "Program deactivates"
+kind = "twin"
+command = "WRITE 17 0"
+
+[[steps]]
+name = "Open again"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+
+[[steps]]
+name = "Finish"
+kind = "observe"
+duration_ms = 20
+
+[[checks]]
+name = "Contact closes"
+kind = "eventually"
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = true }
+after = "Press"
+
+[[checks]]
+name = "Contact opens"
+kind = "eventually"
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+after = "Release"

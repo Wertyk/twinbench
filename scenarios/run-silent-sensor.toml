@@ -1,0 +1,55 @@
+# Expected FAIL: the silent model causes a target I2C_TIMEOUT; removing the fault
+# changes the verdict to PASS. The indicator pause is explicitly scripted here,
+# not caused by a QNX program. A causal program/indicator story requires QEMU.
+name = "Silent sensor times out"
+target = "twin"
+
+[[devices]]
+name = "climate"
+kind = "sht3x"
+bus = 1
+address = 68
+
+[[devices]]
+name = "indicator"
+kind = "led"
+pin = 16
+
+[[steps]]
+name = "Configure indicator"
+kind = "twin"
+command = "SELECT 16 1"
+
+[[steps]]
+name = "Sensor stops answering"
+kind = "model_fault"
+device = "climate"
+fault = "silence"
+
+[[steps]]
+name = "Last heartbeat"
+kind = "twin"
+command = "WRITE 16 1"
+
+[[steps]]
+name = "Program awaits sensor"
+kind = "twin"
+command = "I2C_SENDRECV 1 68 1 100000000 6 2c06"
+
+[[steps]]
+name = "Observe sensor timeout"
+kind = "observe"
+duration_ms = 150
+
+[[checks]]
+name = "Sensor transaction does not time out"
+kind = "never"
+after = "Configure indicator"
+condition = { kind = "i2c", bus = 1, address = 68, status = "timeout" }
+
+[[checks]]
+name = "Scripted indicator pause remains bounded"
+kind = "max_gap"
+after = "Configure indicator"
+max_gap_ms = 2000
+condition = { kind = "gpio_edge", pin = 16, source = "out", edge = "rising" }

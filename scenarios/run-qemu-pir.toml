@@ -1,0 +1,62 @@
+# Scoped compatibility assertions; all conditions use target timestamps.
+name = "QEMU matrix pir-sensor"
+target = "qemu"
+[program]
+sample = "pir-sensor"
+i2c = false
+
+[[devices]]
+name = "pir"
+kind = "pir"
+pin = 21
+hold_ns = 3000000000
+
+[[devices]]
+name = "led"
+kind = "led"
+pin = 20
+
+[[steps]]
+name = "Program configures output"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "gpio", pin = 20, select = "output" }
+
+[[steps]]
+name = "Motion"
+kind = "motion"
+device = "pir"
+
+[[steps]]
+name = "Motion lights LED"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = true }
+
+[[steps]]
+name = "Cover PIR hold"
+kind = "observe"
+duration_ms = 4000
+
+[[steps]]
+name = "LED off after hold"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = false }
+
+[[checks]]
+name = "Model detects motion"
+kind = "eventually"
+condition = { kind = "display", device = "pir", field = "value", op = "eq", value = true }
+
+[[checks]]
+name = "Model LED lights on motion"
+kind = "eventually"
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = true }
+after = "Motion"
+
+[[checks]]
+name = "Model LED clears"
+kind = "eventually"
+condition = { kind = "display", device = "led", field = "value", op = "eq", value = false }
+after = "LED off after hold"

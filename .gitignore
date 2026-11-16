@@ -1,0 +1,36 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+
+# C / CMake
+build/
+target/build*/
+/guide/examples/build/
+compile_commands.json
+
+# QNX sources fetched at build time — proprietary or third-party, never committed
+third_party/qnx/
+
+# QNX images, installers and QEMU artefacts — the license forbids redistribution
+image/output/
+*.run
+*.ifs
+*.img
+*.qcow2
+
+# Playwright
+test-results/
+playwright-report/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

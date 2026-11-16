@@ -1,0 +1,701 @@
+{
+  "recorded": true,
+  "date": "2026-11-15T08:10:37+00:00",
+  "configuration": "QNX 8.0 aarch64le / QEMU accelerator=tcg",
+  "revision": "fb1f9dfeeee15b5e1fbc0b986a141633ebe44775",
+  "programs": [
+    {
+      "name": "7-segment-display",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 29,
+          "t_ns": 382928438447008,
+          "fields": {
+            "pin": 19,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 30,
+          "t_ns": 382928438971008,
+          "fields": {
+            "pin": 26,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 31,
+          "t_ns": 382928439223008,
+          "fields": {
+            "pin": 25,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 32,
+          "t_ns": 382928439511008,
+          "fields": {
+            "pin": 20,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 33,
+          "t_ns": 382928439780000,
+          "fields": {
+            "pin": 21,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 34,
+          "t_ns": 382928440984000,
+          "fields": {
+            "pin": 13,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 35,
+          "t_ns": 382928441236000,
+          "fields": {
+            "pin": 6,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 36,
+          "t_ns": 382928441471008,
+          "fields": {
+            "pin": 12,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "4-digit-7-segment-display",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 29,
+          "t_ns": 382938796086000,
+          "fields": {
+            "pin": 23,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 30,
+          "t_ns": 382938796428000,
+          "fields": {
+            "pin": 6,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 31,
+          "t_ns": 382938796630000,
+          "fields": {
+            "pin": 20,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 32,
+          "t_ns": 382938796796000,
+          "fields": {
+            "pin": 5,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 33,
+          "t_ns": 382938796940000,
+          "fields": {
+            "pin": 24,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 34,
+          "t_ns": 382938797348000,
+          "fields": {
+            "pin": 19,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 35,
+          "t_ns": 382938797487008,
+          "fields": {
+            "pin": 12,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 36,
+          "t_ns": 382938797922000,
+          "fields": {
+            "pin": 21,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 37,
+          "t_ns": 382938798042000,
+          "fields": {
+            "pin": 18,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 38,
+          "t_ns": 382938798184000,
+          "fields": {
+            "pin": 13,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 39,
+          "t_ns": 382938798586000,
+          "fields": {
+            "pin": 26,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 40,
+          "t_ns": 382938798745008,
+          "fields": {
+            "pin": 25,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "keypad-numeric",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 29,
+          "t_ns": 382950117340000,
+          "fields": {
+            "pin": 18,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 33,
+          "t_ns": 382950118554000,
+          "fields": {
+            "pin": 23,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 37,
+          "t_ns": 382950119193008,
+          "fields": {
+            "pin": 24,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 41,
+          "t_ns": 382950119893008,
+          "fields": {
+            "pin": 25,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 31,
+          "t_ns": 382950118072000,
+          "fields": {
+            "pin": 12,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 35,
+          "t_ns": 382950119079008,
+          "fields": {
+            "pin": 16,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 39,
+          "t_ns": 382950119650000,
+          "fields": {
+            "pin": 20,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 43,
+          "t_ns": 382950120475008,
+          "fields": {
+            "pin": 21,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "led-rgb-4-wire",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 29,
+          "t_ns": 382959658698000,
+          "fields": {
+            "pin": 17,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 30,
+          "t_ns": 382959659073008,
+          "fields": {
+            "pin": 27,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 31,
+          "t_ns": 382959659183008,
+          "fields": {
+            "pin": 22,
+            "level": 0,
+            "select": 1,
+            "pull": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "rotary-encoder",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 29,
+          "t_ns": 382969928480000,
+          "fields": {
+            "pin": 17,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 31,
+          "t_ns": 382969929625008,
+          "fields": {
+            "pin": 18,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "GPIO_OUT",
+          "seq": 33,
+          "t_ns": 382969930052000,
+          "fields": {
+            "pin": 27,
+            "level": 0,
+            "select": 0,
+            "pull": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "adafruit-imu-bno055",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383016162357008,
+          "fields": {
+            "bus": 1,
+            "address": 40,
+            "stop": 1,
+            "read_len": 1,
+            "data": "00"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "imu-icm20948",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383025545466000,
+          "fields": {
+            "bus": 1,
+            "address": 105,
+            "stop": 1,
+            "read_len": 0,
+            "data": "7f00"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "sn3218a-rgb-led",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383035297861008,
+          "fields": {
+            "bus": 1,
+            "address": 84,
+            "stop": 1,
+            "read_len": 0,
+            "data": "17ff"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "pcf8591-10kpot",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383044663701008,
+          "fields": {
+            "bus": 1,
+            "address": 72,
+            "stop": 1,
+            "read_len": 1,
+            "data": "40"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "pcf8591-10kpot-led-control",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383053862478000,
+          "fields": {
+            "bus": 1,
+            "address": 72,
+            "stop": 1,
+            "read_len": 1,
+            "data": "40"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "pcf8591-ggboard",
+      "frames": [
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "rx",
+          "type": "I2C_XFER_REQ",
+          "seq": 29,
+          "t_ns": 383063296873008,
+          "fields": {
+            "bus": 1,
+            "address": 72,
+            "stop": 1,
+            "read_len": 1,
+            "data": "40"
+          }
+        },
+        {
+          "event": "frame",
+          "session": 1,
+          "direction": "tx",
+          "type": "I2C_XFER_RESP",
+          "seq": 29,
+          "t_ns": 0,
+          "fields": {
+            "status": 1,
+            "data": ""
+          }
+        }
+      ]
+    }
+  ]
+}

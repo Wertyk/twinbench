@@ -1,0 +1,1273 @@
+{
+  "recorded": true,
+  "configuration": "QNX 8.0 aarch64le / QEMU TCG",
+  "date": "2026-11-15",
+  "source": "rotary-encoder/c/src/rotary-encoder.c:67-76,191-217",
+  "runs": [
+    {
+      "label": "tiny",
+      "edge_ns": 10000,
+      "verdict": "FAIL",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "FAIL",
+          "reason": "Program output missing 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "FAIL",
+          "reason": "Program output missing 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "FAIL",
+          "reason": "Program output missing 'Rotated to 2\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 27,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395783359256000,
+          "applied_ns": 395783362512000
+        },
+        {
+          "seq": 28,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395783359266000,
+          "applied_ns": 395783363599008
+        },
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395783359276000,
+          "applied_ns": 395783363963008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395783359286000,
+          "applied_ns": 395783364254000
+        },
+        {
+          "seq": 52,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395783630980000,
+          "applied_ns": 395783631324000
+        },
+        {
+          "seq": 53,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395783630990000,
+          "applied_ns": 395783631815008
+        },
+        {
+          "seq": 54,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395783631000000,
+          "applied_ns": 395783632179008
+        },
+        {
+          "seq": 55,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395783631010000,
+          "applied_ns": 395783632494000
+        },
+        {
+          "seq": 56,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395783631020000,
+          "applied_ns": 395783632806000
+        },
+        {
+          "seq": 57,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395783631030000,
+          "applied_ns": 395783633149008
+        },
+        {
+          "seq": 58,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395783631040000,
+          "applied_ns": 395783633560000
+        },
+        {
+          "seq": 59,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395783631050000,
+          "applied_ns": 395783633864000
+        },
+        {
+          "seq": 60,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395783631060000,
+          "applied_ns": 395783634503008
+        },
+        {
+          "seq": 61,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395783631070000,
+          "applied_ns": 395783634873008
+        },
+        {
+          "seq": 62,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395783631080000,
+          "applied_ns": 395783635346000
+        },
+        {
+          "seq": 63,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395783631090000,
+          "applied_ns": 395783635631008
+        }
+      ]
+    },
+    {
+      "label": "5ms",
+      "edge_ns": 5000000,
+      "verdict": "PASS",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 2\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 27,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395790712500000,
+          "applied_ns": 395790713626000
+        },
+        {
+          "seq": 28,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395790717500000,
+          "applied_ns": 395790718520000
+        },
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395790722500000,
+          "applied_ns": 395790723141008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395790727500000,
+          "applied_ns": 395790727982000
+        },
+        {
+          "seq": 56,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395790985201008,
+          "applied_ns": 395790987574000
+        },
+        {
+          "seq": 57,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395790990201008,
+          "applied_ns": 395790990968000
+        },
+        {
+          "seq": 58,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395790995201008,
+          "applied_ns": 395790995783008
+        },
+        {
+          "seq": 59,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395791000201008,
+          "applied_ns": 395791000446000
+        },
+        {
+          "seq": 60,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395791005201008,
+          "applied_ns": 395791007221008
+        },
+        {
+          "seq": 61,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395791010201008,
+          "applied_ns": 395791010303008
+        },
+        {
+          "seq": 62,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395791015201008,
+          "applied_ns": 395791018069008
+        },
+        {
+          "seq": 63,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395791020201008,
+          "applied_ns": 395791020710000
+        },
+        {
+          "seq": 64,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395791025201008,
+          "applied_ns": 395791025620000
+        },
+        {
+          "seq": 65,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395791030201008,
+          "applied_ns": 395791030309008
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395791035201008,
+          "applied_ns": 395791039402000
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395791040201008,
+          "applied_ns": 395791040762000
+        }
+      ]
+    },
+    {
+      "label": "25ms-1",
+      "edge_ns": 25000000,
+      "verdict": "PASS",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 2\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395797289111008,
+          "applied_ns": 395797291886000
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395797314111008,
+          "applied_ns": 395797316716000
+        },
+        {
+          "seq": 31,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395797339111008,
+          "applied_ns": 395797341786000
+        },
+        {
+          "seq": 32,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395797364111008,
+          "applied_ns": 395797366657008
+        },
+        {
+          "seq": 60,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395797628894000,
+          "applied_ns": 395797631398000
+        },
+        {
+          "seq": 61,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395797653894000,
+          "applied_ns": 395797657227008
+        },
+        {
+          "seq": 62,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395797678894000,
+          "applied_ns": 395797681472000
+        },
+        {
+          "seq": 63,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395797703894000,
+          "applied_ns": 395797708654000
+        },
+        {
+          "seq": 64,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395797728894000,
+          "applied_ns": 395797733257008
+        },
+        {
+          "seq": 65,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395797753894000,
+          "applied_ns": 395797756474000
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395797778894000,
+          "applied_ns": 395797790618000
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395797803894000,
+          "applied_ns": 395797807597008
+        },
+        {
+          "seq": 68,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395797828894000,
+          "applied_ns": 395797831365008
+        },
+        {
+          "seq": 69,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395797853894000,
+          "applied_ns": 395797855158000
+        },
+        {
+          "seq": 70,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395797878894000,
+          "applied_ns": 395797881243008
+        },
+        {
+          "seq": 71,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395797903894000,
+          "applied_ns": 395797905898000
+        }
+      ]
+    },
+    {
+      "label": "25ms-2",
+      "edge_ns": 25000000,
+      "verdict": "PASS",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 2\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 27,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395803945223008,
+          "applied_ns": 395803948310000
+        },
+        {
+          "seq": 28,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395803970223008,
+          "applied_ns": 395803975537008
+        },
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395803995223008,
+          "applied_ns": 395803998443008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395804020223008,
+          "applied_ns": 395804023528000
+        },
+        {
+          "seq": 60,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395804285225008,
+          "applied_ns": 395804285689008
+        },
+        {
+          "seq": 61,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395804310225008,
+          "applied_ns": 395804315149008
+        },
+        {
+          "seq": 62,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395804335225008,
+          "applied_ns": 395804338640000
+        },
+        {
+          "seq": 63,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395804360225008,
+          "applied_ns": 395804363757008
+        },
+        {
+          "seq": 64,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395804385225008,
+          "applied_ns": 395804387984000
+        },
+        {
+          "seq": 65,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395804410225008,
+          "applied_ns": 395804413215008
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395804435225008,
+          "applied_ns": 395804439398000
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395804460225008,
+          "applied_ns": 395804469731008
+        },
+        {
+          "seq": 68,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395804485225008,
+          "applied_ns": 395804488454000
+        },
+        {
+          "seq": 69,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395804510225008,
+          "applied_ns": 395804513886000
+        },
+        {
+          "seq": 70,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395804535225008,
+          "applied_ns": 395804537654000
+        },
+        {
+          "seq": 71,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395804560225008,
+          "applied_ns": 395804562450000
+        }
+      ]
+    },
+    {
+      "label": "25ms-3",
+      "edge_ns": 25000000,
+      "verdict": "PASS",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 2\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 27,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395810696885008,
+          "applied_ns": 395810700784000
+        },
+        {
+          "seq": 28,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395810721885008,
+          "applied_ns": 395810727048000
+        },
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395810746885008,
+          "applied_ns": 395810750095008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395810771885008,
+          "applied_ns": 395810775502000
+        },
+        {
+          "seq": 58,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395811036139008,
+          "applied_ns": 395811040920000
+        },
+        {
+          "seq": 59,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395811061139008,
+          "applied_ns": 395811064440000
+        },
+        {
+          "seq": 60,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395811086139008,
+          "applied_ns": 395811090970000
+        },
+        {
+          "seq": 61,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395811111139008,
+          "applied_ns": 395811113926000
+        },
+        {
+          "seq": 62,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395811136139008,
+          "applied_ns": 395811143839008
+        },
+        {
+          "seq": 63,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395811161139008,
+          "applied_ns": 395811162919008
+        },
+        {
+          "seq": 64,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395811186139008,
+          "applied_ns": 395811190323008
+        },
+        {
+          "seq": 65,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395811211139008,
+          "applied_ns": 395811213816000
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395811236139008,
+          "applied_ns": 395811238123008
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395811261139008,
+          "applied_ns": 395811262472000
+        },
+        {
+          "seq": 68,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395811286139008,
+          "applied_ns": 395811288841008
+        },
+        {
+          "seq": 69,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395811311139008,
+          "applied_ns": 395811313829008
+        }
+      ]
+    },
+    {
+      "label": "ccw-two",
+      "edge_ns": 50000000,
+      "verdict": "FAIL",
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "checks": [
+        {
+          "name": "Backwards",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Forward result",
+          "verdict": "PASS",
+          "reason": "Expected observation found"
+        },
+        {
+          "name": "Program output 1",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 2",
+          "verdict": "FAIL",
+          "reason": "Program output missing 'Rotated to -2\\n' in order"
+        },
+        {
+          "name": "Program output 3",
+          "verdict": "FAIL",
+          "reason": "Program output missing 'Rotated to -1\\n' in order"
+        },
+        {
+          "name": "Program output 4",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 0\\n' in order"
+        },
+        {
+          "name": "Program output 5",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Rotated to 1\\n' in order"
+        },
+        {
+          "name": "Program output 6",
+          "verdict": "PASS",
+          "reason": "Program output contains 'Button Pressed\\n' in order"
+        }
+      ],
+      "inputs": [
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395817544478000,
+          "applied_ns": 395817545605008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395817594478000,
+          "applied_ns": 395817596799008
+        },
+        {
+          "seq": 31,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395817644478000,
+          "applied_ns": 395817648595008
+        },
+        {
+          "seq": 32,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395817694478000,
+          "applied_ns": 395817697228000
+        },
+        {
+          "seq": 33,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395817744478000,
+          "applied_ns": 395817746766000
+        },
+        {
+          "seq": 34,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395817794478000,
+          "applied_ns": 395817797062000
+        },
+        {
+          "seq": 35,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395817844478000,
+          "applied_ns": 395817845777008
+        },
+        {
+          "seq": 36,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395817894478000,
+          "applied_ns": 395817897543008
+        },
+        {
+          "seq": 86,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395818157146000,
+          "applied_ns": 395818160340000
+        },
+        {
+          "seq": 87,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395818207146000,
+          "applied_ns": 395818208721008
+        },
+        {
+          "seq": 88,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395818257146000,
+          "applied_ns": 395818258653008
+        },
+        {
+          "seq": 89,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395818307146000,
+          "applied_ns": 395818309377008
+        },
+        {
+          "seq": 90,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395818357146000,
+          "applied_ns": 395818359174000
+        },
+        {
+          "seq": 91,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395818407146000,
+          "applied_ns": 395818408510000
+        },
+        {
+          "seq": 92,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395818457146000,
+          "applied_ns": 395818460303008
+        },
+        {
+          "seq": 93,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395818507146000,
+          "applied_ns": 395818509778000
+        },
+        {
+          "seq": 94,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 395818557146000,
+          "applied_ns": 395818559746000
+        },
+        {
+          "seq": 95,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 395818607146000,
+          "applied_ns": 395818608926000
+        },
+        {
+          "seq": 96,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 395818657146000,
+          "applied_ns": 395818659119008
+        },
+        {
+          "seq": 97,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 395818707146000,
+          "applied_ns": 395818709359008
+        }
+      ]
+    },
+    {
+      "device": "rotary-encoder",
+      "verdict": "PASS",
+      "check_running_at_end": true,
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "inputs": [
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 397792005957008,
+          "applied_ns": 397792006355008
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 397792055957008,
+          "applied_ns": 397792060147008
+        },
+        {
+          "seq": 31,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 397792105957008,
+          "applied_ns": 397792109138000
+        },
+        {
+          "seq": 32,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 397792155957008,
+          "applied_ns": 397792159183008
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 397792419430000,
+          "applied_ns": 397792424129008
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 397792469430000,
+          "applied_ns": 397792470663008
+        },
+        {
+          "seq": 68,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 397792519430000,
+          "applied_ns": 397792521590000
+        },
+        {
+          "seq": 69,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 397792569430000,
+          "applied_ns": 397792572330000
+        },
+        {
+          "seq": 70,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 397792619430000,
+          "applied_ns": 397792623510000
+        },
+        {
+          "seq": 71,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 397792669430000,
+          "applied_ns": 397792674951008
+        },
+        {
+          "seq": 72,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 397792719430000,
+          "applied_ns": 397792721849008
+        },
+        {
+          "seq": 73,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 397792769430000,
+          "applied_ns": 397792770065008
+        },
+        {
+          "seq": 74,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 397792819430000,
+          "applied_ns": 397792820865008
+        },
+        {
+          "seq": 75,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 397792869430000,
+          "applied_ns": 397792870188000
+        },
+        {
+          "seq": 76,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 397792919430000,
+          "applied_ns": 397792922720000
+        },
+        {
+          "seq": 77,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 397792969430000,
+          "applied_ns": 397792971198000
+        }
+      ],
+      "edge_ns": 50000000,
+      "label": "load-50ms-1"
+    },
+    {
+      "device": "rotary-encoder",
+      "verdict": "PASS",
+      "check_running_at_end": true,
+      "output": [
+        "PROGRAM_OUTPUT Rotated to -1",
+        "PROGRAM_OUTPUT Rotated to 0",
+        "PROGRAM_OUTPUT Rotated to 1",
+        "PROGRAM_OUTPUT Rotated to 2",
+        "PROGRAM_OUTPUT Button Pressed"
+      ],
+      "inputs": [
+        {
+          "seq": 27,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 398146651126000,
+          "applied_ns": 398146651216000
+        },
+        {
+          "seq": 28,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 398146701126000,
+          "applied_ns": 398146703638000
+        },
+        {
+          "seq": 29,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 398146751126000,
+          "applied_ns": 398146753754000
+        },
+        {
+          "seq": 30,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 398146801126000,
+          "applied_ns": 398146805855008
+        },
+        {
+          "seq": 64,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 398147068359008,
+          "applied_ns": 398147072442000
+        },
+        {
+          "seq": 65,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 398147118359008,
+          "applied_ns": 398147118523008
+        },
+        {
+          "seq": 66,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 398147168359008,
+          "applied_ns": 398147169936000
+        },
+        {
+          "seq": 67,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 398147218359008,
+          "applied_ns": 398147222116000
+        },
+        {
+          "seq": 68,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 398147268359008,
+          "applied_ns": 398147271867008
+        },
+        {
+          "seq": 69,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 398147318359008,
+          "applied_ns": 398147320217008
+        },
+        {
+          "seq": 70,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 398147368359008,
+          "applied_ns": 398147370848000
+        },
+        {
+          "seq": 71,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 398147418359008,
+          "applied_ns": 398147419229008
+        },
+        {
+          "seq": 72,
+          "pin": 18,
+          "level": 0,
+          "due_ns": 398147468359008,
+          "applied_ns": 398147469869008
+        },
+        {
+          "seq": 73,
+          "pin": 17,
+          "level": 0,
+          "due_ns": 398147518359008,
+          "applied_ns": 398147520349008
+        },
+        {
+          "seq": 74,
+          "pin": 18,
+          "level": 1,
+          "due_ns": 398147568359008,
+          "applied_ns": 398147571762000
+        },
+        {
+          "seq": 75,
+          "pin": 17,
+          "level": 1,
+          "due_ns": 398147618359008,
+          "applied_ns": 398147619349008
+        }
+      ],
+      "edge_ns": 50000000,
+      "label": "load-50ms-2"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "macOS host: pure core + host twin + unit tests (ASan/UBSan)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "TB_SANITIZE": "ON"
+      }
+    },
+    {
+      "name": "qnx-aarch64le",
+      "displayName": "QNX SDP 8.0.5 aarch64le (qcc -Vgcc_ntoaarch64le), run inside the build container",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/qnx-aarch64le",
+      "toolchainFile": "${sourceDir}/cmake/qnx-aarch64le.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "fuzz",
+      "displayName": "libFuzzer robustness harnesses for tb_core (set CC to a clang that ships libFuzzer)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/fuzz",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "TB_FUZZ": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "qnx-aarch64le", "configurePreset": "qnx-aarch64le" },
+    { "name": "fuzz", "configurePreset": "fuzz" }
+  ],
+  "testPresets": [
+    {
+      "name": "host",
+      "configurePreset": "host",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+TwinBench I2C live checks, recorded 2026-11-11T07:43:27+00:00
+$ uv run python -m target.tests.ontarget.run_i2c_checks --port 18892 --vm-status-file vm-status.txt --report guide/evidence/i2c-live-2026-11-11.txt
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+QNX 8.0 aarch64le, QEMU TCG; no timing accuracy claim
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd d74c970b9b93922b22173b4132c62bd8041bc12137683ec6f4503665f02a0657
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/test_i2c_begin_errors f88efafa78618e8a089151146ca7031ae825ce9ac3ea3fead7725af9c16d460f
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/test_i2c ffaef944d3b59b7a7657cf247e39fc3f7301dc1d48273dc4499c9828d9ede8f3
+$ chmod +x twinbenchd test_i2c_begin_errors i2c-twinbench test_i2c
+
+$ sh -c './twinbenchd 10.0.2.2 18892 >twinbenchd.log 2>&1 < /dev/null & echo $!'
+278876181
+
+Started twinbenchd pid=278876181
+$ sh -c './i2c-twinbench --u1 >i2c-twinbench.log 2>&1 < /dev/null & echo $!'
+278994966
+
+Started i2c-twinbench pid=278994966
+$ test -e /dev/i2c1
+
+$ ls -l /dev/i2c1
+crw-rw----  1 root root 0,   1 2026-11-11 07:43 /dev/i2c1
+
+$ pidin -p 278876181
+     pid tid name                         prio STATE          Blocked                     
+278876181   1 ./twinbenchd                  10r RECEIVE        2                           
+278876181   2 ./twinbenchd                  10r SIGWAITINFO                                
+278876181   3 ./twinbenchd                  10r RECEIVE        1                           
+
+PASS: pidin observes three twinbenchd threads
+$ pidin -p 278994966
+     pid tid name                         prio STATE          Blocked                     
+278994966   1 ./i2c-twinbench               10r RECEIVE        1                           
+
+$ ./test_i2c ok
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - DCMD_I2C_SEND
+ok 4 - DCMD_I2C_RECV returns exact response bytes
+ok 5 - DCMD_I2C_SENDRECV returns exact response bytes
+ok 6 - 512-byte SEND
+ok 7 - 512-byte RECV
+ok 8 - 512-byte combined phases
+ok 9 - 513-byte SEND rejected without truncation
+ok 10 - 513-byte RECV rejected without truncation
+ok 11 - 513-byte combined write rejected
+ok 12 - 513-byte combined read rejected
+ok 13 - 10-bit address rejected
+ok 14 - address checked before narrowing
+1..14
+
+PASS: test_i2c ok 14/14 TAP checks
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 29, "t_ns": 35582975398000, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 0, "data": "24005a"}}
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 30, "t_ns": 35582977561008, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 6, "data": ""}}
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 31, "t_ns": 35582979245008, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 6, "data": "2400"}}
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 32, "t_ns": 35582981020000, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 0, "data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"}}
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 33, "t_ns": 35582982384000, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 512, "data": ""}}
+I2C request: {"event": "frame", "session": 1, "direction": "rx", "type": "I2C_XFER_REQ", "seq": 34, "t_ns": 35582983722000, "fields": {"bus": 1, "address": 68, "stop": 1, "read_len": 512, "data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"}}
+PASS: SENDRECV is one combined xfer, bus=1, stop=1; 512-byte phases preserved; rejected inputs send no frame
+$ ./test_i2c malformed
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - IPC checks type length
+ok 3 - IPC checks header length
+ok 4 - IPC checks truncated write
+ok 5 - IPC rejects trailing data
+ok 6 - IPC checks read length before use
+ok 7 - IPC checks write length before use
+ok 8 - core begin EINVAL replies within 3 seconds
+ok 9 - IPC rejects wrong bus
+ok 10 - IPC rejects invalid stop
+ok 11 - unknown IPC type replies
+ok 12 - short _IO_CONNECT replies
+1..12
+
+PASS: test_i2c malformed 12/12 TAP checks
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+PASS: host NAK becomes bus NAK
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+PASS: silent peer expires at target deadline: {"event": "frame", "session": 1, "direction": "rx", "type": "NOTICE", "seq": 37, "t_ns": 35587134633008, "fields": {"kind": 2, "pin": 255, "level": 0, "related_seq": 36}}
+$ ./test_i2c cancel
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - unblock cancels and releases slot before deadline
+ok 3 - unblock cancels and releases slot before deadline
+ok 4 - unblock cancels and releases slot before deadline
+ok 5 - unblock cancels and releases slot before deadline
+ok 6 - unblock cancels and releases slot before deadline
+ok 7 - unblock cancels and releases slot before deadline
+ok 8 - unblock cancels and releases slot before deadline
+ok 9 - unblock cancels and releases slot before deadline
+ok 10 - unblock cancels and releases slot before deadline
+ok 11 - unblock cancels and releases slot before deadline
+ok 12 - unblock cancels and releases slot before deadline
+ok 13 - unblock cancels and releases slot before deadline
+ok 14 - unblock cancels and releases slot before deadline
+ok 15 - unblock cancels and releases slot before deadline
+ok 16 - unblock cancels and releases slot before deadline
+ok 17 - unblock cancels and releases slot before deadline
+1..17
+
+PASS: test_i2c cancel 17/17 TAP checks
+PASS: sixteen TimerTimeout unblocks free slots before the 2-second core deadline
+$ rm -f i2c-doomed.status
+
+$ sh -c './test_i2c pending i2c-doomed.status >i2c-doomed.log 2>&1 < /dev/null & echo $!'
+280256535
+
+Started i2c-doomed pid=280256535
+$ kill 280256535
+
+$ sh -c 'kill -0 280256535'
+sh: kill: 280256535: No such process
+
+$ rm -f i2c-hold.status
+
+$ sh -c './test_i2c hold i2c-hold.status >i2c-hold.log 2>&1 < /dev/null & echo $!'
+280719383
+
+Started i2c-hold pid=280719383
+$ test -s i2c-hold.status
+
+$ test -s i2c-hold.status
+
+$ test -s i2c-hold.status
+
+$ test -s i2c-hold.status
+
+$ cat i2c-hold.status
+0
+
+$ cat i2c-hold.log
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - eight simultaneous IPC clients started
+ok 3 - all eight request threads are REPLY blocked before deadline
+ok 4 - ninth request gets ENOSPC without retry
+ok 5 - pending client released by deadline or reset
+ok 6 - pending client released by deadline or reset
+ok 7 - pending client released by deadline or reset
+ok 8 - pending client released by deadline or reset
+ok 9 - pending client released by deadline or reset
+ok 10 - pending client released by deadline or reset
+ok 11 - pending client released by deadline or reset
+ok 12 - pending client released by deadline or reset
+1..12
+
+PASS: i2c-hold 12/12 TAP checks
+PASS: killed client's pending request is cancelled, no timeout NOTICE; ninth gets ENOSPC
+Reviewer instrumentation identifies unblock; disconnect cancellation is a fallback, not isolated here.
+PASS: late RESP for cancelled seq completes nothing
+$ rm -f i2c-reset.status
+
+$ sh -c './test_i2c pending i2c-reset.status >i2c-reset.log 2>&1 < /dev/null & echo $!'
+281628695
+
+Started i2c-reset pid=281628695
+$ test -s i2c-reset.status
+
+$ cat i2c-reset.status
+0
+
+$ cat i2c-reset.log
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - reset releases pending IPC client
+1..2
+
+PASS: i2c-reset 2/2 TAP checks
+$ cat twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18892
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=4 type=6 seq=38 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=39 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=40 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=41 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=42 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=43 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=44 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=45 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=46 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=47 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=48 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=49 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=50 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=51 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=52 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=53 continuing
+TB_I2C_ABANDONED seq=71 INCONCLUSIVE
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+
+$ cat twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18892
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=4 type=6 seq=38 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=39 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=40 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=41 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=42 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=43 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=44 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=45 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=46 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=47 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=48 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=49 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=50 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=51 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=52 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=53 continuing
+TB_I2C_ABANDONED seq=71 INCONCLUSIVE
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+
+PASS: session reset takes pending result and releases client; abandonment is INCONCLUSIVE
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+PASS: disconnected LINK fails without waiting indefinitely
+$ ./test_i2c ok
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - DCMD_I2C_SEND
+ok 4 - DCMD_I2C_RECV returns exact response bytes
+ok 5 - DCMD_I2C_SENDRECV returns exact response bytes
+ok 6 - 512-byte SEND
+ok 7 - 512-byte RECV
+ok 8 - 512-byte combined phases
+ok 9 - 513-byte SEND rejected without truncation
+ok 10 - 513-byte RECV rejected without truncation
+ok 11 - 513-byte combined write rejected
+ok 12 - 513-byte combined read rejected
+ok 13 - 10-bit address rejected
+ok 14 - address checked before narrowing
+1..14
+
+PASS: test_i2c ok 14/14 TAP checks
+$ pidin -p 278876181
+     pid tid name                         prio STATE          Blocked                     
+278876181   1 ./twinbenchd                  10r RECEIVE        2                           
+278876181   2 ./twinbenchd                  10r SIGWAITINFO                                
+278876181   3 ./twinbenchd                  10r RECEIVE        1                           
+
+$ cat twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18892
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=4 type=6 seq=38 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=39 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=40 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=41 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=42 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=43 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=44 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=45 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=46 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=47 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=48 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=49 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=50 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=51 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=52 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=53 continuing
+TB_I2C_ABANDONED seq=71 INCONCLUSIVE
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+TB_LINK_CONNECTED
+
+$ kill 278876181
+
+$ sh -c 'kill -0 278876181'
+sh: kill: 278876181: No such process
+
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+$ cat i2c-twinbench.log
+TB_I2C_RPC_FAILED status=-1 errno=6
+TB_I2C_RPC_FAILED status=-1 errno=260
+TB_I2C_RPC_FAILED status=-1 errno=5
+TB_I2C_NAME_OPEN_FAILED errno=2 INCONCLUSIVE
+
+PASS: name_open failure returns a bus NAK; no link owned by I2C driver
+$ sh -c './test_i2c_begin_errors 10.0.2.2 18892 >test_i2c_begin_errors.log 2>&1 < /dev/null & echo $!'
+283238421
+
+Started test_i2c_begin_errors pid=283238421
+$ ./test_i2c begin-errors
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - begin error replies without retry
+ok 3 - begin error returns within 1 second, including EBUSY
+ok 4 - begin error replies without retry
+ok 5 - begin error returns within 1 second, including EBUSY
+ok 6 - begin error replies without retry
+ok 7 - begin error returns within 1 second, including EBUSY
+ok 8 - begin error replies without retry
+ok 9 - begin error returns within 1 second, including EBUSY
+1..9
+
+PASS: test_i2c begin-errors 9/9 TAP checks
+PASS: real IPC receiver replies EINVAL/ENOSPC/EBUSY/EIO within 1 second; no retry or LINK request
+$ ./test_i2c reply-errors
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - MsgReply EIO uses fallback MsgError
+ok 3 - ESRCH injection returns EIO to the test client
+1..3
+
+PASS: test_i2c reply-errors 3/3 TAP checks
+$ cat test_i2c_begin_errors.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18892
+TB_LINK_CONNECTED
+TB_I2C_REPLY_FAILED errno=5 INCONCLUSIVE
+
+PASS: MsgReply EIO fallback; exactly one reply-failure diagnostic, errno=5; ESRCH adds none
+TLS detector covers test-daemon begin/reply errors, connect/disconnect and link HELLO; not unblock.
+$ ./test_i2c arm-receiver-error
+TAP version 13
+ok 1 - name_open handshake
+ok 2 - test receiver will fail on next received message
+1..2
+
+PASS: test_i2c arm-receiver-error 2/2 TAP checks
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+$ cat test_i2c_begin_errors.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18892
+TB_LINK_CONNECTED
+TB_I2C_REPLY_FAILED errno=5 INCONCLUSIVE
+TB_TEST_RECEIVE_FAILURE type=512
+TB_I2C_RECEIVE_FAILED errno=5 INCONCLUSIVE exiting
+
+PASS: native receive failure removes named channel; driver client gets bus NAK within 3 seconds
+$ ./test_i2c error
+TAP version 13
+ok 1 - open /dev/i2c1
+ok 2 - framework reports 7-bit and combined-transfer capability
+ok 3 - NAK, silence or missing service returns an error within 3 seconds
+ok 4 - failure is a bus NAK
+1..4
+
+PASS: test_i2c error 4/4 TAP checks
+$ cat i2c-twinbench.log
+TB_I2C_RPC_FAILED status=-1 errno=6
+TB_I2C_RPC_FAILED status=-1 errno=260
+TB_I2C_RPC_FAILED status=-1 errno=5
+TB_I2C_NAME_OPEN_FAILED errno=2 INCONCLUSIVE
+TB_I2C_RPC_FAILED status=-1 errno=3
+TB_I2C_NAME_OPEN_FAILED errno=2 INCONCLUSIVE
+
+PASS: channel exit gives pending RPC ESRCH, later name_open ENOENT; bus NAK within 3 seconds
+PASS: no name_close failures
+$ kill 283238421
+/data/home/root/twinbench/run.sh[2]: kill: 283238421: No such process
+
+$ sh -c 'kill -0 283238421'
+sh: kill: 283238421: No such process
+
+$ kill 281628695
+/data/home/root/twinbench/run.sh[2]: kill: 281628695: No such process
+
+$ sh -c 'kill -0 281628695'
+sh: kill: 281628695: No such process
+
+$ kill 280719383
+/data/home/root/twinbench/run.sh[2]: kill: 280719383: No such process
+
+$ sh -c 'kill -0 280719383'
+sh: kill: 280719383: No such process
+
+$ kill 278994966
+
+$ sh -c 'kill -0 278994966'
+sh: kill: 278994966: No such process
+
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+
+$ sh -c 'rm -f i2c-doomed.log i2c-doomed.status i2c-hold.log i2c-hold.status i2c-reset.log i2c-reset.status i2c-twinbench i2c-twinbench.log run.sh test_i2c test_i2c_begin_errors test_i2c_begin_errors.log twinbenchd twinbenchd.log || exit 1; for file in i2c-doomed.log i2c-doomed.status i2c-hold.log i2c-hold.status i2c-reset.log i2c-reset.status i2c-twinbench i2c-twinbench.log run.sh test_i2c test_i2c_begin_errors test_i2c_begin_errors.log twinbenchd twinbenchd.log; do test ! -e "$file" || exit 1; done'
+
+Cleanup PASS: own PIDs exited, exact owned files removed; /dev/gpio and /dev/i2c1 absent
+PASS: live checks completed

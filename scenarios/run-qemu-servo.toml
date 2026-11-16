@@ -1,0 +1,33 @@
+# Scoped compatibility assertions; all conditions use target timestamps.
+name = "QEMU matrix servo"
+target = "qemu"
+[program]
+sample = "servo"
+i2c = false
+
+[[devices]]
+name = "servo"
+kind = "sg90"
+pin = 18
+
+[[steps]]
+name = "PWM configured"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "pwm", pin = 18, frequency_hz = 50 }
+
+[[steps]]
+name = "High angle"
+kind = "wait"
+deadline_ms = 30000
+condition = { kind = "display", device = "servo", field = "angle_deg", op = "between", min = 170, max = 180 }
+
+[[checks]]
+name = "SG90 low command"
+kind = "eventually"
+condition = { kind = "display", device = "servo", field = "angle_deg", op = "between", min = 0, max = 2 }
+
+[[checks]]
+name = "SG90 high command"
+kind = "eventually"
+condition = { kind = "display", device = "servo", field = "angle_deg", op = "between", min = 170, max = 180 }

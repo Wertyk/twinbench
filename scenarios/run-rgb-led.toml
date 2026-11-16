@@ -1,0 +1,186 @@
+name = "run-rgb-led"
+target = "twin"
+
+[[devices]]
+name = "rgb"
+kind = "rgb_led"
+red = 17
+green = 27
+blue = 22
+
+[[steps]]
+name = "Output 17"
+kind = "twin"
+command = "SELECT 17 1"
+
+[[steps]]
+name = "Output 27"
+kind = "twin"
+command = "SELECT 27 1"
+
+[[steps]]
+name = "Output 22"
+kind = "twin"
+command = "SELECT 22 1"
+
+[[steps]]
+name = "black pin 17"
+kind = "twin"
+command = "WRITE 17 0"
+
+[[steps]]
+name = "black pin 27"
+kind = "twin"
+command = "WRITE 27 0"
+
+[[steps]]
+name = "black pin 22"
+kind = "twin"
+command = "WRITE 22 0"
+
+[[steps]]
+name = "Color black"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "black" }
+
+[[steps]]
+name = "red pin 17"
+kind = "twin"
+command = "WRITE 17 1"
+
+[[steps]]
+name = "red pin 27"
+kind = "twin"
+command = "WRITE 27 0"
+
+[[steps]]
+name = "red pin 22"
+kind = "twin"
+command = "WRITE 22 0"
+
+[[steps]]
+name = "Color red"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "red" }
+
+[[steps]]
+name = "green pin 17"
+kind = "twin"
+command = "WRITE 17 0"
+
+[[steps]]
+name = "green pin 27"
+kind = "twin"
+command = "WRITE 27 1"
+
+[[steps]]
+name = "green pin 22"
+kind = "twin"
+command = "WRITE 22 0"
+
+[[steps]]
+name = "Color green"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "green" }
+
+[[steps]]
+name = "blue pin 17"
+kind = "twin"
+command = "WRITE 17 0"
+
+[[steps]]
+name = "blue pin 27"
+kind = "twin"
+command = "WRITE 27 0"
+
+[[steps]]
+name = "blue pin 22"
+kind = "twin"
+command = "WRITE 22 1"
+
+[[steps]]
+name = "Color blue"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "blue" }
+
+[[steps]]
+name = "yellow pin 17"
+kind = "twin"
+command = "WRITE 17 1"
+
+[[steps]]
+name = "yellow pin 27"
+kind = "twin"
+command = "WRITE 27 1"
+
+[[steps]]
+name = "yellow pin 22"
+kind = "twin"
+command = "WRITE 22 0"
+
+[[steps]]
+name = "Color yellow"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "yellow" }
+
+[[steps]]
+name = "white pin 17"
+kind = "twin"
+command = "WRITE 17 1"
+
+[[steps]]
+name = "white pin 27"
+kind = "twin"
+command = "WRITE 27 1"
+
+[[steps]]
+name = "white pin 22"
+kind = "twin"
+command = "WRITE 22 1"
+
+[[steps]]
+name = "Color white"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "white" }
+
+[[checks]]
+name = "Observed black"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "black" }
+after = "Color black"
+
+[[checks]]
+name = "Observed red"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "red" }
+after = "Color red"
+
+[[checks]]
+name = "Observed green"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "green" }
+after = "Color green"
+
+[[checks]]
+name = "Observed blue"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "blue" }
+after = "Color blue"
+
+[[checks]]
+name = "Observed yellow"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "yellow" }
+after = "Color yellow"
+
+[[checks]]
+name = "Observed white"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "color", op = "eq", value = "white" }
+after = "Color white"

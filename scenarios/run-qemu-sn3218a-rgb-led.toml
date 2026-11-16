@@ -1,0 +1,79 @@
+name = "QEMU matrix sn3218a-rgb-led"
+target = "qemu"
+[program]
+sample = "sn3218a-rgb-led"
+i2c = true
+stop_signal = "INT"
+output_contains = ["SN3218 initialization complete.", "Check that LED0..LED5 each show a unique color.", "SN3218 has been reset. Exiting now."]
+
+[[devices]]
+name = "rgb"
+kind = "sn3218a"
+bus = 1
+address = 84
+
+
+[[steps]]
+name = "Initial pattern"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0, 255, 0, 255, 0, 255, 255] }
+
+[[steps]]
+name = "Red"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0] }
+
+[[steps]]
+name = "Green"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0] }
+
+[[steps]]
+name = "Blue"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255] }
+
+[[steps]]
+name = "Off"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+
+[[checks]]
+name = "Initial pattern all channels"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0, 255, 0, 255, 0, 255, 255] }
+after = "Initial pattern"
+
+[[checks]]
+name = "Red all channels"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0] }
+after = "Red"
+
+[[checks]]
+name = "Green all channels"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0] }
+after = "Green"
+
+[[checks]]
+name = "Blue all channels"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255] }
+after = "Blue"
+
+[[checks]]
+name = "Off all channels"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels", op = "eq", value = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+after = "Off"
+
+[[checks]]
+name = "Running enabled"
+kind = "eventually"
+condition = {kind="display", device="rgb",field="shutdown",op="eq",value=false}

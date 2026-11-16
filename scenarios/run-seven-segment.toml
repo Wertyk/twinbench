@@ -1,0 +1,574 @@
+name = "run-seven-segment"
+target = "twin"
+
+[[devices]]
+name = "display"
+kind = "seven_segment"
+a = 19
+b = 26
+c = 25
+d = 20
+e = 21
+f = 13
+g = 6
+dp = 12
+
+[[steps]]
+name = "Output 19"
+kind = "twin"
+command = "SELECT 19 1"
+
+[[steps]]
+name = "Output 26"
+kind = "twin"
+command = "SELECT 26 1"
+
+[[steps]]
+name = "Output 25"
+kind = "twin"
+command = "SELECT 25 1"
+
+[[steps]]
+name = "Output 20"
+kind = "twin"
+command = "SELECT 20 1"
+
+[[steps]]
+name = "Output 21"
+kind = "twin"
+command = "SELECT 21 1"
+
+[[steps]]
+name = "Output 13"
+kind = "twin"
+command = "SELECT 13 1"
+
+[[steps]]
+name = "Output 6"
+kind = "twin"
+command = "SELECT 6 1"
+
+[[steps]]
+name = "Output 12"
+kind = "twin"
+command = "SELECT 12 1"
+
+[[steps]]
+name = "Digit 0 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 0 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 0 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 0 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 0 pin 21"
+kind = "twin"
+command = "WRITE 21 1"
+
+[[steps]]
+name = "Digit 0 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 0 pin 6"
+kind = "twin"
+command = "WRITE 6 0"
+
+[[steps]]
+name = "Digit 0 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 0"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "0" }
+
+[[steps]]
+name = "Digit 1 pin 19"
+kind = "twin"
+command = "WRITE 19 0"
+
+[[steps]]
+name = "Digit 1 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 1 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 1 pin 20"
+kind = "twin"
+command = "WRITE 20 0"
+
+[[steps]]
+name = "Digit 1 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 1 pin 13"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Digit 1 pin 6"
+kind = "twin"
+command = "WRITE 6 0"
+
+[[steps]]
+name = "Digit 1 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 1"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "1" }
+
+[[steps]]
+name = "Digit 2 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 2 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 2 pin 25"
+kind = "twin"
+command = "WRITE 25 0"
+
+[[steps]]
+name = "Digit 2 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 2 pin 21"
+kind = "twin"
+command = "WRITE 21 1"
+
+[[steps]]
+name = "Digit 2 pin 13"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Digit 2 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 2 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 2"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "2" }
+
+[[steps]]
+name = "Digit 3 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 3 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 3 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 3 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 3 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 3 pin 13"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Digit 3 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 3 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 3"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "3" }
+
+[[steps]]
+name = "Digit 4 pin 19"
+kind = "twin"
+command = "WRITE 19 0"
+
+[[steps]]
+name = "Digit 4 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 4 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 4 pin 20"
+kind = "twin"
+command = "WRITE 20 0"
+
+[[steps]]
+name = "Digit 4 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 4 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 4 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 4 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 4"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "4" }
+
+[[steps]]
+name = "Digit 5 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 5 pin 26"
+kind = "twin"
+command = "WRITE 26 0"
+
+[[steps]]
+name = "Digit 5 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 5 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 5 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 5 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 5 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 5 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 5"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "5" }
+
+[[steps]]
+name = "Digit 6 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 6 pin 26"
+kind = "twin"
+command = "WRITE 26 0"
+
+[[steps]]
+name = "Digit 6 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 6 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 6 pin 21"
+kind = "twin"
+command = "WRITE 21 1"
+
+[[steps]]
+name = "Digit 6 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 6 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 6 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 6"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "6" }
+
+[[steps]]
+name = "Digit 7 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 7 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 7 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 7 pin 20"
+kind = "twin"
+command = "WRITE 20 0"
+
+[[steps]]
+name = "Digit 7 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 7 pin 13"
+kind = "twin"
+command = "WRITE 13 0"
+
+[[steps]]
+name = "Digit 7 pin 6"
+kind = "twin"
+command = "WRITE 6 0"
+
+[[steps]]
+name = "Digit 7 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 7"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "7" }
+
+[[steps]]
+name = "Digit 8 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 8 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 8 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 8 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 8 pin 21"
+kind = "twin"
+command = "WRITE 21 1"
+
+[[steps]]
+name = "Digit 8 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 8 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 8 pin 12"
+kind = "twin"
+command = "WRITE 12 0"
+
+[[steps]]
+name = "Sign 8"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "8" }
+
+[[steps]]
+name = "Digit 9 pin 19"
+kind = "twin"
+command = "WRITE 19 1"
+
+[[steps]]
+name = "Digit 9 pin 26"
+kind = "twin"
+command = "WRITE 26 1"
+
+[[steps]]
+name = "Digit 9 pin 25"
+kind = "twin"
+command = "WRITE 25 1"
+
+[[steps]]
+name = "Digit 9 pin 20"
+kind = "twin"
+command = "WRITE 20 1"
+
+[[steps]]
+name = "Digit 9 pin 21"
+kind = "twin"
+command = "WRITE 21 0"
+
+[[steps]]
+name = "Digit 9 pin 13"
+kind = "twin"
+command = "WRITE 13 1"
+
+[[steps]]
+name = "Digit 9 pin 6"
+kind = "twin"
+command = "WRITE 6 1"
+
+[[steps]]
+name = "Digit 9 pin 12"
+kind = "twin"
+command = "WRITE 12 1"
+
+[[steps]]
+name = "Sign 9"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "9." }
+
+[[checks]]
+name = "Digit 0 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 63 }
+after = "Sign 0"
+
+[[checks]]
+name = "Digit 1 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 6 }
+after = "Sign 1"
+
+[[checks]]
+name = "Digit 2 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 91 }
+after = "Sign 2"
+
+[[checks]]
+name = "Digit 3 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 79 }
+after = "Sign 3"
+
+[[checks]]
+name = "Digit 4 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 102 }
+after = "Sign 4"
+
+[[checks]]
+name = "Digit 5 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 109 }
+after = "Sign 5"
+
+[[checks]]
+name = "Digit 6 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 125 }
+after = "Sign 6"
+
+[[checks]]
+name = "Digit 7 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 7 }
+after = "Sign 7"
+
+[[checks]]
+name = "Digit 8 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 127 }
+after = "Sign 8"
+
+[[checks]]
+name = "Digit 9 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 239 }
+after = "Sign 9"

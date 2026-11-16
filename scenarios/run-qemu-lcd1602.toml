@@ -1,0 +1,34 @@
+# Scoped compatibility assertions; all conditions use target timestamps.
+name = "QEMU matrix lcd-1602"
+target = "qemu"
+[program]
+sample = "lcd-1602"
+i2c = true
+
+[[devices]]
+name = "lcd"
+kind = "lcd1602"
+bus = 1
+address = 39
+
+[[steps]]
+name = "Greeting rendered"
+kind = "wait"
+deadline_ms = 15000
+condition = { kind = "display", device = "lcd", field = "lines[0]", op = "eq", value = "Hello, world!   " }
+
+[[steps]]
+name = "Marquee rendered"
+kind = "wait"
+deadline_ms = 15000
+condition = { kind = "display", device = "lcd", field = "lines[1]", op = "eq", value = "C on QNX!       " }
+
+[[checks]]
+name = "LCD model greeting"
+kind = "eventually"
+condition = { kind = "display", device = "lcd", field = "lines[0]", op = "eq", value = "Hello, world!   " }
+
+[[checks]]
+name = "LCD model marquee"
+kind = "eventually"
+condition = { kind = "display", device = "lcd", field = "lines[1]", op = "eq", value = "C on QNX!       " }

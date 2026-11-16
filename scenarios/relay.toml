@@ -1,0 +1,11 @@
+
+[[devices]]
+name = "relay"
+kind = "relay"
+pin = 17
+
+[[devices]]
+name = "button"
+kind = "button"
+pin = 19
+contact_level = 1

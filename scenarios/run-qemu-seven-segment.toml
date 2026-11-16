@@ -1,0 +1,138 @@
+# Startup may finish after the initial zero; acquire the next full source cycle.
+name = "run-qemu-seven-segment"
+target = "qemu"
+[program]
+sample = "7-segment-display"
+i2c = false
+
+[[devices]]
+name = "display"
+kind = "seven_segment"
+a = 19
+b = 26
+c = 25
+d = 20
+e = 21
+f = 13
+g = 6
+dp = 12
+
+[[steps]]
+name = "Sign 0"
+kind = "wait"
+deadline_ms = 20000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "0" }
+
+[[steps]]
+name = "Sign 1"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "1" }
+
+[[steps]]
+name = "Sign 2"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "2" }
+
+[[steps]]
+name = "Sign 3"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "3" }
+
+[[steps]]
+name = "Sign 4"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "4" }
+
+[[steps]]
+name = "Sign 5"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "5" }
+
+[[steps]]
+name = "Sign 6"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "6" }
+
+[[steps]]
+name = "Sign 7"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "7" }
+
+[[steps]]
+name = "Sign 8"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "8" }
+
+[[steps]]
+name = "Sign 9"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "display", field = "symbol", op = "eq", value = "9." }
+
+[[checks]]
+name = "Digit 0 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 63 }
+after = "Sign 0"
+
+[[checks]]
+name = "Digit 1 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 6 }
+after = "Sign 1"
+
+[[checks]]
+name = "Digit 2 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 91 }
+after = "Sign 2"
+
+[[checks]]
+name = "Digit 3 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 79 }
+after = "Sign 3"
+
+[[checks]]
+name = "Digit 4 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 102 }
+after = "Sign 4"
+
+[[checks]]
+name = "Digit 5 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 109 }
+after = "Sign 5"
+
+[[checks]]
+name = "Digit 6 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 125 }
+after = "Sign 6"
+
+[[checks]]
+name = "Digit 7 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 7 }
+after = "Sign 7"
+
+[[checks]]
+name = "Digit 8 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 127 }
+after = "Sign 8"
+
+[[checks]]
+name = "Digit 9 mask"
+kind = "eventually"
+condition = { kind = "display", device = "display", field = "mask", op = "eq", value = 239 }
+after = "Sign 9"

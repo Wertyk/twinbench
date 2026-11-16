@@ -1,0 +1,78 @@
+name = "QEMU matrix pcf8591-ggboard"
+target = "qemu"
+[program]
+sample = "pcf8591-ggboard"
+i2c = true
+output_contains = ["New 10K POT value: 17\n", "New 5537 Photoresistor value: 63\n", "New MF58 Thermistor value: 129\n", "New AIN3 value: 241\n", "New input values:  17 63 129 241\n", "New 10K POT value: 222\n", "New 5537 Photoresistor value: 88\n", "New MF58 Thermistor value: 144\n", "New AIN3 value: 233\n", "New input values:  222 88 144 233\n"]
+
+[[devices]]
+name = "adc"
+kind = "pcf8591"
+bus = 1
+address = 72
+ain0 = 17
+ain1 = 63
+ain2 = 129
+ain3 = 241
+
+[[steps]]
+name = "Initial scan"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 72, data = [68], read_len = 4, status = "ok" }
+
+[[steps]]
+name = "Set ain0"
+kind = "set"
+device = "adc"
+field = "ain0"
+value = 222
+
+[[steps]]
+name = "Set ain1"
+kind = "set"
+device = "adc"
+field = "ain1"
+value = 88
+
+[[steps]]
+name = "Set ain2"
+kind = "set"
+device = "adc"
+field = "ain2"
+value = 144
+
+[[steps]]
+name = "Set ain3"
+kind = "set"
+device = "adc"
+field = "ain3"
+value = 233
+
+[[steps]]
+name = "Updated scan"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 72, data = [68], read_len = 4, status = "ok" }
+
+[[steps]]
+name = "Updated result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 144 }
+
+[[steps]]
+name = "Finish iteration"
+kind = "observe"
+duration_ms = 30
+
+[[checks]]
+name = "New ADC value"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 144 }
+after = "Set ain0"
+
+[[checks]]
+name = "Analog output enabled"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "output_enabled", op = "eq", value = true }

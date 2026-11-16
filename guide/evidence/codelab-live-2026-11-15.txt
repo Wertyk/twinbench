@@ -1,0 +1,260 @@
+Recorded QNX codelab 2026-11-15T20:15:20+00:00
+$ uv run python -m target.tests.ontarget.run_codelab_checks --port 0 --vm-status-file vm-status.txt --report-dir codelab-out
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+Configuration: QNX 8.0 aarch64le / QEMU TCG; checks use target timestamps
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ tools/qnx-build.sh
+ninja: no work to do.
+$ tools/qnx-container.sh exec make -B -C guide/codelab all
+make: Entering directory '/work/guide/codelab'
+make -C ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c all
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_i2c.d,-MT,build/aarch64le-debug/./rpi_i2c.o -o build/aarch64le-debug/./rpi_i2c.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_i2c.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_i2c.a   build/aarch64le-debug/./rpi_i2c.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+make -C ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio all
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+qcc -Vgcc_ntoaarch64le -c -Wp,-MMD,build/aarch64le-debug/./rpi_gpio.d,-MT,build/aarch64le-debug/./rpi_gpio.o -o build/aarch64le-debug/./rpi_gpio.o -I../system/gpio -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin  rpi_gpio.c
+qcc -Vgcc_ntoaarch64le -static -a build/aarch64le-debug/librpi_gpio.a   build/aarch64le-debug/./rpi_gpio.o  
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+mkdir -p build/aarch64le
+qcc -Vgcc_ntoaarch64le -D_POSIX_C_SOURCE=200809L -isystem ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c/public -isystem ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio/public -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O2 -g level-naive.c ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c/build/aarch64le-debug/librpi_i2c.a ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio/build/aarch64le-debug/librpi_gpio.a -o build/aarch64le/level-naive
+mkdir -p build/aarch64le
+qcc -Vgcc_ntoaarch64le -D_POSIX_C_SOURCE=200809L -isystem ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c/public -isystem ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio/public -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -O2 -g level-checked.c ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c/build/aarch64le-debug/librpi_i2c.a ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio/build/aarch64le-debug/librpi_gpio.a -o build/aarch64le/level-checked
+make: Leaving directory '/work/guide/codelab'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_i2c.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/temp-humidity-sht3x   build/aarch64le-debug/src/temp-humidity-sht3x.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 guide/codelab/level.py 2d951476d4328b75201e569e3fead6d6c09be70d68f7af2ada47899f8c604398
+sha256 guide/codelab/level-naive.c c94208e2ddac8b466903e48f51b32b7d6def5788e6ce1191f526fef3170202d9
+sha256 guide/codelab/level-checked.c 0cc27cdef81a19305bcb2d174706730ce7c707d89a59f2336854fba1304779fc
+sha256 guide/codelab/Makefile d661a7060a4cde703d5c09f32aeaceeb4621e80b19a0e9508f86acf151c0e22e
+sha256 guide/codelab/bench.toml 4f7df57f799b149987852b1740e806b087941712562487e76d0ad5c3dcc980ee
+sha256 guide/codelab/twin.toml 3e47885594c87641a5cb7c1920d5b925f65f45e6abfd1c157c505c3d00e59aee
+sha256 guide/codelab/naive-healthy.toml 3b66c3dc6b034b06340c96a248feae9fd20f72ea0bad5b172b97d434ce9b4058
+sha256 guide/codelab/naive-nak.toml 236779097f4eefb5ca20b71a53aab60b5fddb6f72691b8d875664a14e6c9d9ba
+sha256 guide/codelab/checked-healthy.toml 82dab282d6489c8811b7359fe11c438c504fb1486153d64a58d4b29257b0ba24
+sha256 guide/codelab/checked-nak.toml fdf7b95d05eb09746319d832adf136e1e09ddec8b806d21df29c26abb3958a5f
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 guide/codelab/build/aarch64le/level-naive ed97b48a33223929285ed76419f7a30f9d57707ccdd268d306083af6281c2437
+sha256 guide/codelab/build/aarch64le/level-checked 9de95b83526af5f0509f81a47e131116eab6fdc376dcbb93c0996ab9dc4c06a4
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd f752aef3b6632977b3b83a27d7b2713a5df05c099315b91df0f34cc2b644fe93
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/build/aarch64le-debug/temp-humidity-sht3x 9cf900f4b3dbc3bad78a1f80dcc1a06d06de61be97dac9ba309ea619924d5136
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sht3x.toml --port 0 --timeout 60 --guest-command codelab-out/step-2/access --junit codelab-out/step-2/junit.xml --html codelab-out/step-2/report.html
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=53552
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.383800 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.155241 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.041350 limit_s=10.0
+t_ns=426301244036000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=426301248381007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=426301253561999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=426301750878000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=426301750878000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=426301775576000 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=426303775576000 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=564920346
+TARGET_STOPPED target=qemu pid=564912150
+TARGET_STOPPED target=qemu pid=564736025
+TARGET_STOPPED target=qemu pid=564727830
+TARGET_STOPPED target=qemu pid=564559895
+TARGET_STOPPED target=qemu pid=564551701
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=426301750878000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=426301750878000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=426301775576000 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=426301775576000: Host model reply at target request timestamp: Expected observation found
+CLI_EXIT_CODE label=step-2 code=0
+$ sh -c 'bad=0; for pid in 564551701 564559895 564727830 564736025 564912150 564920346; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=step-2 checked_pids=6
+EXPECTED PASS: JUnit QEMU SHT3x configured value; reason=complete scenario
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="10.671891666017473" hostname="Darwin arm64" timestamp="2026-11-15T20:15:26.845998+00:00"><testcase name="QEMU SHT3x configured value" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./guide/codelab/naive-healthy.toml --port 0 --timeout 60 --guest-command codelab-out/healthy-naive/access --junit codelab-out/healthy-naive/junit.xml --html codelab-out/healthy-naive/report.html
+RUN_STARTED name="Codelab naive: healthy" target=qemu port=53617
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.244061 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.121127 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.011342 limit_s=10.0
+t_ns=426312918739007 STEP verdict=PASS name="Alarm starts LOW" reason=Expected observation found
+t_ns=426313096647008 STEP verdict=PASS name="Client reads level" reason=Expected observation found
+t_ns=426313108107999 STEP verdict=PASS name="Fill tank" reason=Action acknowledged by shell
+t_ns=426313301173008 STEP verdict=PASS name="Client reads changed level" reason=Expected observation found
+t_ns=426314301173008 STEP verdict=PASS name="Observe healthy reads" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=566157338
+TARGET_STOPPED target=qemu pid=566149142
+TARGET_STOPPED target=qemu pid=565977113
+TARGET_STOPPED target=qemu pid=565968918
+TARGET_STOPPED target=qemu pid=565796887
+TARGET_STOPPED target=qemu pid=565788693
+PROGRAM_OUTPUT LEVEL level_mm=1234
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=426315960041999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+t_ns=426313301173008 CHECK verdict=PASS name="Host level measured" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'LEVEL level_mm=1234\\n' in order
+SCENARIO verdict=PASS name="Codelab naive: healthy" reason=Check 'Host level measured' at target t_ns=426313301173008: Expected observation found
+CLI_EXIT_CODE label=healthy-naive code=0
+$ sh -c 'bad=0; for pid in 565788693 565796887 565968918 565977113 566149142 566157338; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=healthy-naive checked_pids=6
+EXPECTED PASS: JUnit Codelab naive: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="10.046197165967897" hostname="Darwin arm64" timestamp="2026-11-15T20:15:38.721848+00:00"><testcase name="Codelab naive: healthy" classname="TwinBench" /></testsuite>
+CODELAB_VERIFIED name='Codelab naive: healthy' expected=PASS
+$ ./.venv/bin/twinbench run ./guide/codelab/checked-healthy.toml --port 0 --timeout 60 --guest-command codelab-out/healthy-checked/access --junit codelab-out/healthy-checked/junit.xml --html codelab-out/healthy-checked/report.html
+RUN_STARTED name="Codelab checked: healthy" target=qemu port=53667
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.184259 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.250267 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.000465 limit_s=10.0
+t_ns=426324228951007 STEP verdict=PASS name="Alarm starts LOW" reason=Expected observation found
+t_ns=426324406088000 STEP verdict=PASS name="Client reads level" reason=Expected observation found
+t_ns=426324418077999 STEP verdict=PASS name="Fill tank" reason=Action acknowledged by shell
+t_ns=426324612160000 STEP verdict=PASS name="Client reads changed level" reason=Expected observation found
+t_ns=426325612160000 STEP verdict=PASS name="Observe healthy reads" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=567484442
+TARGET_STOPPED target=qemu pid=567476246
+TARGET_STOPPED target=qemu pid=567300121
+TARGET_STOPPED target=qemu pid=567291926
+TARGET_STOPPED target=qemu pid=567123991
+TARGET_STOPPED target=qemu pid=567115797
+PROGRAM_OUTPUT LEVEL level_mm=1234
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=426327151157999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+t_ns=426324612160000 CHECK verdict=PASS name="Host level measured" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'LEVEL level_mm=1234\\n' in order
+SCENARIO verdict=PASS name="Codelab checked: healthy" reason=Check 'Host level measured' at target t_ns=426324612160000: Expected observation found
+CLI_EXIT_CODE label=healthy-checked code=0
+$ sh -c 'bad=0; for pid in 567115797 567123991 567291926 567300121 567476246 567484442; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=healthy-checked checked_pids=6
+EXPECTED PASS: JUnit Codelab checked: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="9.883483082987368" hostname="Darwin arm64" timestamp="2026-11-15T20:15:49.973974+00:00"><testcase name="Codelab checked: healthy" classname="TwinBench" /></testsuite>
+CODELAB_VERIFIED name='Codelab checked: healthy' expected=PASS
+CALIBRATION verdict=PASS both clients read host-set 1234; no latency qualification
+$ ./.venv/bin/twinbench run ./guide/codelab/naive-nak.toml --port 0 --timeout 60 --guest-command codelab-out/nak-naive/access --junit codelab-out/nak-naive/junit.xml --html codelab-out/nak-naive/report.html
+RUN_STARTED name="Codelab naive: nak" target=qemu port=53693
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.094532 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.010238 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.927257 limit_s=10.0
+t_ns=426334786141007 STEP verdict=PASS name="Alarm starts LOW" reason=Expected observation found
+t_ns=426334961876000 STEP verdict=PASS name="Client reads level" reason=Expected observation found
+t_ns=426334972885007 STEP verdict=PASS name="Fill tank" reason=Action acknowledged by shell
+t_ns=426335166203008 STEP verdict=PASS name="Client reads changed level" reason=Expected observation found
+t_ns=426335186483999 STEP verdict=PASS name="Sensor NAK" reason=Action acknowledged by shell
+t_ns=426338186483999 STEP verdict=PASS name="Observe rejected reads" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=568799258
+TARGET_STOPPED target=qemu pid=568791062
+TARGET_STOPPED target=qemu pid=568619033
+TARGET_STOPPED target=qemu pid=568610838
+TARGET_STOPPED target=qemu pid=568442903
+TARGET_STOPPED target=qemu pid=568434709
+PROGRAM_OUTPUT LEVEL level_mm=1234
+PROGRAM_OUTPUT error with devctl: Input/output error
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=426339675685999 CHECK verdict=FAIL name="NAK raises sensor alarm" reason=Scenario ended without expected observation
+t_ns=426335166203008 CHECK verdict=PASS name="Host level measured" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'LEVEL level_mm=1234\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'error with devctl:' in order
+t_ns=- CHECK verdict=PASS name="Program output 3" reason=Program output contains 'LEVEL level_mm=1234\\n' in order
+SCENARIO verdict=FAIL name="Codelab naive: nak" reason=Check 'NAK raises sensor alarm' at target t_ns=426339675685999: Scenario ended without expected observation
+CLI_EXIT_CODE label=nak-naive code=1
+$ sh -c 'bad=0; for pid in 568434709 568442903 568610838 568619033 568791062 568799258; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=nak-naive checked_pids=6
+EXPECTED FAIL: JUnit Codelab naive: nak; reason=Check 'NAK raises sensor alarm' at target t_ns=426339675685999: Scenario ended without expected observation
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="12.103217624826357" hostname="Darwin arm64" timestamp="2026-11-15T20:16:00.935758+00:00"><testcase name="Codelab naive: nak" classname="TwinBench"><failure type="FAIL" message="Check 'NAK raises sensor alarm' at target t_ns=426339675685999: Scenario ended without expected observation">Check 'NAK raises sensor alarm' at target t_ns=426339675685999: Scenario ended without expected observation</failure></testcase></testsuite>
+CODELAB_VERIFIED name='Codelab naive: nak' expected=FAIL
+$ ./.venv/bin/twinbench run ./guide/codelab/checked-nak.toml --port 0 --timeout 60 --guest-command codelab-out/nak-checked/access --junit codelab-out/nak-checked/junit.xml --html codelab-out/nak-checked/report.html
+RUN_STARTED name="Codelab checked: nak" target=qemu port=53746
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.267807 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.041942 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.940586 limit_s=10.0
+t_ns=426348204337007 STEP verdict=PASS name="Alarm starts LOW" reason=Expected observation found
+t_ns=426348381800000 STEP verdict=PASS name="Client reads level" reason=Expected observation found
+t_ns=426348391997007 STEP verdict=PASS name="Fill tank" reason=Action acknowledged by shell
+t_ns=426348588394000 STEP verdict=PASS name="Client reads changed level" reason=Expected observation found
+t_ns=426348613587999 STEP verdict=PASS name="Sensor NAK" reason=Action acknowledged by shell
+t_ns=426351613587999 STEP verdict=PASS name="Observe rejected reads" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=570527770
+TARGET_STOPPED target=qemu pid=570519574
+TARGET_STOPPED target=qemu pid=570347545
+TARGET_STOPPED target=qemu pid=570339350
+TARGET_STOPPED target=qemu pid=570167319
+TARGET_STOPPED target=qemu pid=570159125
+PROGRAM_OUTPUT LEVEL level_mm=1234
+PROGRAM_OUTPUT LEVEL_SENSOR_ERROR
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=426348818861008 CHECK verdict=PASS name="NAK raises sensor alarm" reason=Expected observation found
+t_ns=426348588394000 CHECK verdict=PASS name="Host level measured" reason=Expected observation found
+t_ns=- CHECK verdict=PASS name="Program output 1" reason=Program output contains 'LEVEL level_mm=1234\\n' in order
+t_ns=- CHECK verdict=PASS name="Program output 2" reason=Program output contains 'LEVEL_SENSOR_ERROR\\n' in order
+SCENARIO verdict=PASS name="Codelab checked: nak" reason=Check 'Host level measured' at target t_ns=426348588394000: Expected observation found
+CLI_EXIT_CODE label=nak-checked code=0
+$ sh -c 'bad=0; for pid in 570159125 570167319 570339350 570347545 570519574 570527770; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=nak-checked checked_pids=6
+EXPECTED PASS: JUnit Codelab checked: nak; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="12.44939974998124" hostname="Darwin arm64" timestamp="2026-11-15T20:16:14.135685+00:00"><testcase name="Codelab checked: nak" classname="TwinBench" /></testsuite>
+CODELAB_VERIFIED name='Codelab checked: nak' expected=PASS
+$ ./.venv/bin/twinbench run ./guide/codelab/checked-healthy.toml --port 0 --timeout 60 --guest-command codelab-out/unavailable/access --junit codelab-out/unavailable/junit.xml --html codelab-out/unavailable/report.html
+RUN_STARTED name="Codelab checked: healthy" target=qemu port=53827
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=0.111573 limit_s=10.0
+t_ns=- STEP verdict=INCONCLUSIVE name="Alarm starts LOW" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Client reads level" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Fill tank" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Client reads changed level" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Observe healthy reads" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Healthy sensor keeps alarm LOW" reason=Infrastructure: GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest
+t_ns=- CHECK verdict=INCONCLUSIVE name="Host level measured" reason=Step 'Fill tank' has no certified confirmation
+t_ns=- CHECK verdict=INCONCLUSIVE name="Program output 1" reason=Program output missing 'LEVEL level_mm=1234\\n' in order
+SCENARIO verdict=INCONCLUSIVE name="Codelab checked: healthy" reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm starts LOW' at target t_ns=unknown: Step has not completed
+CLI_EXIT_CODE label=unavailable code=2
+EXPECTED INCONCLUSIVE: JUnit Codelab checked: healthy; reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm starts LOW' at target t_ns=unknown: Step has not completed; Step 'Client reads level' at target t_ns=unknown: Step has not completed; Step 'Fill tank' at target t_ns=unknown: Step has not completed; Step 'Client reads changed level' at target t_ns=unknown: Step has not completed; Step 'Observe healthy reads' at target t_ns=unknown: Step has not completed; Check 'Host level measured' at target t_ns=unknown: Step 'Fill tank' has no certified confirmation
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="1" time="0.20292566693387926" hostname="Darwin arm64" timestamp="2026-11-15T20:16:27.680571+00:00"><testcase name="Codelab checked: healthy" classname="TwinBench"><error type="INCONCLUSIVE" message="GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm starts LOW' at target t_ns=unknown: Step has not completed; Step 'Client reads level' at target t_ns=unknown: Step has not completed; Step 'Fill tank' at target t_ns=unknown: Step has not completed; Step 'Client reads changed level' at target t_ns=unknown: Step has not completed; Step 'Observe healthy reads' at target t_ns=unknown: Step has not completed; Check 'Host level measured' at target t_ns=unknown: Step 'Fill tank' has no certified confirmation">GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm starts LOW' at target t_ns=unknown: Step has not completed; Step 'Client reads level' at target t_ns=unknown: Step has not completed; Step 'Fill tank' at target t_ns=unknown: Step has not completed; Step 'Client reads changed level' at target t_ns=unknown: Step has not completed; Step 'Observe healthy reads' at target t_ns=unknown: Step has not completed; Check 'Host level measured' at target t_ns=unknown: Step 'Fill tank' has no certified confirmation</error></testcase></testsuite>
+CODELAB official=PASS healthy=PASS naive_nak=FAIL checked_nak=PASS unavailable=INCONCLUSIVE
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1 || exit 1; for pid in 564551701 564559895 564727830 564736025 564912150 564920346 565788693 565796887 565968918 565977113 566149142 566157338 567115797 567123991 567291926 567300121 567476246 567484442 568434709 568442903 568610838 568619033 568791062 568799258 570159125 570167319 570339350 570347545 570519574 570527770; do if kill -0 "$pid" 2>/dev/null; then echo "OWNED_PID_ALIVE $pid"; exit 1; fi; done; for file in tb-run-*; do test ! -e "$file" || exit 1; done; rm -f run.sh; echo OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT'
+OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT
+Cleanup PASS: all recorded owned PIDs exited; /dev/gpio and /dev/i2c1 absent
+PASS: live checks completed

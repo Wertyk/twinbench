@@ -1,0 +1,451 @@
+TwinBench evidence — twinbenchd live checks, recorded 2026-11-11T02:34:33+00:00
+$ target/tests/ontarget/run_gpio_checks.py --port 18810 --vm-status-file vm-status.txt --report guide/evidence/twinbenchd-live-2026-11-11.txt
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd 6b3ca7c3490634984958b7eec6aee2de1b4e0d5d11601ce16535ed475df73a8a
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/test_gpio_wire 1d24e6a905e341f8a7fc3eea60f8a1942c60e08c2db2d6561e6ab0f9b07b397b
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/test_frame_timeout 3281a1f399dcf7a99d9a4ea43c231c727d10be52561c3b5c52ae2359a206abd1
+sha256 third_party/qnx/rpi-hw-samples/led-blink/c/build/aarch64le-debug/led-blink 9c6e0e3404e0bb8caf37a2d1d3afdc785a7c79e7c99fb74c3b2e23cda8c5f305
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/build/aarch64le-debug/led-button da50a37420db870878046b55caae33b8b9840b2a9478f870779a6560ee84d4bc
+$ tools/qnx-vm.sh status (captured output)
+running (pid 35337, accel=tcg)
+Target configuration: QNX 8.0, aarch64le, QEMU TCG. No timing accuracy claim.
+$ sh -c 'test ! -e /dev/gpio'
+$ chmod +x twinbenchd test_gpio_wire test_frame_timeout led-blink led-button
+$ sh -c './twinbenchd 10.0.2.2 18810 >twinbenchd.log 2>&1 < /dev/null & echo $!'
+84115477
+Started twinbenchd pid=84115477
+$ ls -1 /dev/gpio
+0
+1
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+2
+20
+21
+22
+23
+24
+25
+26
+27
+3
+4
+5
+6
+7
+8
+9
+msg
+PASS: /dev/gpio lists 0..27 and msg
+$ pidin -p 84115477
+     pid tid name                         prio STATE          Blocked
+84115477   1 ./twinbenchd                  10r RECEIVE        1
+84115477   2 ./twinbenchd                  10r SIGWAITINFO
+$ sh -c 'test ! -e /dev/gpio/99 && test ! -e /dev/gpio/msg/x'
+PASS: test -e rejects /dev/gpio/99 and /dev/gpio/msg/x
+$ rm -f twinbenchd-busy.pid twinbenchd-busy.status
+$ sh -c '(timeout -k 1 5 sh -c '"'"'echo $$ >twinbenchd-busy.pid; exec ./twinbenchd 10.0.2.2 18810'"'"' >twinbenchd-busy.log 2>&1; result=$?; echo "$result" >twinbenchd-busy.status) < /dev/null & echo $!'
+84693014
+$ sh -c 'test -s twinbenchd-busy.pid'
+$ cat twinbenchd-busy.pid
+84705300
+Started twinbenchd-busy pid=84705300
+$ sh -c 'test -s twinbenchd-busy.status'
+$ cat twinbenchd-busy.status
+1
+$ cat twinbenchd-busy.log
+TB_GPIO_BUSY /dev/gpio already exists; stop its owner before starting twinbenchd
+$ kill 84705300
+/data/home/root/twinbench/run.sh[2]: kill: 84705300: No such process
+$ sh -c 'kill -0 84705300'
+sh: kill: 84705300: No such process
+PASS: a second daemon refuses the existing /dev/gpio
+$ ./test_gpio_wire
+TAP version 13
+ok 1 - unknown path open returns ENOENT
+ok 2 - unknown path open returns ENOENT
+ok 3 - open GPIO directory
+ok 4 - short _IO_READ is rejected with EBADMSG
+ok 5 - unknown subtype replies
+ok 6 - wrong mgrid replies
+ok 7 - short message replies
+ok 8 - truncated value replies
+ok 9 - native pin checked before narrowing
+ok 10 - native pin checked before narrowing
+ok 11 - native pin checked before narrowing
+ok 12 - native duty checked before narrowing
+ok 13 - native duty checked before narrowing
+ok 14 - native duty checked before narrowing
+ok 15 - native level checked before narrowing
+ok 16 - native select checked before narrowing
+ok 17 - native pull checked before narrowing
+ok 18 - native PWM range checked before narrowing
+ok 19 - native PWM mode checked before narrowing
+ok 20 - zero PWM frequency rejected
+ok 21 - short PWM message replies
+ok 22 - register secure event
+ok 23 - short event message replies
+ok 24 - level or invalid detect bits rejected
+ok 25 - level or invalid detect bits rejected
+ok 26 - level or invalid detect bits rejected
+ok 27 - level or invalid detect bits rejected
+ok 28 - level or invalid detect bits rejected
+ok 29 - level or invalid detect bits rejected
+ok 30 - event pin checked before narrowing
+ok 31 - invalid sigevent notify type is rejected with EINVAL
+ok 32 - create pulse connection for MsgVerifyEvent test
+ok 33 - close pulse connection before ADD_EVENT
+ok 34 - MsgVerifyEvent rejects pulse on closed coid with EINVAL
+ok 35 - configure input
+ok 36 - initial input low
+ok 37 - registered pulse ADD_EVENT succeeds with EOK
+ok 38 - duplicate ADD_EVENT replies EBUSY
+ok 39 - pull edge delivers registered event
+ok 40 - pulse retains registered client event_id 42
+ok 41 - second subscription for same owner
+ok 42 - unregister event to force delivery failure
+ok 43 - delivery failure does not fail GPIO command
+ok 44 - open another owner
+ok 45 - register event for new owner
+ok 46 - failed delivery removed all owner subscriptions
+ok 47 - close OCB with subscription
+ok 48 - register replacement event for original owner
+ok 49 - closed OCB releases pin registration
+ok 50 - close test client
+1..50
+PASS: on-target test_gpio_wire 50/50
+$ sh -c './led-blink  >led-blink.log 2>&1 < /dev/null & echo $!'
+85745686
+Started led-blink pid=85745686
+PASS: unmodified led-blink: [{"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 35, "t_ns": 17052305216000, "fields": {"pin": 16, "level": 0, "select": 1, "pull": 0}}, {"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 36, "t_ns": 17052812714000, "fields": {"pin": 16, "level": 1, "select": 1, "pull": 0}}, {"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 37, "t_ns": 17053315876000, "fields": {"pin": 16, "level": 0, "select": 1, "pull": 0}}, {"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 38, "t_ns": 17053817939008, "fields": {"pin": 16, "level": 1, "select": 1, "pull": 0}}]
+$ kill 85745686
+$ sh -c 'kill -0 85745686'
+sh: kill: 85745686: No such process
+$ sh -c './led-button  >led-button.log 2>&1 < /dev/null & echo $!'
+86093846
+Started led-button pid=86093846
+$ pidin -p 86093846
+     pid tid name                         prio STATE          Blocked
+86093846   1 ./led-button                  10r RECEIVE        1
+Button seq=101: {"event": "frame", "session": 1, "direction": "rx", "type": "NOTICE", "seq": 42, "t_ns": 17056199553008, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 101}}
+LED: [{"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 43, "t_ns": 17056199743008, "fields": {"pin": 16, "level": 1, "select": 1, "pull": 0}}]
+Button seq=102: {"event": "frame", "session": 1, "direction": "rx", "type": "NOTICE", "seq": 44, "t_ns": 17056252868000, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 102}}
+LED: [{"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 45, "t_ns": 17056252984000, "fields": {"pin": 16, "level": 0, "select": 1, "pull": 0}}]
+PASS: unmodified led-button GPIO20 LOW/RELEASE -> GPIO16 HIGH/LOW, event_id=0
+Button seq=103: {"event": "frame", "session": 1, "direction": "rx", "type": "NOTICE", "seq": 46, "t_ns": 17056458563008, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 103}}
+LED: [{"event": "frame", "session": 1, "direction": "rx", "type": "GPIO_OUT", "seq": 47, "t_ns": 17056459063008, "fields": {"pin": 16, "level": 1, "select": 1, "pull": 0}}]
+$ ./test_gpio_wire
+TAP version 13
+ok 1 - unknown path open returns ENOENT
+ok 2 - unknown path open returns ENOENT
+ok 3 - open GPIO directory
+ok 4 - short _IO_READ is rejected with EBADMSG
+ok 5 - unknown subtype replies
+ok 6 - wrong mgrid replies
+ok 7 - short message replies
+ok 8 - truncated value replies
+ok 9 - native pin checked before narrowing
+ok 10 - native pin checked before narrowing
+ok 11 - native pin checked before narrowing
+ok 12 - native duty checked before narrowing
+ok 13 - native duty checked before narrowing
+ok 14 - native duty checked before narrowing
+ok 15 - native level checked before narrowing
+ok 16 - native select checked before narrowing
+ok 17 - native pull checked before narrowing
+ok 18 - native PWM range checked before narrowing
+ok 19 - native PWM mode checked before narrowing
+ok 20 - zero PWM frequency rejected
+ok 21 - short PWM message replies
+ok 22 - register secure event
+ok 23 - short event message replies
+ok 24 - level or invalid detect bits rejected
+ok 25 - level or invalid detect bits rejected
+ok 26 - level or invalid detect bits rejected
+ok 27 - level or invalid detect bits rejected
+ok 28 - level or invalid detect bits rejected
+ok 29 - level or invalid detect bits rejected
+ok 30 - event pin checked before narrowing
+ok 31 - invalid sigevent notify type is rejected with EINVAL
+ok 32 - create pulse connection for MsgVerifyEvent test
+ok 33 - close pulse connection before ADD_EVENT
+ok 34 - MsgVerifyEvent rejects pulse on closed coid with EINVAL
+ok 35 - configure input
+ok 36 - initial input low
+ok 37 - registered pulse ADD_EVENT succeeds with EOK
+ok 38 - duplicate ADD_EVENT replies EBUSY
+ok 39 - pull edge delivers registered event
+ok 40 - pulse retains registered client event_id 42
+ok 41 - second subscription for same owner
+ok 42 - unregister event to force delivery failure
+ok 43 - delivery failure does not fail GPIO command
+ok 44 - open another owner
+ok 45 - register event for new owner
+ok 46 - failed delivery removed all owner subscriptions
+ok 47 - close OCB with subscription
+ok 48 - register replacement event for original owner
+ok 49 - closed OCB releases pin registration
+ok 50 - close test client
+1..50
+PASS: /dev/gpio clients complete 50/50 checks while the link is down
+$ pidin -p 84115477
+     pid tid name                         prio STATE          Blocked
+84115477   1 ./twinbenchd                  10r RECEIVE        1
+84115477   2 ./twinbenchd                  10r SIGWAITINFO
+$ pidin -p 86093846
+     pid tid name                         prio STATE          Blocked
+86093846   1 ./led-button                  10r RECEIVE        1
+PASS: daemon/client PIDs unchanged; reset releases input, new HELLO: {"event": "frame", "session": 2, "direction": "rx", "type": "HELLO", "seq": 48, "t_ns": 17058413308000, "fields": {"role": 1, "gpio_count": 28, "pwm_range": 1024, "capabilities": 7}}
+Button seq=104: {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 77, "t_ns": 17058473203008, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 104}}
+LED: [{"event": "frame", "session": 2, "direction": "rx", "type": "GPIO_OUT", "seq": 78, "t_ns": 17058473323008, "fields": {"pin": 16, "level": 1, "select": 1, "pull": 0}}]
+Button seq=105: {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 79, "t_ns": 17058526567008, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 105}}
+LED: [{"event": "frame", "session": 2, "direction": "rx", "type": "GPIO_OUT", "seq": 80, "t_ns": 17058526638000, "fields": {"pin": 16, "level": 0, "select": 1, "pull": 0}}]
+PASS: button subscription survives reconnect
+$ kill 86093846
+$ sh -c 'kill -0 86093846'
+sh: kill: 86093846: No such process
+$ sh -c 'cat led-blink.log led-button.log'
+Official samples stdout/stderr: empty (these successful loops print no output)
+PASS: previous session's deferred GPIO_IN was discarded
+PASS: scheduled inputs ordered by target t_ns then arrival: [{"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 82, "t_ns": 17060639525008, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 1002}}, {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 83, "t_ns": 17060639579008, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 1003}}, {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 84, "t_ns": 17060940550000, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 1001}}, {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 85, "t_ns": 17060940604000, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 1004}}]
+PASS: due input precedes late input: [{"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 86, "t_ns": 17061152255008, "fields": {"kind": 1, "pin": 20, "level": 0, "related_seq": 1101}}, {"event": "frame", "session": 2, "direction": "rx", "type": "NOTICE", "seq": 87, "t_ns": 17061207157008, "fields": {"kind": 1, "pin": 20, "level": 1, "related_seq": 1102}}]
+PASS: ENOTSUP and late I2C ENOENT keep the session connected
+PASS: duplicate HELLO gives EPROTO and a new session; no seq gaps inside sessions
+$ cat twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18810
+TB_LINK_CONNECTED
+TB_EVENT_DELIVERY_FAILED owner=34 errno=13 subscriptions removed
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+TB_EVENT_DELIVERY_FAILED owner=39 errno=13 subscriptions removed
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=9 type=7 seq=1103 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=49999 continuing
+TB_LINK_RECEIVE status=7 type=1 seq=50006 INCONCLUSIVE session closed
+TB_LINK_DISCONNECTED dropped=5 INCONCLUSIVE reconnecting
+TB_LINK_CONNECTED
+$ sh -c './test_frame_timeout  >test_frame_timeout.log 2>&1 < /dev/null & echo $!'
+87138326
+Started test_frame_timeout pid=87138326
+$ sh -c 'test -s test_frame_timeout.log'
+$ cat test_frame_timeout.log
+READY: GPIO18 pull-up and both-edge subscription
+$ cat test_frame_timeout.log
+READY: GPIO18 pull-up and both-edge subscription
+LOW: host input drive observed
+$ ./test_gpio_wire
+TAP version 13
+ok 1 - unknown path open returns ENOENT
+ok 2 - unknown path open returns ENOENT
+ok 3 - open GPIO directory
+ok 4 - short _IO_READ is rejected with EBADMSG
+ok 5 - unknown subtype replies
+ok 6 - wrong mgrid replies
+ok 7 - short message replies
+ok 8 - truncated value replies
+ok 9 - native pin checked before narrowing
+ok 10 - native pin checked before narrowing
+ok 11 - native pin checked before narrowing
+ok 12 - native duty checked before narrowing
+ok 13 - native duty checked before narrowing
+ok 14 - native duty checked before narrowing
+ok 15 - native level checked before narrowing
+ok 16 - native select checked before narrowing
+ok 17 - native pull checked before narrowing
+ok 18 - native PWM range checked before narrowing
+ok 19 - native PWM mode checked before narrowing
+ok 20 - zero PWM frequency rejected
+ok 21 - short PWM message replies
+ok 22 - register secure event
+ok 23 - short event message replies
+ok 24 - level or invalid detect bits rejected
+ok 25 - level or invalid detect bits rejected
+ok 26 - level or invalid detect bits rejected
+ok 27 - level or invalid detect bits rejected
+ok 28 - level or invalid detect bits rejected
+ok 29 - level or invalid detect bits rejected
+ok 30 - event pin checked before narrowing
+ok 31 - invalid sigevent notify type is rejected with EINVAL
+ok 32 - create pulse connection for MsgVerifyEvent test
+ok 33 - close pulse connection before ADD_EVENT
+ok 34 - MsgVerifyEvent rejects pulse on closed coid with EINVAL
+ok 35 - configure input
+ok 36 - initial input low
+ok 37 - registered pulse ADD_EVENT succeeds with EOK
+ok 38 - duplicate ADD_EVENT replies EBUSY
+ok 39 - pull edge delivers registered event
+ok 40 - pulse retains registered client event_id 42
+ok 41 - second subscription for same owner
+ok 42 - unregister event to force delivery failure
+ok 43 - delivery failure does not fail GPIO command
+ok 44 - open another owner
+ok 45 - register event for new owner
+ok 46 - failed delivery removed all owner subscriptions
+ok 47 - close OCB with subscription
+ok 48 - register replacement event for original owner
+ok 49 - closed OCB releases pin registration
+ok 50 - close test client
+1..50
+PASS: GPIO clients complete 50/50 checks across the partial-frame timeout and session reset
+$ cat test_frame_timeout.log
+READY: GPIO18 pull-up and both-edge subscription
+LOW: host input drive observed
+PASS: session reset released GPIO18 to pull-up; GPIO client remained responsive
+$ cat test_frame_timeout.log
+READY: GPIO18 pull-up and both-edge subscription
+LOW: host input drive observed
+PASS: session reset released GPIO18 to pull-up; GPIO client remained responsive
+$ kill 87138326
+/data/home/root/twinbench/run.sh[2]: kill: 87138326: No such process
+$ sh -c 'kill -0 87138326'
+sh: kill: 87138326: No such process
+$ cat twinbenchd.log
+TB_READY /dev/gpio nodes=0..27,msg host=10.0.2.2 port=18810
+TB_LINK_CONNECTED
+TB_EVENT_DELIVERY_FAILED owner=34 errno=13 subscriptions removed
+TB_LINK_DISCONNECTED dropped=0 INCONCLUSIVE reconnecting
+TB_LINK_CONNECT_FAILED INCONCLUSIVE retrying
+TB_EVENT_DELIVERY_FAILED owner=39 errno=13 subscriptions removed
+TB_LINK_CONNECTED
+TB_LINK_RECEIVE status=9 type=7 seq=1103 continuing
+TB_LINK_RECEIVE status=4 type=6 seq=49999 continuing
+TB_LINK_RECEIVE status=7 type=1 seq=50006 INCONCLUSIVE session closed
+TB_LINK_DISCONNECTED dropped=5 INCONCLUSIVE reconnecting
+TB_LINK_CONNECTED
+TB_EVENT_DELIVERY_FAILED owner=43 errno=13 subscriptions removed
+TB_LINK_FRAME_TIMEOUT received=5 needed=18 INCONCLUSIVE
+TB_LINK_DISCONNECTED dropped=5 INCONCLUSIVE reconnecting
+TB_LINK_CONNECTED
+$ pidin -p 84115477
+     pid tid name                         prio STATE          Blocked
+84115477   1 ./twinbenchd                  10r RECEIVE        1
+84115477   2 ./twinbenchd                  10r SIGWAITINFO
+PASS: partial-frame timeout releases GPIO18, preserves client responsiveness and reconnects the same daemon
+$ kill 84693014
+/data/home/root/twinbench/run.sh[2]: kill: 84693014: No such process
+$ sh -c 'kill -0 84693014'
+sh: kill: 84693014: No such process
+$ kill 84115477
+$ sh -c 'kill -0 84115477'
+sh: kill: 84115477: No such process
+$ pidin
+     pid tid name                         prio STATE          Blocked
+       1   1 /proc/boot/procnto-smp-instr   0f RUNNING
+       1   2 /proc/boot/procnto-smp-instr   0f RUNNING
+       1   3 /proc/boot/procnto-smp-instr 255i INTR
+       1   4 /proc/boot/procnto-smp-instr 255i INTR
+       1   5 /proc/boot/procnto-smp-instr 254i INTR
+       1   6 /proc/boot/procnto-smp-instr 254i INTR
+       1   7 /proc/boot/procnto-smp-instr   1f NANOSLEEP
+       1   8 /proc/boot/procnto-smp-instr  10r ???
+       1   9 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  10 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  11 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  12 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  13 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  14 /proc/boot/procnto-smp-instr  10r RUNNING
+       1  15 /proc/boot/procnto-smp-instr  10r RECEIVE        1
+       1  16 /proc/boot/procnto-smp-instr  11r RECEIVE        1
+   16387   1 proc/boot/slogger2            10r RECEIVE        1
+   28676   1 proc/boot/devc-serpl011       10r RECEIVE        1
+   28676   2 proc/boot/devc-serpl011      254i INTR
+   36870   1 proc/boot/ksh                 10r REPLY          28676
+   40965   1 proc/boot/fsevmgr             10r SIGWAITINFO
+   40965   2 proc/boot/fsevmgr             10r RECEIVE        1
+   40965   3 proc/boot/fsevmgr             10r RECEIVE        2
+   40965   4 proc/boot/fsevmgr             10r RECEIVE        1
+   45063   1 proc/boot/devb-virtio         10r SIGWAITINFO
+   45063   2 proc/boot/devb-virtio         21r RECEIVE        1
+   45063   3 proc/boot/devb-virtio        254i INTR
+   45063   4 proc/boot/devb-virtio         21r RECEIVE        4
+   45063   5 proc/boot/devb-virtio         10r RECEIVE        5
+   45063   6 proc/boot/devb-virtio         10r RECEIVE        6
+   45063   7 proc/boot/devb-virtio         10r RECEIVE        3
+   45063   8 proc/boot/devb-virtio         10r RECEIVE        3
+   45063   9 proc/boot/devb-virtio         10r RECEIVE        3
+   45063  10 proc/boot/devb-virtio         10r RECEIVE        3
+   45063  11 proc/boot/devb-virtio         10r RECEIVE        3
+   45063  12 proc/boot/devb-virtio         10r RECEIVE        3
+   45063  13 proc/boot/devb-virtio         10r RECEIVE        3
+   45063  14 proc/boot/devb-virtio         10r RECEIVE        3
+  110600   1 system/bin/random             10r SIGWAITINFO
+  110600   2 system/bin/random             10r NANOSLEEP
+  110600   3 system/bin/random             10r NANOSLEEP
+  110600   4 system/bin/random             10r RECEIVE        1
+  110600   5 system/bin/random             10r RECEIVE        2
+  122889   1 system/bin/pipe               10r SIGWAITINFO
+  122889   2 system/bin/pipe               10r RECEIVE        1
+  122889   4 system/bin/pipe               10r RECEIVE
+  122889   5 system/bin/pipe               10r RECEIVE        1
+  122889   6 system/bin/pipe               10r RECEIVE        1
+  135178   1 system/bin/devc-pty           10r RECEIVE        1
+  139275   1 system/bin/dumper             10r RECEIVE        1
+  139275   2 system/bin/dumper             10r RECEIVE        2
+  143372   1 system/bin/io-sock            21r SIGWAITINFO
+  143372   2 system/bin/io-sock            21r SIGWAITINFO
+  143372   3 system/bin/io-sock            21r SEM            4cbdffebd8
+  143372   4 system/bin/io-sock            21r SEM            4cbdffea58
+  143372   5 system/bin/io-sock            21r SEM            4cbdffe8d8
+  143372   6 system/bin/io-sock            21r SEM            4cbdffe758
+  143372   7 system/bin/io-sock            21r SEM            4cbdffe5d8
+  143372   8 system/bin/io-sock            21r SEM            4cbdffe458
+  143372   9 system/bin/io-sock            21r SEM            4cbdffe2d8
+  143372  10 system/bin/io-sock            21r SEM            4cbdffe158
+  143372  11 system/bin/io-sock            21r SEM            4cbdffded8
+  143372  12 system/bin/io-sock            21r RECEIVE        3
+  143372  13 system/bin/io-sock            21r RECEIVE        4
+  143372  14 system/bin/io-sock            21r RECEIVE        5
+  143372  15 system/bin/io-sock            21r RECEIVE        6
+  143372  16 system/bin/io-sock            21r RECEIVE        7
+  143372  17 system/bin/io-sock            21r SEM            4cbe16bed8
+  143372  18 system/bin/io-sock            21r SEM            4cbe16b2d8
+  143372  19 system/bin/io-sock            21r CONDVAR        (0x4cbe137dcc)
+  143372  20 system/bin/io-sock            21r CONDVAR        (0x4cbdfcd5cc)
+  143372  21 system/bin/io-sock            21r RECEIVE        8
+  143372  22 system/bin/io-sock            21r RECEIVE        9
+  143372  23 system/bin/io-sock            21r RECEIVE        10
+  143372  24 system/bin/io-sock            21r RECEIVE        2
+  143372  25 system/bin/io-sock            21r RECEIVE        1
+  143372  26 system/bin/io-sock            21r RECEIVE        1
+  143372  27 system/bin/io-sock            21r RECEIVE        2
+  143372  28 system/bin/io-sock            21r RECEIVE        2
+  143372  29 system/bin/io-sock            21r SEM            4cbdffd5d8
+  143372  30 system/bin/io-sock            21r SEM            4cbdffd458
+  143372  31 system/bin/io-sock            21r SEM            4cbdffd2d8
+  143372  32 system/bin/io-sock            21r SEM            4cbdffcd58
+  143372  33 system/bin/io-sock            21r INTR
+  143372  34 system/bin/io-sock            21r SEM            4cbdffc758
+  143372  35 system/bin/io-sock            21r SEM            4cbdffc5d8
+  143372  36 system/bin/io-sock            21r RECEIVE        1
+  204816   1 system/bin/dhcpcd             10r SIGWAITINFO
+  229390   1 system/bin/sshd               10r SIGWAITINFO
+  233485   1 system/bin/qconn              10r SIGWAITINFO
+  233485   2 system/bin/qconn              10r RECEIVE        1
+  237583   1 system/bin/mqueue             10r RECEIVE        1
+  262162   1 system/bin/io-usb-otg         10r SIGWAITINFO
+  262162   2 system/bin/io-usb-otg         10r CONDVAR        (0x594dfd98a0)
+  262162   3 system/bin/io-usb-otg         10r CONDVAR        (0x594dfda3c0)
+  262162   4 system/bin/io-usb-otg         10r CONDVAR        (0x594dfdaee0)
+  262162   5 system/bin/io-usb-otg         21r RECEIVE        1
+  262162   6 system/bin/io-usb-otg         10r RECEIVE        2
+  262162   7 system/bin/io-usb-otg         21r RECEIVE        1
+  262162   8 system/bin/io-usb-otg         21r RECEIVE        1
+88834050   1 system/bin/sshd-session       10r SIGWAITINFO
+88846353   1 system/bin/sshd-session       10r REPLY
+88846355   1 bin/sh                        10r SIGSUSPEND
+88850452   1 proc/boot/pidin               10r REPLY          1
+$ test '!' -e /dev/gpio
+$ sh -c 'rm -f run.sh twinbenchd test_gpio_wire test_frame_timeout test_frame_timeout.log led-blink led-button twinbenchd.log led-blink.log led-button.log twinbenchd-busy.log twinbenchd-busy.pid twinbenchd-busy.status || exit 1; for item in run.sh twinbenchd test_gpio_wire test_frame_timeout test_frame_timeout.log led-blink led-button twinbenchd.log led-blink.log led-button.log twinbenchd-busy.log twinbenchd-busy.pid twinbenchd-busy.status; do test ! -e "$item" || exit 1; done; echo OWNED_FILES_REMOVED; ls -1'
+OWNED_FILES_REMOVED
+Cleanup: tracked PIDs exited; exact owned file names removed; device removal observed
+PASS: live checks completed

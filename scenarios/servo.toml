@@ -1,0 +1,5 @@
+# Official servo/c wiring: 50 Hz MS PWM on GPIO18; commanded 0..180..0 degrees.
+[[devices]]
+name = "servo"
+kind = "sg90"
+pin = 18

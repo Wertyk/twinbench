@@ -1,0 +1,7 @@
+[[devices]]
+name = "light"
+kind = "custom"
+model = "light:LightSensor"
+bus = 1
+address = 35
+params = { illuminance_lux = 100.0 }

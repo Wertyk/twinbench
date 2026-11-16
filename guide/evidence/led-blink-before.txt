@@ -1,0 +1,24 @@
+TwinBench evidence — "before": the official QNX led-blink sample on QEMU, without TwinBench
+Recorded 2026-11-11 (live run, not edited).
+
+Sample:   github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775
+          led-blink/c, built with its own Makefile, unmodified (PLATFORM=aarch64le, qcc -Vgcc_ntoaarch64le)
+Binary:   sha256 9c6e0e3404e0bb8caf37a2d1d3afdc785a7c79e7c99fb74c3b2e23cda8c5f305
+Target:   QNX SDP 8.0, aarch64le image from mkqnximage, qemu-system-aarch64 11.1 (TCG) on macOS
+Commands: tools/qnx-image.sh; QNX_VM_ACCEL=tcg tools/qnx-vm.sh start; tools/qnx-vm.sh wait
+          tools/qnx-run.sh --put .../led-blink -- ./led-blink
+
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+
+$ ./led-blink
+open: No such file or directory
+gpio_msg_connect: No such file or directory
+rpi_gpio_setup: No such file or directory
+(exit code 1)
+
+$ ls /dev/gpio
+ls: /dev/gpio: No such file or directory
+
+There is no GPIO hardware and no /dev/gpio resource manager on a QEMU target, so the sample cannot even start.
+TwinBench's resource manager (twinbenchd) is what serves /dev/gpio for the very same binary.

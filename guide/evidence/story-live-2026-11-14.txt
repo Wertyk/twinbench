@@ -1,0 +1,1694 @@
+Recorded QNX climate story 2026-11-14T20:06:57+00:00
+$ uv run python -m target.tests.ontarget.run_story_checks --port 18971 --vm-status-file vm-status.txt --report-dir story-out
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+Configuration: QNX 8.0 aarch64le, QEMU TCG; timing checks use target timestamps
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ tools/qnx-build.sh
+ninja: no work to do.
+$ tools/qnx-container.sh exec make -C guide/examples all
+make: Entering directory '/work/guide/examples'
+make -C ../../third_party/qnx/rpi-hw-samples/common/rpi_gpio all
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+make -C ../../third_party/qnx/rpi-hw-samples/common/rpi_i2c all
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+make: Leaving directory '/work/guide/examples'
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 guide/examples/climate.c f159a0993b9aa4327dfb35f81785db22f54eabf103b77551f36092ee8befced4
+sha256 guide/examples/climate.h 0cab06aa0b1a95d6c0dc46ae71da8ae21d8b3b6e60b73c209c86bd98ba1e79ca
+sha256 guide/examples/climate-naive.c 38d4d986779b94e1cdfce664884d625424d8d6d0481cbc03c948b7afa5300e10
+sha256 guide/examples/climate-timeout.c 5b6780f419ce36c33a4efe5bdc03c1c709701ada6a5dd5c46f9b8073487b82d1
+sha256 guide/examples/Makefile c8211f249cdefc52bf707734726e2c78dc990a5c968181124fe953bb43f5cb97
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_gpio/build/aarch64le-debug/librpi_gpio.a 63c261adec65416ddf26f8fb65e6527ac9088ebfb477cf5c540d5c82533a8854
+sha256 third_party/qnx/rpi-hw-samples/common/rpi_i2c/build/aarch64le-debug/librpi_i2c.a b08855e04c501d6c15d3ca6572d1bb3843d89b76e4d29042adece3ab0a191ad0
+sha256 guide/examples/build/aarch64le/climate-naive 34ab38b182a2350375722336c1ae622125754072291b220da80a86331791109b
+sha256 guide/examples/build/aarch64le/climate-timeout 77eb82bc329a0569c9532cd5811af0a445580021e3c66ba50797a6837f15fce0
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd 4c96bd726bdd2165c0437815ba3d3aa6e81ffc67787b7166eef8483ad153261f
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+CALIBRATION_STARTED clients=2 heartbeat_limit_ns=300000000 observe_ns=5500000000
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-calibration.toml ./scenarios/story-timeout-calibration.toml --port 18971 --timeout 60 --guest-command story-out/calibration/access --junit story-out/calibration/junit.xml --html story-out/calibration/report.html
+RUN_STARTED name="Climate naive: calibration" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.619479 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.088972 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.985627 limit_s=10.0
+t_ns=339395235103007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339395235103007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339395431446000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339395439047999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339395445163007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339395616358000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339395616358000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339395642275008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339401142275008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=409366554
+TARGET_STOPPED target=qemu pid=409358358
+TARGET_STOPPED target=qemu pid=409178137
+TARGET_STOPPED target=qemu pid=409169942
+TARGET_STOPPED target=qemu pid=409002007
+TARGET_STOPPED target=qemu pid=408993813
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22548992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21135008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32712000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33752000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30420000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32808000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21774000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20272992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20593008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21894000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20839008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22128000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36637008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31364000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31114000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31652992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=40698000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20930000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20516000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19483008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21238992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23945008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32943008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31236000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31182000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34464000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21830000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21201008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33113008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21704000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21330000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20220000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21501008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23696992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21322000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21288000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21868000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20698992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20227008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21364000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339402310355999 CHECK verdict=PASS name="Heartbeat calibration stays within 300 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339402310355999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+RUN_STARTED name="Climate timeout: calibration" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.018582 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=1.959526 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.962497 limit_s=10.0
+t_ns=339409833735999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339409833735999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339410022918000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339410031477007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339410039121007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339410207929008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339410207929008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339410235879008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339415735879008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=411320346
+TARGET_STOPPED target=qemu pid=411312150
+TARGET_STOPPED target=qemu pid=411140121
+TARGET_STOPPED target=qemu pid=411131926
+TARGET_STOPPED target=qemu pid=410963991
+TARGET_STOPPED target=qemu pid=410955797
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22364000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21150000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34213008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32853008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34178000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31219008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20223008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20526992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20903008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20475008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20705008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23050000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33198000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31356992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=37747008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=42036000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21461008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20783008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20446000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22084000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20746000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23826992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32158000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33093008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34092000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27846000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22472992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22828000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21811008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21199008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21194000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21134000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22476000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21140992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20792000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20474992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19634000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21607008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19812000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20572992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=366000
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339416892127999 CHECK verdict=PASS name="Heartbeat calibration stays within 300 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339416892127999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate naive: calibration" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339402310355999: Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate timeout: calibration" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339416892127999: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=calibration code=0
+$ sh -c 'bad=0; for pid in 408993813 409002007 409169942 409178137 409358358 409366554 410955797 410963991 411131926 411140121 411312150 411320346; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=calibration checked_pids=12
+EXPECTED PASS: JUnit Climate naive: calibration; reason=complete scenario
+EXPECTED PASS: JUnit Climate timeout: calibration; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="2" failures="0" errors="0" time="29.919937499798834" hostname="Darwin arm64" timestamp="2026-11-14T20:07:00.720546+00:00"><testcase name="Climate naive: calibration" classname="TwinBench" /><testcase name="Climate timeout: calibration" classname="TwinBench" /></testsuite>
+PASS: Climate naive: calibration; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+WORKER_JOIN_NS 366000 limit_ns=2500000000
+PASS: Climate timeout: calibration; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+CALIBRATION_READ_LIMIT sensor_wait_ns=150000000 max_read_ns=100000000 min_margin_ns=50000000
+CALIBRATION_READ client=naive samples=40 min_ns=19483008 max_ns=40698000 sensor_wait_ns=150000000 margin_ns=109302000
+CALIBRATION_READ client=timeout samples=40 min_ns=19634000 max_ns=42036000 sensor_wait_ns=150000000 margin_ns=107964000
+CALIBRATION verdict=PASS clients=2 heartbeat_limit_ns=300000000 story_limit_ns=1000000000 margin_ns=700000000
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-1-1/access --junit story-out/case-1-1/junit.xml --html story-out/case-1-1/report.html
+RUN_STARTED name="Climate naive: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.158354 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.081864 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.017908 limit_s=10.0
+t_ns=339425687503007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339425687503007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339425878219008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339425886625007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339425893451999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339426059709008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339426059709008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339426078331008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339431578331008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=413405210
+TARGET_STOPPED target=qemu pid=413397014
+TARGET_STOPPED target=qemu pid=413220889
+TARGET_STOPPED target=qemu pid=413212694
+TARGET_STOPPED target=qemu pid=413040663
+TARGET_STOPPED target=qemu pid=413032469
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22444000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22299008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22124992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34094992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29172992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32158000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20150000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20330000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21362000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22539008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21147008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23627008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31742992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33800000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32724000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33486000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31688000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33104000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22036000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21607008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21169008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21922000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24680000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29119008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32599008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36283008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32220000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20705008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22089008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19702000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21414000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21174992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21877008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21103008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20639008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21092992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23072992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19568000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19868000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21290000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=13464992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339432903739007 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339432903739007 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate naive: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339432903739007: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-1-1 code=0
+$ sh -c 'bad=0; for pid in 413032469 413040663 413212694 413220889 413397014 413405210; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-1-1 checked_pids=6
+EXPECTED PASS: JUnit Climate naive: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="16.08389695803635" hostname="Darwin arm64" timestamp="2026-11-14T20:07:31.604980+00:00"><testcase name="Climate naive: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate naive: healthy" samples=41 min_ns=13464992 max_ns=36283008
+PASS: Climate naive: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-1-2/access --junit story-out/case-1-2/junit.xml --html story-out/case-1-2/report.html
+RUN_STARTED name="Climate naive: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.203077 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.178048 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.166371 limit_s=10.0
+t_ns=339443058811007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339443058811007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339443250222000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339443259319007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339443267099999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339443437940000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339443437940000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339443459377008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339448959377008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=415531034
+TARGET_STOPPED target=qemu pid=415522838
+TARGET_STOPPED target=qemu pid=415350809
+TARGET_STOPPED target=qemu pid=415342614
+TARGET_STOPPED target=qemu pid=415170583
+TARGET_STOPPED target=qemu pid=415162389
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24317008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20980000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=26434992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32902992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32894000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32310000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20558000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21308000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20483008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24048000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23743008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=25675008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21921008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=38964000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30664992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=35128992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33819008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21679008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21314992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22263008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21828992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22418000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=25391008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30881008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31426992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32324000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32860000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24280000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20708992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20988992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20215008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20217008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21747008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24822000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22692000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21568000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24617008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23769008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21648000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22066000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22296000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20854000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339450449209999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339450449209999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate naive: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339450449209999: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-1-2 code=0
+$ sh -c 'bad=0; for pid in 415162389 415170583 415342614 415350809 415522838 415531034; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-1-2 checked_pids=6
+EXPECTED PASS: JUnit Climate naive: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="15.841763458913192" hostname="Darwin arm64" timestamp="2026-11-14T20:07:48.690592+00:00"><testcase name="Climate naive: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate naive: healthy" samples=42 min_ns=20215008 max_ns=38964000
+PASS: Climate naive: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-1-3/access --junit story-out/case-1-3/junit.xml --html story-out/case-1-3/report.html
+RUN_STARTED name="Climate naive: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.198838 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.079558 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.081164 limit_s=10.0
+t_ns=339459797985999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339459797985999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339459987167008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339459995161999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339460001405007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339460169345008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339460169345008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339460195150000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339465695150000 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=417644570
+TARGET_STOPPED target=qemu pid=417636374
+TARGET_STOPPED target=qemu pid=417460249
+TARGET_STOPPED target=qemu pid=417452054
+TARGET_STOPPED target=qemu pid=417280023
+TARGET_STOPPED target=qemu pid=417271829
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23570000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23254000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31808000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33152000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29133008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=38644992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22166000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24862992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21804000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22062000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21995008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22493008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32372000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32038000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33114000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29071008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27951008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21661008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21454000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20984992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21180992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22564000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=25830000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36955008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30910992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=26549008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32244000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22216000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20532000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20700992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21401008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21252000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21510992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22040000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21699008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23077008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21538000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21154992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21920000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20195008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20407008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339467058117999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339467058117999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate naive: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339467058117999: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-1-3 code=0
+$ sh -c 'bad=0; for pid in 417271829 417280023 417452054 417460249 417636374 417644570; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-1-3 checked_pids=6
+EXPECTED PASS: JUnit Climate naive: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="15.204464541980997" hostname="Darwin arm64" timestamp="2026-11-14T20:08:05.617450+00:00"><testcase name="Climate naive: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate naive: healthy" samples=41 min_ns=20195008 max_ns=38644992
+PASS: Climate naive: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-2-1/access --junit story-out/case-2-1/junit.xml --html story-out/case-2-1/report.html
+RUN_STARTED name="Climate timeout: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.073344 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.116435 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.015079 limit_s=10.0
+t_ns=339475773459007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339475773459007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339475965598000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339475973431999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339475979735999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339476148797008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339476148797008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339476178301008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339481678301008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=419733530
+TARGET_STOPPED target=qemu pid=419725334
+TARGET_STOPPED target=qemu pid=419553305
+TARGET_STOPPED target=qemu pid=419545110
+TARGET_STOPPED target=qemu pid=419377175
+TARGET_STOPPED target=qemu pid=419368981
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22785008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22332992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=40550992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31796000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33814992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31786000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21386992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27494000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22222992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21256992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21964000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22212000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23784000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=35806992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33496000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36380000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32374992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21352000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23002992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20545008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21300000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21002000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21896000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30696992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34167008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=38444000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34888000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22082000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23408000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20936992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23748992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21054000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21520992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21336992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21429008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20959008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19847008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20525008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21631008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20945008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21567008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20592992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=480000
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339483075313007 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339483075313007 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate timeout: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339483075313007: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-2-1 code=0
+$ sh -c 'bad=0; for pid in 419368981 419377175 419545110 419553305 419725334 419733530; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-2-1 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="15.381014124955982" hostname="Darwin arm64" timestamp="2026-11-14T20:08:21.748754+00:00"><testcase name="Climate timeout: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate timeout: healthy" samples=42 min_ns=19847008 max_ns=40550992
+WORKER_JOIN_NS 480000 limit_ns=2500000000
+PASS: Climate timeout: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-2-2/access --junit story-out/case-2-2/junit.xml --html story-out/case-2-2/report.html
+RUN_STARTED name="Climate timeout: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.171719 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.063386 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.062007 limit_s=10.0
+t_ns=339492170059999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339492170059999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339492367528000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339492376703999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339492383917999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339492548669008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339492548669008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339492574919008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339498074919008 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=421842970
+TARGET_STOPPED target=qemu pid=421834774
+TARGET_STOPPED target=qemu pid=421662745
+TARGET_STOPPED target=qemu pid=421654550
+TARGET_STOPPED target=qemu pid=421486615
+TARGET_STOPPED target=qemu pid=421478421
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23364000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23141008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31682992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=28638000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31696992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33148000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22916000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23035008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20740992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20786000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21384992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21921008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32282000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33164000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31848992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32375008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23186000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21024000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21939008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19598992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22230000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22848992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=28674000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34488000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32510000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32880000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=44961008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19976000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23369008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24610992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20184000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22146992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22014000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22255008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20442000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20526000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21041008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20234000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21072992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21342992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20870992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=344000
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339499333843999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339499333843999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate timeout: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339499333843999: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-2-2 code=0
+$ sh -c 'bad=0; for pid in 421478421 421486615 421654550 421662745 421834774 421842970; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-2-2 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="15.223847375018522" hostname="Darwin arm64" timestamp="2026-11-14T20:08:38.052540+00:00"><testcase name="Climate timeout: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate timeout: healthy" samples=41 min_ns=19598992 max_ns=44961008
+WORKER_JOIN_NS 344000 limit_ns=2500000000
+PASS: Climate timeout: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-healthy.toml --port 18971 --timeout 60 --guest-command story-out/case-2-3/access --junit story-out/case-2-3/junit.xml --html story-out/case-2-3/report.html
+RUN_STARTED name="Climate timeout: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.215518 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=1.024197 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.991718 limit_s=10.0
+t_ns=339508289165999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339508289165999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339508444864000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339508457947999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339508463721999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339508624550000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339508624550000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339508652040000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339514152040000 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=423927832
+TARGET_STOPPED target=qemu pid=423915542
+TARGET_STOPPED target=qemu pid=423768090
+TARGET_STOPPED target=qemu pid=423763990
+TARGET_STOPPED target=qemu pid=423596055
+TARGET_STOPPED target=qemu pid=423587861
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22729008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27608992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30790000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33722000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=35279008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32164000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27346992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32732992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31854992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34382000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=41462992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20424992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20480000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21122000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23673008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20761008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30223008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29447008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32052992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27766000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32284000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34364992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21283008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23032000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23210000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21713008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20350000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21952000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29834992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29038000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=35546000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31408000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22456000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22260992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19332000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19650000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20927008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21216000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20481008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21846000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21368992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24268000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20522000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20726992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20108000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=461008
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339515400661007 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339515400661007 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate timeout: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339515400661007: Scenario ended without forbidden observation
+CLI_EXIT_CODE label=case-2-3 code=0
+$ sh -c 'bad=0; for pid in 423587861 423596055 423763990 423768090 423915542 423927832; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-2-3 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: healthy; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="16.26176220900379" hostname="Darwin arm64" timestamp="2026-11-14T20:08:54.236553+00:00"><testcase name="Climate timeout: healthy" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate timeout: healthy" samples=45 min_ns=19332000 max_ns=41462992
+WORKER_JOIN_NS 461008 limit_ns=2500000000
+PASS: Climate timeout: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-3-1/access --junit story-out/case-3-1/junit.xml --html story-out/case-3-1/report.html
+RUN_STARTED name="Climate naive: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.314558 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.083666 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.011679 limit_s=10.0
+t_ns=339525593771007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339525593771007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339525782579008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339525791889007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339525798859999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339525965437008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339525965437008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339525989288000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339526012185999 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339531512185999 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=426119194
+TARGET_STOPPED target=qemu pid=426110998
+TARGET_STOPPED target=qemu pid=425934873
+TARGET_STOPPED target=qemu pid=425926678
+TARGET_STOPPED target=qemu pid=425758743
+TARGET_STOPPED target=qemu pid=425750549
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23794000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24101008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29734992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2022033008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2023146000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2008638000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2025667008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339526165743008 CHECK verdict=FAIL name="Heartbeat max_gap stays within 1000 ms" reason=Maximum event gap exceeded
+t_ns=339528167168000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339528189162000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339526812185999 CHECK verdict=FAIL name="Sensor alarm rises within 800 ms" reason=No response within the target window
+SCENARIO verdict=FAIL name="Climate naive: silence" reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339526165743008: Maximum event gap exceeded
+CLI_EXIT_CODE label=case-3-1 code=1
+$ sh -c 'bad=0; for pid in 425750549 425758743 425926678 425934873 426110998 426119194; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-3-1 checked_pids=6
+EXPECTED FAIL: JUnit Climate naive: silence; reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339526165743008: Maximum event gap exceeded
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="15.274881249992177" hostname="Darwin arm64" timestamp="2026-11-14T20:09:11.361663+00:00"><testcase name="Climate naive: silence" classname="TwinBench"><failure type="FAIL" message="Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339526165743008: Maximum event gap exceeded">Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339526165743008: Maximum event gap exceeded</failure></testcase></testsuite>
+PASS: Climate naive: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-3-2/access --junit story-out/case-3-2/junit.xml --html story-out/case-3-2/report.html
+RUN_STARTED name="Climate naive: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.202603 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.139334 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.029359 limit_s=10.0
+t_ns=339541756379007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339541756379007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339541944956000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339541952223999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339541958189999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339542129310000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339542129310000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339542155038000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339542174515007 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339547674515007 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=427704346
+TARGET_STOPPED target=qemu pid=427696150
+TARGET_STOPPED target=qemu pid=427524121
+TARGET_STOPPED target=qemu pid=427515926
+TARGET_STOPPED target=qemu pid=427347991
+TARGET_STOPPED target=qemu pid=427339797
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23110992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20912992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=35412000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2023846992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2026769008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2008532000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2024280000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339542328874000 CHECK verdict=FAIL name="Heartbeat max_gap stays within 1000 ms" reason=Maximum event gap exceeded
+t_ns=339544333046000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339544354040000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339542974515007 CHECK verdict=FAIL name="Sensor alarm rises within 800 ms" reason=No response within the target window
+SCENARIO verdict=FAIL name="Climate naive: silence" reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339542328874000: Maximum event gap exceeded
+CLI_EXIT_CODE label=case-3-2 code=1
+$ sh -c 'bad=0; for pid in 427339797 427347991 427515926 427524121 427696150 427704346; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-3-2 checked_pids=6
+EXPECTED FAIL: JUnit Climate naive: silence; reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339542328874000: Maximum event gap exceeded
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="15.071984042180702" hostname="Darwin arm64" timestamp="2026-11-14T20:09:27.569956+00:00"><testcase name="Climate naive: silence" classname="TwinBench"><failure type="FAIL" message="Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339542328874000: Maximum event gap exceeded">Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339542328874000: Maximum event gap exceeded</failure></testcase></testsuite>
+PASS: Climate naive: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-3-3/access --junit story-out/case-3-3/junit.xml --html story-out/case-3-3/report.html
+RUN_STARTED name="Climate naive: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.145623 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.081459 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=2.051498 limit_s=10.0
+t_ns=339558683393999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339558683393999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339558847537008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339558863651999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339558871237007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339559022866000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339559022866000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339559049542000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339559070175999 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339564570175999 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=429289499
+TARGET_STOPPED target=qemu pid=429277206
+TARGET_STOPPED target=qemu pid=429105177
+TARGET_STOPPED target=qemu pid=429096982
+TARGET_STOPPED target=qemu pid=428929047
+TARGET_STOPPED target=qemu pid=428920853
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24707008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=26412992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31404000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31424000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32990000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27392992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29194000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32994992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2024796992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2029768000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2007144000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2023389008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339559223030000 CHECK verdict=FAIL name="Heartbeat max_gap stays within 1000 ms" reason=Maximum event gap exceeded
+t_ns=339561228249008 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339561249476000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339559870175999 CHECK verdict=FAIL name="Sensor alarm rises within 800 ms" reason=No response within the target window
+SCENARIO verdict=FAIL name="Climate naive: silence" reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339559223030000: Maximum event gap exceeded
+CLI_EXIT_CODE label=case-3-3 code=1
+$ sh -c 'bad=0; for pid in 428920853 428929047 429096982 429105177 429277206 429289499; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-3-3 checked_pids=6
+EXPECTED FAIL: JUnit Climate naive: silence; reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339559223030000: Maximum event gap exceeded
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="16.088163207983598" hostname="Darwin arm64" timestamp="2026-11-14T20:09:43.583588+00:00"><testcase name="Climate naive: silence" classname="TwinBench"><failure type="FAIL" message="Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339559223030000: Maximum event gap exceeded">Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339559223030000: Maximum event gap exceeded</failure></testcase></testsuite>
+PASS: Climate naive: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-4-1/access --junit story-out/case-4-1/junit.xml --html story-out/case-4-1/report.html
+RUN_STARTED name="Climate timeout: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.155894 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.151097 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.990195 limit_s=10.0
+t_ns=339574776619007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339574776619007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339574970476000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339574979465999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339574986885999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339575154151008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339575154151008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339575179709008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339575199159007 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339580699159007 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=431042586
+TARGET_STOPPED target=qemu pid=431034390
+TARGET_STOPPED target=qemu pid=430862361
+TARGET_STOPPED target=qemu pid=430854166
+TARGET_STOPPED target=qemu pid=430686231
+TARGET_STOPPED target=qemu pid=430678037
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23422992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22742000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36052992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2027775008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2020908000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2010212000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=1046544992
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339582031207999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339577356672000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339575507028000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339575199159007 CHECK verdict=PASS name="Sensor alarm rises within 800 ms" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="Climate timeout: silence" reason=Check 'Sensor alarm rises within 800 ms' at target t_ns=339575199159007: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=case-4-1 code=0
+$ sh -c 'bad=0; for pid in 430678037 430686231 430854166 430862361 431034390 431042586; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-4-1 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: silence; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="15.190581290982664" hostname="Darwin arm64" timestamp="2026-11-14T20:10:00.658705+00:00"><testcase name="Climate timeout: silence" classname="TwinBench" /></testsuite>
+ALARM_AFTER_FAULT_CONFIRMATION_NS 307868993
+WORKER_JOIN_NS 1046544992 limit_ns=2500000000
+PASS: Climate timeout: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-4-2/access --junit story-out/case-4-2/junit.xml --html story-out/case-4-2/report.html
+RUN_STARTED name="Climate timeout: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.141657 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.105485 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.036196 limit_s=10.0
+t_ns=339590947519999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339590947519999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339591139657008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339591149683007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339591158159007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339591321968000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339591321968000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339591345464000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339591359893999 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339596859893999 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=432611354
+TARGET_STOPPED target=qemu pid=432603158
+TARGET_STOPPED target=qemu pid=432431129
+TARGET_STOPPED target=qemu pid=432422934
+TARGET_STOPPED target=qemu pid=432254999
+TARGET_STOPPED target=qemu pid=432246805
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23114992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23203008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27777008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2029222000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2025927008
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2008974992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=1005727008
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339598144021999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339593527891008 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339591676125008 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339591359893999 CHECK verdict=PASS name="Sensor alarm rises within 800 ms" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="Climate timeout: silence" reason=Check 'Sensor alarm rises within 800 ms' at target t_ns=339591359893999: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=case-4-2 code=0
+$ sh -c 'bad=0; for pid in 432246805 432254999 432422934 432431129 432603158 432611354; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-4-2 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: silence; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="16.12069712486118" hostname="Darwin arm64" timestamp="2026-11-14T20:10:16.843869+00:00"><testcase name="Climate timeout: silence" classname="TwinBench" /></testsuite>
+ALARM_AFTER_FAULT_CONFIRMATION_NS 316231009
+WORKER_JOIN_NS 1005727008 limit_ns=2500000000
+PASS: Climate timeout: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-timeout-silence.toml --port 18971 --timeout 60 --guest-command story-out/case-4-3/access --junit story-out/case-4-3/junit.xml --html story-out/case-4-3/report.html
+RUN_STARTED name="Climate timeout: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.200252 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.078832 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.085594 limit_s=10.0
+t_ns=339608100691007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339608100691007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339608292767008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339608303875007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339608310499007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339608476310000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339608476310000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339608501849008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339608519339007 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339614019339007 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=434200602
+TARGET_STOPPED target=qemu pid=434192406
+TARGET_STOPPED target=qemu pid=434020377
+TARGET_STOPPED target=qemu pid=434012182
+TARGET_STOPPED target=qemu pid=433844247
+TARGET_STOPPED target=qemu pid=433836053
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24550992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21460000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30838000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2027956000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2012518000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2007190000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=1218218000
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339615178495999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339610682764000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339608831370000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339608519339007 CHECK verdict=PASS name="Sensor alarm rises within 800 ms" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="Climate timeout: silence" reason=Check 'Sensor alarm rises within 800 ms' at target t_ns=339608519339007: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=case-4-3 code=0
+$ sh -c 'bad=0; for pid in 433836053 433844247 434012182 434020377 434192406 434200602; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=case-4-3 checked_pids=6
+EXPECTED PASS: JUnit Climate timeout: silence; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="16.071403041947633" hostname="Darwin arm64" timestamp="2026-11-14T20:10:33.916972+00:00"><testcase name="Climate timeout: silence" classname="TwinBench" /></testsuite>
+ALARM_AFTER_FAULT_CONFIRMATION_NS 312030993
+WORKER_JOIN_NS 1218218000 limit_ns=2500000000
+PASS: Climate timeout: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-healthy.toml ./scenarios/story-timeout-healthy.toml ./scenarios/story-naive-silence.toml ./scenarios/story-timeout-silence.toml --port 18971 --timeout 60 --guest-command story-out/combined/access --junit story-out/combined/junit.xml --html story-out/combined/report.html
+RUN_STARTED name="Climate naive: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.164661 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.066381 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.969012 limit_s=10.0
+t_ns=339624994415999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339624994415999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339625185110000 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339625194357999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339625203953999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339625367737008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339625367737008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339625392366000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339630892366000 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=435789850
+TARGET_STOPPED target=qemu pid=435781654
+TARGET_STOPPED target=qemu pid=435609625
+TARGET_STOPPED target=qemu pid=435601430
+TARGET_STOPPED target=qemu pid=435433495
+TARGET_STOPPED target=qemu pid=435425301
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21430000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23658000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30457008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34816992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=29117008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36465008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19604000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21919008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21104000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22342000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20910000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=24996992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=41404000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=42544000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=42236000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=38104000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20768000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20254000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21138000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22270000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21934992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23201008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32353008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=36456000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32994992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32995008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21097008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22408000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21098992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21951008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21030000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19750992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21214000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20078992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20599008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22494000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21996000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20550000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20501008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21311008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339632000783007 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339632000783007 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+RUN_STARTED name="Climate timeout: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.104150 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.095310 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.978043 limit_s=10.0
+t_ns=339639834975999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339639834975999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339640027865008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339640038637999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339640044951999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339640211059008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339640211059008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339640239470000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339645739470000 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=437743642
+TARGET_STOPPED target=qemu pid=437735446
+TARGET_STOPPED target=qemu pid=437563417
+TARGET_STOPPED target=qemu pid=437555222
+TARGET_STOPPED target=qemu pid=437387287
+TARGET_STOPPED target=qemu pid=437379093
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23349008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23027008
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33396000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30863008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31416000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=33113008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20342000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20838000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21198000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20588000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22480000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22850000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31664992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=30701008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=32834000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34637008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22500000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20366000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21018000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22159008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21070000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21269008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=31149008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=27209008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=34923008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=38602992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20633008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23302000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21522000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20833008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21176000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21575008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22801008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22864000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20105008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22787008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=19358000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20574992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21214000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=20852992
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=531008
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339646870173999 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339646870173999 CHECK verdict=PASS name="Healthy sensor keeps alarm LOW" reason=Scenario ended without forbidden observation
+RUN_STARTED name="Climate naive: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.003116 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.107660 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.979494 limit_s=10.0
+t_ns=339654526635999 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339654526635999 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339654715565008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339654725043007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339654733019999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339654901797008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339654901797008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339654927141008 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339654960841999 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339660460841999 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=439709722
+TARGET_STOPPED target=qemu pid=439701526
+TARGET_STOPPED target=qemu pid=439529497
+TARGET_STOPPED target=qemu pid=439521302
+TARGET_STOPPED target=qemu pid=439353367
+TARGET_STOPPED target=qemu pid=439345173
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22102000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=21418000
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=46742000
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2018786000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2030750000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2009150992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2026170000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339655101190000 CHECK verdict=FAIL name="Heartbeat max_gap stays within 1000 ms" reason=Maximum event gap exceeded
+t_ns=339657103612000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339657121322000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339655760841999 CHECK verdict=FAIL name="Sensor alarm rises within 800 ms" reason=No response within the target window
+RUN_STARTED name="Climate timeout: silence" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.098177 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.227049 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.949450 limit_s=10.0
+t_ns=339669508985007 STEP verdict=PASS name="Alarm configured LOW" reason=Expected observation found
+t_ns=339669508985007 STEP verdict=PASS name="Heartbeat configured" reason=Expected observation found
+t_ns=339669674335008 STEP verdict=PASS name="Client reads sensor" reason=Expected observation found
+t_ns=339669681725007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=339669689043999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=339669855787008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=339669855787008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=339669883194000 STEP verdict=PASS name="Client receives configured measurement" reason=Expected observation found
+t_ns=339669905381999 STEP verdict=PASS name="Sensor stops answering" reason=Action acknowledged by shell
+t_ns=339675405381999 STEP verdict=PASS name="Observe heartbeat" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=441184282
+TARGET_STOPPED target=qemu pid=441176086
+TARGET_STOPPED target=qemu pid=441004057
+TARGET_STOPPED target=qemu pid=440995862
+TARGET_STOPPED target=qemu pid=440823831
+TARGET_STOPPED target=qemu pid=440815637
+PROGRAM_OUTPUT CLIMATE_CONFIG bus=1 address=0x44 heartbeat_pin=16 alarm_pin=21 heartbeat_interval_ms=200 sensor_wait_ms=150 conversion_ms=15
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=22766992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=23140992
+PROGRAM_OUTPUT CLIMATE temperature_c=22.50 humidity_pct=50.00
+PROGRAM_OUTPUT CLIMATE_READ valid=1 duration_ns=39175008
+PROGRAM_OUTPUT CLIMATE temperature_c=31.25 humidity_pct=65.00
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2018108992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2023312000
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_READ valid=0 duration_ns=2008576992
+PROGRAM_OUTPUT CLIMATE_SENSOR_ERROR
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT CLIMATE_STOPPED join_ns=1221772992
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339676659369007 CHECK verdict=PASS name="Heartbeat max_gap stays within 1000 ms" reason=Every event gap and the observed tail are within the limit
+t_ns=339672057884000 CHECK verdict=PASS name="Silence reaches target I2C deadline" reason=Expected observation found
+t_ns=339670207010000 CHECK verdict=PASS name="Sensor alarm is raised" reason=Expected observation found
+t_ns=339669905381999 CHECK verdict=PASS name="Sensor alarm rises within 800 ms" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="Climate naive: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339632000783007: Scenario ended without forbidden observation
+SCENARIO verdict=PASS name="Climate timeout: healthy" reason=Check 'Healthy sensor keeps alarm LOW' at target t_ns=339646870173999: Scenario ended without forbidden observation
+SCENARIO verdict=FAIL name="Climate naive: silence" reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339655101190000: Maximum event gap exceeded
+SCENARIO verdict=PASS name="Climate timeout: silence" reason=Check 'Sensor alarm rises within 800 ms' at target t_ns=339669905381999: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=combined code=1
+$ sh -c 'bad=0; for pid in 435425301 435433495 435601430 435609625 435781654 435789850 437379093 437387287 437555222 437563417 437735446 437743642 439345173 439353367 439521302 439529497 439701526 439709722 440815637 440823831 440995862 441004057 441176086 441184282; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=combined checked_pids=24
+EXPECTED PASS: JUnit Climate naive: healthy; reason=complete scenario
+EXPECTED PASS: JUnit Climate timeout: healthy; reason=complete scenario
+EXPECTED FAIL: JUnit Climate naive: silence; reason=Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339655101190000: Maximum event gap exceeded
+EXPECTED PASS: JUnit Climate timeout: silence; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="4" failures="1" errors="0" time="60.43990758317523" hostname="Darwin arm64" timestamp="2026-11-14T20:10:50.970328+00:00"><testcase name="Climate naive: healthy" classname="TwinBench" /><testcase name="Climate timeout: healthy" classname="TwinBench" /><testcase name="Climate naive: silence" classname="TwinBench"><failure type="FAIL" message="Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339655101190000: Maximum event gap exceeded">Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=339655101190000: Maximum event gap exceeded</failure></testcase><testcase name="Climate timeout: silence" classname="TwinBench" /></testsuite>
+HEALTHY_READ name="Climate naive: healthy" samples=40 min_ns=19604000 max_ns=42544000
+PASS: Climate naive: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+HEALTHY_READ name="Climate timeout: healthy" samples=40 min_ns=19358000 max_ns=38602992
+WORKER_JOIN_NS 531008 limit_ns=2500000000
+PASS: Climate timeout: healthy; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+PASS: Climate naive: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+ALARM_AFTER_FAULT_CONFIRMATION_NS 301628001
+WORKER_JOIN_NS 1221772992 limit_ns=2500000000
+PASS: Climate timeout: silence; client stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+$ ./.venv/bin/twinbench run ./scenarios/story-naive-healthy.toml --port 18971 --timeout 60 --guest-command story-out/unavailable/access --junit story-out/unavailable/junit.xml --html story-out/unavailable/report.html
+RUN_STARTED name="Climate naive: healthy" target=qemu port=18971
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=0.356843 limit_s=10.0
+t_ns=- STEP verdict=INCONCLUSIVE name="Alarm configured LOW" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Heartbeat configured" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Client reads sensor" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Set host temperature" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Set host humidity" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Model measures configured temperature" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Model measures configured humidity" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Client receives configured measurement" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Observe heartbeat" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Heartbeat max_gap stays within 1000 ms" reason=Step 'Client receives configured measurement' has no certified confirmation
+t_ns=- CHECK verdict=INCONCLUSIVE name="Healthy sensor keeps alarm LOW" reason=Step 'Client receives configured measurement' has no certified confirmation
+SCENARIO verdict=INCONCLUSIVE name="Climate naive: healthy" reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm configured LOW' at target t_ns=unknown: Step has not completed
+CLI_EXIT_CODE label=unavailable code=2
+EXPECTED INCONCLUSIVE: JUnit Climate naive: healthy; reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm configured LOW' at target t_ns=unknown: Step has not completed; Step 'Heartbeat configured' at target t_ns=unknown: Step has not completed; Step 'Client reads sensor' at target t_ns=unknown: Step has not completed; Step 'Set host temperature' at target t_ns=unknown: Step has not completed; Step 'Set host humidity' at target t_ns=unknown: Step has not completed; Step 'Model measures configured temperature' at target t_ns=unknown: Step has not completed; Step 'Model measures configured humidity' at target t_ns=unknown: Step has not completed; Step 'Client receives configured measurement' at target t_ns=unknown: Step has not completed; Step 'Observe heartbeat' at target t_ns=unknown: Step has not completed; Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation; Check 'Healthy sensor keeps alarm LOW' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="1" time="0.4643229581415653" hostname="Darwin arm64" timestamp="2026-11-14T20:11:52.401415+00:00"><testcase name="Climate naive: healthy" classname="TwinBench"><error type="INCONCLUSIVE" message="GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm configured LOW' at target t_ns=unknown: Step has not completed; Step 'Heartbeat configured' at target t_ns=unknown: Step has not completed; Step 'Client reads sensor' at target t_ns=unknown: Step has not completed; Step 'Set host temperature' at target t_ns=unknown: Step has not completed; Step 'Set host humidity' at target t_ns=unknown: Step has not completed; Step 'Model measures configured temperature' at target t_ns=unknown: Step has not completed; Step 'Model measures configured humidity' at target t_ns=unknown: Step has not completed; Step 'Client receives configured measurement' at target t_ns=unknown: Step has not completed; Step 'Observe heartbeat' at target t_ns=unknown: Step has not completed; Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation; Check 'Healthy sensor keeps alarm LOW' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation">GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Alarm configured LOW' at target t_ns=unknown: Step has not completed; Step 'Heartbeat configured' at target t_ns=unknown: Step has not completed; Step 'Client reads sensor' at target t_ns=unknown: Step has not completed; Step 'Set host temperature' at target t_ns=unknown: Step has not completed; Step 'Set host humidity' at target t_ns=unknown: Step has not completed; Step 'Model measures configured temperature' at target t_ns=unknown: Step has not completed; Step 'Model measures configured humidity' at target t_ns=unknown: Step has not completed; Step 'Client receives configured measurement' at target t_ns=unknown: Step has not completed; Step 'Observe heartbeat' at target t_ns=unknown: Step has not completed; Check 'Heartbeat max_gap stays within 1000 ms' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation; Check 'Healthy sensor keeps alarm LOW' at target t_ns=unknown: Step 'Client receives configured measurement' has no certified confirmation</error></testcase></testsuite>
+STORY naive healthy=PASS silence=FAIL; timeout healthy=PASS silence=PASS; repetitions=3
+STORY_REPORTS combined/junit.xml combined/report.html; unavailable=INCONCLUSIVE
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1 || exit 1; for pid in 408993813 409002007 409169942 409178137 409358358 409366554 410955797 410963991 411131926 411140121 411312150 411320346 413032469 413040663 413212694 413220889 413397014 413405210 415162389 415170583 415342614 415350809 415522838 415531034 417271829 417280023 417452054 417460249 417636374 417644570 419368981 419377175 419545110 419553305 419725334 419733530 421478421 421486615 421654550 421662745 421834774 421842970 423587861 423596055 423763990 423768090 423915542 423927832 425750549 425758743 425926678 425934873 426110998 426119194 427339797 427347991 427515926 427524121 427696150 427704346 428920853 428929047 429096982 429105177 429277206 429289499 430678037 430686231 430854166 430862361 431034390 431042586 432246805 432254999 432422934 432431129 432603158 432611354 433836053 433844247 434012182 434020377 434192406 434200602 435425301 435433495 435601430 435609625 435781654 435789850 437379093 437387287 437555222 437563417 437735446 437743642 439345173 439353367 439521302 439529497 439701526 439709722 440815637 440823831 440995862 441004057 441176086 441184282; do if kill -0 "$pid" 2>/dev/null; then echo "OWNED_PID_ALIVE $pid"; exit 1; fi; done; for file in tb-run-*; do test ! -e "$file" || exit 1; done; rm -f run.sh; echo OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT'
+OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT
+Cleanup PASS: all recorded owned PIDs exited; /dev/gpio and /dev/i2c1 absent
+PASS: live checks completed

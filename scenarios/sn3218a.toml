@@ -1,0 +1,6 @@
+
+[[devices]]
+name = "rgb"
+kind = "sn3218a"
+bus = 1
+address = 84

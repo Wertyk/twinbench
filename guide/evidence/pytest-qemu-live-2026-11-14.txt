@@ -1,0 +1,132 @@
+Recorded pytest plugin run on the QNX guest 2026-11-14T20:17:13+00:00
+$ uv run pytest test_qemu_live.py --rootdir . -p no:cacheprovider -v --junitxml=junit.xml
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+Configuration: QNX 8.0 aarch64le, QEMU TCG; checks use target timestamps. Official led-button sample, unmodified.
+Expected: the scenario file and the same steps written in Python PASS; the stuck-LED scenario file FAILs (exit code 1).
+
+--- test_qemu_live.py
+"""Reviewer evidence: the TwinBench pytest plugin against the live QNX guest (official led-button, unmodified)."""
+
+import pytest
+
+APPLIED = {"kind": "notice", "notice": "input_applied", "pin": 20, "level": "low"}
+LED_HIGH = {"kind": "gpio", "pin": 16, "select": "output", "level": "high"}
+
+
+@pytest.mark.twinbench_qemu
+def test_led_button_scenario_file(run_file):
+    result = run_file("scenarios/run-qemu-led-button.toml", timeout=60)
+    assert result.verdict.value == "PASS"
+
+
+@pytest.mark.twinbench_qemu
+def test_led_button_same_steps_in_python(bench, sample):
+    stand = bench("scenarios/run-qemu-led-button.toml", timeout=60)
+    with stand.run(sample.qemu(sample="led-button")) as run:
+        run.wait(
+            name="Button configured",
+            deadline_ms=5000,
+            condition={"kind": "gpio", "pin": 20, "select": "input", "pull": "up"},
+        )
+        run.wait(
+            name="Sample subscribed and LED configured",
+            deadline_ms=5000,
+            condition={"kind": "gpio", "pin": 16, "select": "output", "level": "low"},
+        )
+        run.press(name="Press button", device="button")
+        run.wait(name="Applied press", deadline_ms=5000, condition=APPLIED)
+        run.observe(name="Cover response bound", duration_ms=1500)
+        run.eventually(name="Applied press must exist", after="Press button", condition=APPLIED)
+        run.within(
+            name="LED follows INPUT_APPLIED",
+            after="Press button",
+            within_ms=1000,
+            trigger=APPLIED,
+            condition=LED_HIGH,
+        )
+    assert run.result.verdict.value == "PASS"
+
+
+@pytest.mark.twinbench_qemu
+def test_stuck_led_scenario_file_is_red(run_file):
+    run_file("scenarios/run-qemu-stuck-led.toml", timeout=60)
+
+--- pytest output
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+hypothesis profile 'default'
+rootdir: <repo>
+plugins: hypothesis-6.170.14, playwright-0.10.0, anyio-4.16.0, twinbench-0.1.0
+collecting ... collected 3 items
+
+::test_led_button_scenario_file PASSED                                   [ 33%]
+::test_led_button_same_steps_in_python PASSED                            [ 66%]
+::test_stuck_led_scenario_file_is_red FAILED                             [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_stuck_led_scenario_file_is_red ______________________
+
+run_file = <function run_file.<locals>.run at 0x109e28e00>
+
+    @pytest.mark.twinbench_qemu
+    def test_stuck_led_scenario_file_is_red(run_file):
+>       run_file("scenarios/run-qemu-stuck-led.toml", timeout=60)
+
+test_qemu_live.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+host/sim/src/twinbench/pytest_plugin.py:49: in run
+    return execute(
+host/sim/src/twinbench/scenario_api.py:368: in run_file
+    return require_result(results[0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+result = ScenarioResult(name='QEMU stuck LED line', verdict=<Verdict.FAIL: 'FAIL'>, reason="Check 'LED follows INPUT_APPLIED' a...heckResult(verdict=<Verdict.PASS: 'PASS'>, reason='Expected observation found', t_ns=339975029831008), start_ns=None)))
+
+    def require_result(result: ScenarioResult) -> ScenarioResult:
+        """Translate the core verdict, preserving its check name, reason and target stamp."""
+        stamp = "-" if result.t_ns is None else str(result.t_ns)
+        message = result.reason if "target t_ns=" in result.reason else f"{result.reason} (target t_ns={stamp})"
+        if result.verdict == Verdict.FAIL:
+>           raise AssertionError(message)
+E           AssertionError: Check 'LED follows INPUT_APPLIED' at target t_ns=339974095135008: No response within the target window
+
+host/sim/src/twinbench/scenario_api.py:32: AssertionError
+----------------------------- Captured stdout call -----------------------------
+RUN_STARTED name="QEMU stuck LED line" target=qemu port=54282
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.117509 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.885529 limit_s=10.0
+t_ns=339973082211999 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=339973082211999 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=339973089005999 STEP verdict=PASS name="Stick LED line LOW" reason=Action acknowledged by shell
+t_ns=339973097613999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=339973095135008 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=339974597613999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+t_ns=339975034099999 STEP verdict=PASS name="Clear LED fault" reason=Action acknowledged by shell
+t_ns=339975034099999 STEP verdict=PASS name="Written HIGH appears after CLEAR" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=446591001
+TARGET_STOPPED target=qemu pid=446582806
+TARGET_STOPPED target=qemu pid=446414871
+TARGET_STOPPED target=qemu pid=446406677
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=339973095135008 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=339974095135008 CHECK verdict=FAIL name="LED follows INPUT_APPLIED" reason=No response within the target window
+t_ns=339975029831008 CHECK verdict=PASS name="CLEAR exposes the sample HIGH write" reason=Expected observation found
+SCENARIO verdict=FAIL name="QEMU stuck LED line" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=339974095135008: No response within the target window
+- generated xml file: junit.xml -
+=========================== short test summary info ============================
+FAILED ::test_stuck_led_scenario_file_is_red - AssertionError: Check 'LED fol...
+========================= 1 failed, 2 passed in 20.80s =========================
+
+--- junit.xml: tests=3 failures=1 errors=0 skipped=0
+test_led_button_scenario_file: twinbench_verdict=PASS outcome=passed
+test_led_button_same_steps_in_python: twinbench_verdict=PASS outcome=passed
+test_stuck_led_scenario_file_is_red: twinbench_verdict=FAIL outcome=failure
+
+--- guest after the run
+$ tools/qnx-run.sh -- sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1 && ls /data/home/root/twinbench | grep -c tb-run; echo GUEST_CLEAN'
+0
+GUEST_CLEAN

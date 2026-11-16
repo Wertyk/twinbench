@@ -1,0 +1,59 @@
+{
+  "recorded": true,
+  "date": "2026-11-15T08:46:25+00:00",
+  "configuration": "QNX SDP 8.0.5 build container / gcc_ntoaarch64le",
+  "normalization": "SDK executable and temporary paths replaced with placeholders; messages unchanged",
+  "reproduction": {
+    "healthy": "Minimal C compiled/linked through make with stock qcc target and debug flags",
+    "missing_qcc": "PATH=/nonexistent for /usr/bin/make",
+    "license_unavailable": "QNX_CONFIGURATION_EXCLUSIVE points at a new empty temporary directory; QNX_LICENSE_QUEUE_TIMEOUT=0",
+    "tool_signal": "A temporary CC wrapper terminates its own PID with SIGTERM; GNU make reports Terminated",
+    "docker_unavailable": "DOCKER_HOST points at a nonexistent local Unix socket",
+    "compile_error": "Minimal C references an undeclared identifier",
+    "link_error": "Minimal C calls a declared function with no definition"
+  },
+  "cases": [
+    {
+      "name": "healthy",
+      "returncode": 0,
+      "stdout": "qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o probe probe.c\n",
+      "kind": "healthy"
+    },
+    {
+      "name": "missing-qcc",
+      "returncode": 2,
+      "stdout": "qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o probe probe.c\nmake: qcc: No such file or directory\nmake: *** [Makefile:2: all] Error 127\n",
+      "kind": "tool"
+    },
+    {
+      "name": "license-unavailable",
+      "returncode": 2,
+      "stdout": "qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o probe probe.c\n*********************************************************\nYou don't have a valid license for this product. QNX functionality will be disabled.\nSee the license troubleshooting page for more information:\nhttps://www.qnx.com/account/license_support.html\n*********************************************************\nlicense check failed\nmake: *** [Makefile:2: all] Error 129\n",
+      "kind": "tool"
+    },
+    {
+      "name": "compile-error",
+      "returncode": 2,
+      "stdout": "qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o broken broken.c\nbroken.c: In function 'main':\nbroken.c:1:25: error: 'missing' undeclared (first use in this function)\n    1 | int main(void) { return missing; }\n      |                         ^~~~~~~\nbroken.c:1:25: note: each undeclared identifier is reported only once for each function it appears in\nmake: *** [Makefile:2: all] Error 1\n",
+      "kind": "source"
+    },
+    {
+      "name": "link-error",
+      "returncode": 2,
+      "stdout": "qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o unresolved unresolved.c\n<qnx-ld>: <qcc-tmp>/unresolved.o: in function `main':\n<probe-dir>/unresolved.c:1:(.text+0x8): undefined reference to `absent'\nmake: *** [Makefile:2: all] Error 1\n",
+      "kind": "source"
+    },
+    {
+      "name": "tool-signal",
+      "returncode": 2,
+      "stdout": "./signal-qcc -Vgcc_ntoaarch64le -Wall -fmessage-length=0 -fPIC -g -O0 -fno-builtin -o probe probe.c\nmake: *** [Makefile:2: all] Terminated\n",
+      "kind": "tool"
+    },
+    {
+      "name": "docker-unavailable",
+      "returncode": 1,
+      "stdout": "failed to connect to the docker API at unix://<unavailable-socket>; check if the path is correct and if the daemon is running: dial unix <unavailable-socket>: connect: no such file or directory\n",
+      "kind": "tool"
+    }
+  ]
+}

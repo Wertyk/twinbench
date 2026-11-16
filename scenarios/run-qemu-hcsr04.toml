@@ -1,0 +1,40 @@
+# Coarse rise uses the 5 ms model turnaround; fall width starts at the actual rise.
+# Sample reception error is measured separately; these assertions check target NOTICE width.
+# Stock sample readiness is a complete echo, after its own 2-second settling delay.
+# Target NOTICE timestamps measure widths; host TCP arrival time is not used.
+# TCG calibration and tolerances: guide/timing.md (400 us p05-p95 echo error).
+name = "QEMU HC-SR04 distance changes"
+target = "qemu"
+[program]
+sample = "hc-sr04_ultrasonic_sensor"
+i2c = false
+[[devices]]
+name = "range"
+kind = "hcsr04"
+trigger = 13
+echo = 25
+distance_mm = 1000
+[[steps]]
+name = "Sample measures near echo"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 5830, max = 6231 }
+[[steps]]
+name = "Far obstacle"
+kind = "set"
+device = "range"
+field = "distance_mm"
+value = 2500
+[[steps]]
+name = "Observe far echoes"
+kind = "observe"
+duration_ms = 1000
+[[checks]]
+name = "Near echo matches 1000 mm"
+kind = "eventually"
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 5830, max = 6231 }
+[[checks]]
+name = "Far echo matches 2500 mm"
+kind = "eventually"
+after = "Far obstacle"
+condition = { kind = "display", device = "range", field = "echo_us", op = "between", min = 14577, max = 14978 }

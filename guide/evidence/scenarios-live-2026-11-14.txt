@@ -1,0 +1,782 @@
+Recorded QNX scenario checks 2026-11-14T16:42:39+00:00
+$ uv run python -m target.tests.ontarget.run_scenario_checks --port 18951 --vm-status-file vm-status.txt --report-dir scn-out
+$ tools/qnx-vm.sh status
+running (pid 35337, accel=tcg)
+Configuration: QNX 8.0 aarch64le, QEMU TCG; all timing checks use target timestamps
+$ uname -a
+QNX twinbench 8.0.0 2026/06/05-16:21:14EDT QEMU_virt aarch64le
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1'
+$ tools/qnx-build.sh
+ninja: no work to do.
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/led-button/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/led-button/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C../../common/rpi_gpio
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_gpio.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_gpio'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/led-button   build/aarch64le-debug/src/led-button.o  -L../../common/rpi_gpio/build/aarch64le-debug -lm -lrpi_gpio
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/led-button/c'
+$ tools/qnx-container.sh exec make -C third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c all
+make: Entering directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make -C ../../common/rpi_i2c	
+make[1]: Entering directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+Detected Linux host.
+Detected QNX SDP environment.  Build QNX cross-compile.
+make[1]: 'build/aarch64le-debug/librpi_i2c.a' is up to date.
+make[1]: Leaving directory '/work/third_party/qnx/rpi-hw-samples/common/rpi_i2c'
+qcc -Vgcc_ntoaarch64le -o build/aarch64le-debug/temp-humidity-sht3x   build/aarch64le-debug/src/temp-humidity-sht3x.o  -L../../common/rpi_i2c/build/aarch64le-debug -lm -lrpi_i2c
+make: Leaving directory '/work/third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c'
+Official samples: github.com/qnx/Raspberry-Pi-Hardware-Component-Samples @ fb1f9dfeeee15b5e1fbc0b986a141633ebe44775; tracked diff empty
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/src/led-button.c 9a9976a558432904ae6f155738204e2091eae48f6afe5937b8fbd6657d77c775
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/src/temp-humidity-sht3x.c 2de23a61882cb8eabbbf74d85781986c9e46ace1747e9dc7960b1ea0cf19e54c
+sha256 target/build/qnx-aarch64le/qnx/twinbenchd/twinbenchd 4c96bd726bdd2165c0437815ba3d3aa6e81ffc67787b7166eef8483ad153261f
+sha256 target/build/qnx-aarch64le/qnx/i2c-twinbench/i2c-twinbench 823a80bf43cda6ef39962fdf3c8b9967d4e42642dca9755507c6bec30f8cb918
+sha256 third_party/qnx/rpi-hw-samples/led-button/c/build/aarch64le-debug/led-button da50a37420db870878046b55caae33b8b9840b2a9478f870779a6560ee84d4bc
+sha256 third_party/qnx/rpi-hw-samples/temp-humidity-sht3x/c/build/aarch64le-debug/temp-humidity-sht3x 9cf900f4b3dbc3bad78a1f80dcc1a06d06de61be97dac9ba309ea619924d5136
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-1-1/access --junit scn-out/scenario-1-1/junit.xml --html scn-out/scenario-1-1/report.html
+RUN_STARTED name="QEMU led-button press" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.663327 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.986754 limit_s=10.0
+t_ns=327135673617007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327135673617007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327135679131999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327135676616000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327137179131999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1774682137
+TARGET_STOPPED target=qemu pid=1774673942
+TARGET_STOPPED target=qemu pid=1774506007
+TARGET_STOPPED target=qemu pid=1774497813
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327135676616000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327135676616000 CHECK verdict=PASS name="LED follows INPUT_APPLIED" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="QEMU led-button press" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327135676616000: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=scenario-1-1 code=0
+$ sh -c 'bad=0; for pid in 1774497813 1774506007 1774673942 1774682137; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-1-1 checked_pids=4
+EXPECTED PASS: JUnit QEMU led-button press; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="7.691899958997965" hostname="Darwin arm64" timestamp="2026-11-14T16:42:43.192514+00:00"><testcase name="QEMU led-button press" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-1-2/access --junit scn-out/scenario-1-2/junit.xml --html scn-out/scenario-1-2/report.html
+RUN_STARTED name="QEMU led-button press" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.096348 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.974950 limit_s=10.0
+t_ns=327143644899007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327143644899007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327143649719999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327143647555008 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327145149719999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1775587353
+TARGET_STOPPED target=qemu pid=1775579158
+TARGET_STOPPED target=qemu pid=1775411223
+TARGET_STOPPED target=qemu pid=1775403029
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327143647555008 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327143647555008 CHECK verdict=PASS name="LED follows INPUT_APPLIED" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="QEMU led-button press" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327143647555008: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=scenario-1-2 code=0
+$ sh -c 'bad=0; for pid in 1775403029 1775411223 1775579158 1775587353; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-1-2 checked_pids=4
+EXPECTED PASS: JUnit QEMU led-button press; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="7.098938375012949" hostname="Darwin arm64" timestamp="2026-11-14T16:42:51.751595+00:00"><testcase name="QEMU led-button press" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-1-3/access --junit scn-out/scenario-1-3/junit.xml --html scn-out/scenario-1-3/report.html
+RUN_STARTED name="QEMU led-button press" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.094714 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.947128 limit_s=10.0
+t_ns=327151565393007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327151565393007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327151571595999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327151569114000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327153071595999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1776492569
+TARGET_STOPPED target=qemu pid=1776484374
+TARGET_STOPPED target=qemu pid=1776316439
+TARGET_STOPPED target=qemu pid=1776308245
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327151569114000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327151569114000 CHECK verdict=PASS name="LED follows INPUT_APPLIED" reason=Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="QEMU led-button press" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327151569114000: Every observed trigger has a response within its window
+CLI_EXIT_CODE label=scenario-1-3 code=0
+$ sh -c 'bad=0; for pid in 1776308245 1776316439 1776484374 1776492569; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-1-3 checked_pids=4
+EXPECTED PASS: JUnit QEMU led-button press; reason=complete scenario
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="7.019503084011376" hostname="Darwin arm64" timestamp="2026-11-14T16:42:59.702954+00:00"><testcase name="QEMU led-button press" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-2-1/access --junit scn-out/scenario-2-1/junit.xml --html scn-out/scenario-2-1/report.html
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.115961 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.040173 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.935307 limit_s=10.0
+t_ns=327161549922000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327161556597999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327161562393999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327162054986000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327162054986000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327162083452000 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327164083452000 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1777573914
+TARGET_STOPPED target=qemu pid=1777565718
+TARGET_STOPPED target=qemu pid=1777393689
+TARGET_STOPPED target=qemu pid=1777385494
+TARGET_STOPPED target=qemu pid=1777217559
+TARGET_STOPPED target=qemu pid=1777209365
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327162054986000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327162054986000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327162083452000 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=327162083452000: Host model reply at target request timestamp: Expected observation found
+CLI_EXIT_CODE label=scenario-2-1 code=0
+$ sh -c 'bad=0; for pid in 1777209365 1777217559 1777385494 1777393689 1777565718 1777573914; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-2-1 checked_pids=6
+EXPECTED PASS: JUnit QEMU SHT3x configured value; reason=complete scenario
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="9.973014459013939" hostname="Darwin arm64" timestamp="2026-11-14T16:43:07.635364+00:00"><testcase name="QEMU SHT3x configured value" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-2-2/access --junit scn-out/scenario-2-2/junit.xml --html scn-out/scenario-2-2/report.html
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.167364 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.042498 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.963802 limit_s=10.0
+t_ns=327172482526000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327172489127999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327172495597007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327172986356000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327172986356000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327173007680000 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327175007680000 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1778798618
+TARGET_STOPPED target=qemu pid=1778790422
+TARGET_STOPPED target=qemu pid=1778618393
+TARGET_STOPPED target=qemu pid=1778610198
+TARGET_STOPPED target=qemu pid=1778442263
+TARGET_STOPPED target=qemu pid=1778434069
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327172986356000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327172986356000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327173007680000 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=327173007680000: Host model reply at target request timestamp: Expected observation found
+CLI_EXIT_CODE label=scenario-2-2 code=0
+$ sh -c 'bad=0; for pid in 1778434069 1778442263 1778610198 1778618393 1778790422 1778798618; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-2-2 checked_pids=6
+EXPECTED PASS: JUnit QEMU SHT3x configured value; reason=complete scenario
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="10.119524125009775" hostname="Darwin arm64" timestamp="2026-11-14T16:43:18.485786+00:00"><testcase name="QEMU SHT3x configured value" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-2-3/access --junit scn-out/scenario-2-3/junit.xml --html scn-out/scenario-2-3/report.html
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.179289 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.072573 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.970044 limit_s=10.0
+t_ns=327183542367008 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327183549087999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327183554619007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327184047995008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327184047995008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327184073475008 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327186073475008 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1780023322
+TARGET_STOPPED target=qemu pid=1780015126
+TARGET_STOPPED target=qemu pid=1779843097
+TARGET_STOPPED target=qemu pid=1779834902
+TARGET_STOPPED target=qemu pid=1779666967
+TARGET_STOPPED target=qemu pid=1779658773
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327184047995008 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327184047995008 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327184073475008 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=327184073475008: Host model reply at target request timestamp: Expected observation found
+CLI_EXIT_CODE label=scenario-2-3 code=0
+$ sh -c 'bad=0; for pid in 1779658773 1779666967 1779834902 1779843097 1780015126 1780023322; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-2-3 checked_pids=6
+EXPECTED PASS: JUnit QEMU SHT3x configured value; reason=complete scenario
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="0" time="10.158270166022703" hostname="Darwin arm64" timestamp="2026-11-14T16:43:29.497059+00:00"><testcase name="QEMU SHT3x configured value" classname="TwinBench" /></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-stuck-led.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-3-1/access --junit scn-out/scenario-3-1/junit.xml --html scn-out/scenario-3-1/report.html
+RUN_STARTED name="QEMU stuck LED line" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.068395 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.017765 limit_s=10.0
+t_ns=327192469929999 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327192469929999 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327192475553999 STEP verdict=PASS name="Stick LED line LOW" reason=Action acknowledged by shell
+t_ns=327192482613999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327192480512000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327193982613999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+t_ns=327194464701007 STEP verdict=PASS name="Clear LED fault" reason=Action acknowledged by shell
+t_ns=327194464701007 STEP verdict=PASS name="Written HIGH appears after CLEAR" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1781141529
+TARGET_STOPPED target=qemu pid=1781133334
+TARGET_STOPPED target=qemu pid=1780883479
+TARGET_STOPPED target=qemu pid=1780875285
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327192480512000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327193480512000 CHECK verdict=FAIL name="LED follows INPUT_APPLIED" reason=No response within the target window
+t_ns=327194461761008 CHECK verdict=PASS name="CLEAR exposes the sample HIGH write" reason=Expected observation found
+SCENARIO verdict=FAIL name="QEMU stuck LED line" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327193480512000: No response within the target window
+CLI_EXIT_CODE label=scenario-3-1 code=1
+$ sh -c 'bad=0; for pid in 1780875285 1780883479 1781133334 1781141529; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-3-1 checked_pids=4
+EXPECTED FAIL: JUnit QEMU stuck LED line; reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327193480512000: No response within the target window
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="7.152641540858895" hostname="Darwin arm64" timestamp="2026-11-14T16:43:40.560608+00:00"><testcase name="QEMU stuck LED line" classname="TwinBench"><failure type="FAIL" message="Check 'LED follows INPUT_APPLIED' at target t_ns=327193480512000: No response within the target window">Check 'LED follows INPUT_APPLIED' at target t_ns=327193480512000: No response within the target window</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-stuck-led.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-3-2/access --junit scn-out/scenario-3-2/junit.xml --html scn-out/scenario-3-2/report.html
+RUN_STARTED name="QEMU stuck LED line" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.135665 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.950772 limit_s=10.0
+t_ns=327200524191007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327200524191007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327200529937007 STEP verdict=PASS name="Stick LED line LOW" reason=Action acknowledged by shell
+t_ns=327200537371999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327200534927008 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327202037371999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+t_ns=327202556985007 STEP verdict=PASS name="Clear LED fault" reason=Action acknowledged by shell
+t_ns=327202556985007 STEP verdict=PASS name="Written HIGH appears after CLEAR" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1782042649
+TARGET_STOPPED target=qemu pid=1782034454
+TARGET_STOPPED target=qemu pid=1781866519
+TARGET_STOPPED target=qemu pid=1781858325
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327200534927008 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327201534927008 CHECK verdict=FAIL name="LED follows INPUT_APPLIED" reason=No response within the target window
+t_ns=327202553526000 CHECK verdict=PASS name="CLEAR exposes the sample HIGH write" reason=Expected observation found
+SCENARIO verdict=FAIL name="QEMU stuck LED line" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327201534927008: No response within the target window
+CLI_EXIT_CODE label=scenario-3-2 code=1
+$ sh -c 'bad=0; for pid in 1781858325 1781866519 1782034454 1782042649; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-3-2 checked_pids=4
+EXPECTED FAIL: JUnit QEMU stuck LED line; reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327201534927008: No response within the target window
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="7.097051957855001" hostname="Darwin arm64" timestamp="2026-11-14T16:43:48.616495+00:00"><testcase name="QEMU stuck LED line" classname="TwinBench"><failure type="FAIL" message="Check 'LED follows INPUT_APPLIED' at target t_ns=327201534927008: No response within the target window">Check 'LED follows INPUT_APPLIED' at target t_ns=327201534927008: No response within the target window</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-stuck-led.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-3-3/access --junit scn-out/scenario-3-3/junit.xml --html scn-out/scenario-3-3/report.html
+RUN_STARTED name="QEMU stuck LED line" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.105669 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.977396 limit_s=10.0
+t_ns=327208481487007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327208481487007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327208487589999 STEP verdict=PASS name="Stick LED line LOW" reason=Action acknowledged by shell
+t_ns=327208494897999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327208492617008 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327209994897999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+t_ns=327210484853007 STEP verdict=PASS name="Clear LED fault" reason=Action acknowledged by shell
+t_ns=327210484853007 STEP verdict=PASS name="Written HIGH appears after CLEAR" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1782947865
+TARGET_STOPPED target=qemu pid=1782939670
+TARGET_STOPPED target=qemu pid=1782771735
+TARGET_STOPPED target=qemu pid=1782763541
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327208492617008 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327209492617008 CHECK verdict=FAIL name="LED follows INPUT_APPLIED" reason=No response within the target window
+t_ns=327210481526000 CHECK verdict=PASS name="CLEAR exposes the sample HIGH write" reason=Expected observation found
+SCENARIO verdict=FAIL name="QEMU stuck LED line" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327209492617008: No response within the target window
+CLI_EXIT_CODE label=scenario-3-3 code=1
+$ sh -c 'bad=0; for pid in 1782763541 1782771735 1782939670 1782947865; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-3-3 checked_pids=4
+EXPECTED FAIL: JUnit QEMU stuck LED line; reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327209492617008: No response within the target window
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="7.101217833114788" hostname="Darwin arm64" timestamp="2026-11-14T16:43:56.577411+00:00"><testcase name="QEMU stuck LED line" classname="TwinBench"><failure type="FAIL" message="Check 'LED follows INPUT_APPLIED' at target t_ns=327209492617008: No response within the target window">Check 'LED follows INPUT_APPLIED' at target t_ns=327209492617008: No response within the target window</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-nak-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-4-1/access --junit scn-out/scenario-4-1/junit.xml --html scn-out/scenario-4-1/report.html
+RUN_STARTED name="QEMU SHT3x target NAK" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.099086 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.073358 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.931515 limit_s=10.0
+t_ns=327218493029008 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327218499041007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327218505543007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327218998202000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327218998202000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327219020347008 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327219040965007 STEP verdict=PASS name="NAK sensor on target" reason=Action acknowledged by shell
+t_ns=327220040965007 STEP verdict=PASS name="Cover pre-fault transfers" reason=Target observation interval covered
+t_ns=327222040965007 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1784033306
+TARGET_STOPPED target=qemu pid=1784025110
+TARGET_STOPPED target=qemu pid=1783853081
+TARGET_STOPPED target=qemu pid=1783844886
+TARGET_STOPPED target=qemu pid=1783676951
+TARGET_STOPPED target=qemu pid=1783668757
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327218998202000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327218998202000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327223399663007 CHECK verdict=FAIL name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Scenario ended without expected observation
+SCENARIO verdict=FAIL name="QEMU SHT3x target NAK" reason=Check 'Program continues successful sensor reads' at target t_ns=327223399663007: Host model reply at target request timestamp: Scenario ended without expected observation
+CLI_EXIT_CODE label=scenario-4-1 code=1
+$ sh -c 'bad=0; for pid in 1783668757 1783676951 1783844886 1783853081 1784025110 1784033306; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-4-1 checked_pids=6
+EXPECTED FAIL: JUnit QEMU SHT3x target NAK; reason=Check 'Program continues successful sensor reads' at target t_ns=327223399663007: Host model reply at target request timestamp: Scenario ended without expected observation
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="11.638785084011033" hostname="Darwin arm64" timestamp="2026-11-14T16:44:04.569931+00:00"><testcase name="QEMU SHT3x target NAK" classname="TwinBench"><failure type="FAIL" message="Check 'Program continues successful sensor reads' at target t_ns=327223399663007: Host model reply at target request timestamp: Scenario ended without expected observation">Check 'Program continues successful sensor reads' at target t_ns=327223399663007: Host model reply at target request timestamp: Scenario ended without expected observation</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-nak-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-4-2/access --junit scn-out/scenario-4-2/junit.xml --html scn-out/scenario-4-2/report.html
+RUN_STARTED name="QEMU SHT3x target NAK" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.178013 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.110138 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.005651 limit_s=10.0
+t_ns=327231194943008 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327231200659007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327231207563007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327231701358000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327231701358000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327231728905008 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327231752645999 STEP verdict=PASS name="NAK sensor on target" reason=Action acknowledged by shell
+t_ns=327232752645999 STEP verdict=PASS name="Cover pre-fault transfers" reason=Target observation interval covered
+t_ns=327234752645999 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1785581594
+TARGET_STOPPED target=qemu pid=1785573398
+TARGET_STOPPED target=qemu pid=1785397273
+TARGET_STOPPED target=qemu pid=1785389078
+TARGET_STOPPED target=qemu pid=1785229335
+TARGET_STOPPED target=qemu pid=1785212949
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327231701358000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327231701358000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327236043133999 CHECK verdict=FAIL name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Scenario ended without expected observation
+SCENARIO verdict=FAIL name="QEMU SHT3x target NAK" reason=Check 'Program continues successful sensor reads' at target t_ns=327236043133999: Host model reply at target request timestamp: Scenario ended without expected observation
+CLI_EXIT_CODE label=scenario-4-2 code=1
+$ sh -c 'bad=0; for pid in 1785212949 1785229335 1785389078 1785397273 1785573398 1785581594; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-4-2 checked_pids=6
+EXPECTED FAIL: JUnit QEMU SHT3x target NAK; reason=Check 'Program continues successful sensor reads' at target t_ns=327236043133999: Host model reply at target request timestamp: Scenario ended without expected observation
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="11.867515375139192" hostname="Darwin arm64" timestamp="2026-11-14T16:44:17.079464+00:00"><testcase name="QEMU SHT3x target NAK" classname="TwinBench"><failure type="FAIL" message="Check 'Program continues successful sensor reads' at target t_ns=327236043133999: Host model reply at target request timestamp: Scenario ended without expected observation">Check 'Program continues successful sensor reads' at target t_ns=327236043133999: Host model reply at target request timestamp: Scenario ended without expected observation</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-nak-sht3x.toml --port 18951 --timeout 60 --guest-command scn-out/scenario-4-3/access --junit scn-out/scenario-4-3/junit.xml --html scn-out/scenario-4-3/report.html
+RUN_STARTED name="QEMU SHT3x target NAK" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.102428 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.028956 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.951225 limit_s=10.0
+t_ns=327243761092000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327243766815007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327243774079007 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327244267614000 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327244267614000 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327244295804000 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327244317317007 STEP verdict=PASS name="NAK sensor on target" reason=Action acknowledged by shell
+t_ns=327245317317007 STEP verdict=PASS name="Cover pre-fault transfers" reason=Target observation interval covered
+t_ns=327247317317007 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1787125786
+TARGET_STOPPED target=qemu pid=1787117590
+TARGET_STOPPED target=qemu pid=1786945561
+TARGET_STOPPED target=qemu pid=1786937366
+TARGET_STOPPED target=qemu pid=1786769431
+TARGET_STOPPED target=qemu pid=1786761237
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327244267614000 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327244267614000 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327248691281999 CHECK verdict=FAIL name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Scenario ended without expected observation
+SCENARIO verdict=FAIL name="QEMU SHT3x target NAK" reason=Check 'Program continues successful sensor reads' at target t_ns=327248691281999: Host model reply at target request timestamp: Scenario ended without expected observation
+CLI_EXIT_CODE label=scenario-4-3 code=1
+$ sh -c 'bad=0; for pid in 1786761237 1786769431 1786937366 1786945561 1787117590 1787125786; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=scenario-4-3 checked_pids=6
+EXPECTED FAIL: JUnit QEMU SHT3x target NAK; reason=Check 'Program continues successful sensor reads' at target t_ns=327248691281999: Host model reply at target request timestamp: Scenario ended without expected observation
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="1" errors="0" time="11.699904707958922" hostname="Darwin arm64" timestamp="2026-11-14T16:44:29.854634+00:00"><testcase name="QEMU SHT3x target NAK" classname="TwinBench"><failure type="FAIL" message="Check 'Program continues successful sensor reads' at target t_ns=327248691281999: Host model reply at target request timestamp: Scenario ended without expected observation">Check 'Program continues successful sensor reads' at target t_ns=327248691281999: Host model reply at target request timestamp: Scenario ended without expected observation</failure></testcase></testsuite>
+$ ./.venv/bin/twinbench run scn-out/unavailable.toml --port 18951 --timeout 60 --guest-command scn-out/infrastructure-1/access --junit scn-out/infrastructure-1/junit.xml --html scn-out/infrastructure-1/report.html
+RUN_STARTED name="QEMU Unavailable guest" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=0.130455 limit_s=10.0
+t_ns=- STEP verdict=INCONCLUSIVE name="Button configured" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Sample subscribed and LED configured" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Press button" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Applied press" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Cover response bound" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Applied press must exist" reason=Step 'Press button' has no certified confirmation
+t_ns=- CHECK verdict=INCONCLUSIVE name="LED follows INPUT_APPLIED" reason=Step 'Press button' has no certified confirmation
+SCENARIO verdict=INCONCLUSIVE name="QEMU Unavailable guest" reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed
+CLI_EXIT_CODE label=infrastructure-1 code=2
+EXPECTED INCONCLUSIVE: JUnit QEMU Unavailable guest; reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="1" time="0.239043208071962" hostname="Darwin arm64" timestamp="2026-11-14T16:44:42.399683+00:00"><testcase name="QEMU Unavailable guest" classname="TwinBench"><error type="INCONCLUSIVE" message="GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation">GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation</error></testcase></testsuite>
+$ ./.venv/bin/twinbench run scn-out/daemon-death.toml --port 18951 --timeout 60 --guest-command scn-out/infrastructure-2/access --junit scn-out/infrastructure-2/junit.xml --html scn-out/infrastructure-2/report.html
+RUN_STARTED name="QEMU Stopped daemon" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.080333 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.905830 limit_s=10.0
+t_ns=327254526743999 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327254526743999 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327254531147999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327254529036000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1788485657
+TARGET_STOPPED target=qemu pid=1788477462
+TARGET_STOPPED target=qemu pid=1788309527
+TARGET_STOPPED target=qemu pid=1788301333
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327255515387007 STEP verdict=INCONCLUSIVE name="Cover response bound" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Applied press must exist" reason=Infrastructure: LINK_DISCONNECTED: target closed connection; TARGET_EXITED: twinbenchd
+t_ns=- CHECK verdict=INCONCLUSIVE name="LED follows INPUT_APPLIED" reason=Infrastructure: LINK_DISCONNECTED: target closed connection; TARGET_EXITED: twinbenchd
+SCENARIO verdict=INCONCLUSIVE name="QEMU Stopped daemon" reason=TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327255515387007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection
+CLI_EXIT_CODE label=infrastructure-2 code=2
+$ sh -c 'bad=0; for pid in 1788301333 1788309527 1788477462 1788485657; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=infrastructure-2 checked_pids=4
+EXPECTED INCONCLUSIVE: JUnit QEMU Stopped daemon; reason=TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327255515387007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="1" time="6.703596583101898" hostname="Darwin arm64" timestamp="2026-11-14T16:44:42.721899+00:00"><testcase name="QEMU Stopped daemon" classname="TwinBench"><error type="INCONCLUSIVE" message="TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327255515387007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection">TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327255515387007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection</error></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml ./scenarios/run-qemu-sht3x.toml ./scenarios/run-qemu-stuck-led.toml ./scenarios/run-qemu-nak-sht3x.toml scn-out/unavailable.toml scn-out/daemon-death.toml --port 18951 --timeout 60 --guest-command scn-out/combined/access --junit scn-out/combined/junit.xml --html scn-out/combined/report.html
+RUN_STARTED name="QEMU led-button press" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.132042 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.919880 limit_s=10.0
+t_ns=327262116541999 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327262116541999 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327262122433999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327262119620000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327263622433999 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1789366297
+TARGET_STOPPED target=qemu pid=1789358102
+TARGET_STOPPED target=qemu pid=1789186071
+TARGET_STOPPED target=qemu pid=1789181973
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327262119620000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327262119620000 CHECK verdict=PASS name="LED follows INPUT_APPLIED" reason=Every observed trigger has a response within its window
+RUN_STARTED name="QEMU SHT3x configured value" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.058549 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.030629 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.933576 limit_s=10.0
+t_ns=327271268968000 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327271275199007 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327271282973999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327271773257008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327271773257008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327271795640000 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327273795640000 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1790345242
+TARGET_STOPPED target=qemu pid=1790337046
+TARGET_STOPPED target=qemu pid=1790165017
+TARGET_STOPPED target=qemu pid=1790156822
+TARGET_STOPPED target=qemu pid=1789988887
+TARGET_STOPPED target=qemu pid=1789980693
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327271773257008 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327271773257008 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327271795640000 CHECK verdict=PASS name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Expected observation found
+RUN_STARTED name="QEMU stuck LED line" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.063599 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.937301 limit_s=10.0
+t_ns=327279019741007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327279019741007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327279026411007 STEP verdict=PASS name="Stick LED line LOW" reason=Action acknowledged by shell
+t_ns=327279033371007 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327279031266000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+t_ns=327280533371007 STEP verdict=PASS name="Cover response bound" reason=Target observation interval covered
+t_ns=327280999153999 STEP verdict=PASS name="Clear LED fault" reason=Action acknowledged by shell
+t_ns=327280999153999 STEP verdict=PASS name="Written HIGH appears after CLEAR" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1791262745
+TARGET_STOPPED target=qemu pid=1791254550
+TARGET_STOPPED target=qemu pid=1791090711
+TARGET_STOPPED target=qemu pid=1791082517
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327279031266000 CHECK verdict=PASS name="Applied press must exist" reason=Expected observation found
+t_ns=327280031266000 CHECK verdict=FAIL name="LED follows INPUT_APPLIED" reason=No response within the target window
+t_ns=327280996283008 CHECK verdict=PASS name="CLEAR exposes the sample HIGH write" reason=Expected observation found
+RUN_STARTED name="QEMU SHT3x target NAK" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.167914 limit_s=10.0
+GUEST_LAUNCH target=i2c-twinbench elapsed_s=2.037318 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.935997 limit_s=10.0
+t_ns=327288203549008 STEP verdict=PASS name="Sample reads sensor" reason=Expected observation found
+t_ns=327288210821999 STEP verdict=PASS name="Set host temperature" reason=Action acknowledged by shell
+t_ns=327288216657999 STEP verdict=PASS name="Set host humidity" reason=Action acknowledged by shell
+t_ns=327288709143008 STEP verdict=PASS name="Model measures configured temperature" reason=Expected observation found
+t_ns=327288709143008 STEP verdict=PASS name="Model measures configured humidity" reason=Expected observation found
+t_ns=327288740853008 STEP verdict=PASS name="Program receives configured measurement" reason=Expected observation found
+t_ns=327288764489007 STEP verdict=PASS name="NAK sensor on target" reason=Action acknowledged by shell
+t_ns=327289764489007 STEP verdict=PASS name="Cover pre-fault transfers" reason=Target observation interval covered
+t_ns=327291764489007 STEP verdict=PASS name="Observe sample readings" reason=Target observation interval covered
+TARGET_STOPPED target=qemu pid=1792245786
+TARGET_STOPPED target=qemu pid=1792237590
+TARGET_STOPPED target=qemu pid=1792061465
+TARGET_STOPPED target=qemu pid=1792053270
+TARGET_STOPPED target=qemu pid=1791881239
+TARGET_STOPPED target=qemu pid=1791873045
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT error with devctl: Input/output error
+PROGRAM_OUTPUT Temp: 25.00\u00b0C, Humidity: 50.00%
+PROGRAM_OUTPUT Temp: 31.25\u00b0C, Humidity: 65.00%
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+PROGRAM_OUTPUT SHT3X: Failed to send measure command
+PROGRAM_OUTPUT SHT3X: Failed to get valid reading
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327288709143008 CHECK verdict=PASS name="Host temperature is measured" reason=Expected observation found
+t_ns=327288709143008 CHECK verdict=PASS name="Host humidity is measured" reason=Expected observation found
+t_ns=327293120133007 CHECK verdict=FAIL name="Program continues successful sensor reads" reason=Host model reply at target request timestamp: Scenario ended without expected observation
+RUN_STARTED name="QEMU Unavailable guest" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=0.076710 limit_s=10.0
+t_ns=- STEP verdict=INCONCLUSIVE name="Button configured" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Sample subscribed and LED configured" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Press button" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Applied press" reason=Step has not completed
+t_ns=- STEP verdict=INCONCLUSIVE name="Cover response bound" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Applied press must exist" reason=Step 'Press button' has no certified confirmation
+t_ns=- CHECK verdict=INCONCLUSIVE name="LED follows INPUT_APPLIED" reason=Step 'Press button' has no certified confirmation
+RUN_STARTED name="QEMU Stopped daemon" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.124993 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=1.139465 limit_s=10.0
+t_ns=327298267529007 STEP verdict=PASS name="Button configured" reason=Expected observation found
+t_ns=327298267529007 STEP verdict=PASS name="Sample subscribed and LED configured" reason=Expected observation found
+t_ns=327298274225999 STEP verdict=PASS name="Press button" reason=Action acknowledged by shell
+t_ns=327298271216000 STEP verdict=PASS name="Applied press" reason=Expected observation found
+TARGET_STOPPED target=qemu pid=1793490969
+TARGET_STOPPED target=qemu pid=1793482774
+TARGET_STOPPED target=qemu pid=1793310743
+TARGET_STOPPED target=qemu pid=1793302549
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327299271077999 STEP verdict=INCONCLUSIVE name="Cover response bound" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Applied press must exist" reason=Infrastructure: LINK_DISCONNECTED: target closed connection; TARGET_EXITED: twinbenchd
+t_ns=- CHECK verdict=INCONCLUSIVE name="LED follows INPUT_APPLIED" reason=Infrastructure: LINK_DISCONNECTED: target closed connection; TARGET_EXITED: twinbenchd
+SCENARIO verdict=PASS name="QEMU led-button press" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327262119620000: Every observed trigger has a response within its window
+SCENARIO verdict=PASS name="QEMU SHT3x configured value" reason=Check 'Program continues successful sensor reads' at target t_ns=327271795640000: Host model reply at target request timestamp: Expected observation found
+SCENARIO verdict=FAIL name="QEMU stuck LED line" reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327280031266000: No response within the target window
+SCENARIO verdict=FAIL name="QEMU SHT3x target NAK" reason=Check 'Program continues successful sensor reads' at target t_ns=327293120133007: Host model reply at target request timestamp: Scenario ended without expected observation
+SCENARIO verdict=INCONCLUSIVE name="QEMU Unavailable guest" reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed
+SCENARIO verdict=INCONCLUSIVE name="QEMU Stopped daemon" reason=TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327299271077999: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection
+CLI_EXIT_CODE label=combined code=1
+$ sh -c 'bad=0; for pid in 1789181973 1789186071 1789358102 1789366297 1789980693 1789988887 1790156822 1790165017 1790337046 1790345242 1791082517 1791090711 1791254550 1791262745 1791873045 1791881239 1792053270 1792061465 1792237590 1792245786 1793302549 1793310743 1793482774 1793490969; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=combined checked_pids=24
+EXPECTED PASS: JUnit QEMU led-button press; reason=complete scenario
+EXPECTED PASS: JUnit QEMU SHT3x configured value; reason=complete scenario
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+EXPECTED FAIL: JUnit QEMU stuck LED line; reason=Check 'LED follows INPUT_APPLIED' at target t_ns=327280031266000: No response within the target window
+EXPECTED FAIL: JUnit QEMU SHT3x target NAK; reason=Check 'Program continues successful sensor reads' at target t_ns=327293120133007: Host model reply at target request timestamp: Scenario ended without expected observation
+PASS: sample stdout matches host set {'temperature_c': 31.25, 'humidity_pct': 65.0}
+EXPECTED INCONCLUSIVE: JUnit QEMU Unavailable guest; reason=GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation
+EXPECTED INCONCLUSIVE: JUnit QEMU Stopped daemon; reason=TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327299271077999: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="6" failures="2" errors="2" time="43.09828566596843" hostname="Darwin arm64" timestamp="2026-11-14T16:44:50.248280+00:00"><testcase name="QEMU led-button press" classname="TwinBench" /><testcase name="QEMU SHT3x configured value" classname="TwinBench" /><testcase name="QEMU stuck LED line" classname="TwinBench"><failure type="FAIL" message="Check 'LED follows INPUT_APPLIED' at target t_ns=327280031266000: No response within the target window">Check 'LED follows INPUT_APPLIED' at target t_ns=327280031266000: No response within the target window</failure></testcase><testcase name="QEMU SHT3x target NAK" classname="TwinBench"><failure type="FAIL" message="Check 'Program continues successful sensor reads' at target t_ns=327293120133007: Host model reply at target request timestamp: Scenario ended without expected observation">Check 'Program continues successful sensor reads' at target t_ns=327293120133007: Host model reply at target request timestamp: Scenario ended without expected observation</failure></testcase><testcase name="QEMU Unavailable guest" classname="TwinBench"><error type="INCONCLUSIVE" message="GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation">GUEST_UNAVAILABLE: access command could not reach the guest; CLEANUP_FAILED: GUEST_UNAVAILABLE: access command could not reach the guest; Step 'Button configured' at target t_ns=unknown: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=unknown: Step has not completed; Step 'Press button' at target t_ns=unknown: Step has not completed; Step 'Applied press' at target t_ns=unknown: Step has not completed; Step 'Cover response bound' at target t_ns=unknown: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation</error></testcase><testcase name="QEMU Stopped daemon" classname="TwinBench"><error type="INCONCLUSIVE" message="TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327299271077999: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection">TARGET_EXITED: twinbenchd; Step 'Cover response bound' at target t_ns=327299271077999: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Infrastructure: LINK_DISCONNECTED: target closed connection</error></testcase></testsuite>
+$ ./.venv/bin/twinbench run ./scenarios/run-qemu-led-button.toml --port 18951 --timeout 60 --guest-command scn-out/interrupted-launch/access --junit scn-out/interrupted-launch/junit.xml --html scn-out/interrupted-launch/report.html
+SIGINT: console pid=69481, launch access pid=69512 pending
+RUN_STARTED name="QEMU led-button press" target=qemu port=18951
+TARGET_CONFIGURATION target=qemu platform=QEMU accelerator=tcg
+GUEST_LAUNCH target=twinbenchd elapsed_s=2.382434 limit_s=10.0
+GUEST_LAUNCH target=program elapsed_s=0.070091 limit_s=10.0
+TARGET_STOPPED target=qemu pid=1794191383
+TARGET_STOPPED target=qemu pid=1794183189
+GUEST_DEVICE_REMOVED node=/dev/gpio
+GUEST_DEVICE_REMOVED node=/dev/i2c1
+t_ns=327305534033007 STEP verdict=INCONCLUSIVE name="Button configured" reason=Step has not completed
+t_ns=327305534033007 STEP verdict=INCONCLUSIVE name="Sample subscribed and LED configured" reason=Step has not completed
+t_ns=327305534033007 STEP verdict=INCONCLUSIVE name="Press button" reason=Step has not completed
+t_ns=327305534033007 STEP verdict=INCONCLUSIVE name="Applied press" reason=Step has not completed
+t_ns=327305534033007 STEP verdict=INCONCLUSIVE name="Cover response bound" reason=Step has not completed
+t_ns=- CHECK verdict=INCONCLUSIVE name="Applied press must exist" reason=Step 'Press button' has no certified confirmation
+t_ns=- CHECK verdict=INCONCLUSIVE name="LED follows INPUT_APPLIED" reason=Step 'Press button' has no certified confirmation
+SCENARIO verdict=INCONCLUSIVE name="QEMU led-button press" reason=INTERRUPTED: shutdown requested; Step 'Button configured' at target t_ns=327305534033007: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=327305534033007: Step has not completed
+CLI_EXIT_CODE label=interrupted-launch code=2
+$ sh -c 'bad=0; for pid in 1794183189 1794191383; do if test "$pid" != 0 && kill -0 "$pid" 2>/dev/null; then echo "PRODUCT_PID_ALIVE $pid"; bad=1; fi; done; for file in /dev/gpio /dev/i2c1 tb-run-*; do if test -e "$file"; then echo "PRODUCT_RESOURCE_REMAINS $file"; bad=1; fi; done; test "$bad" -eq 0 || exit 41; echo PRODUCT_CLEANUP_CONFIRMED'
+PRODUCT_CLEANUP_CONFIRMED
+PASS: product cleanup before runner recovery label=interrupted-launch checked_pids=2
+EXPECTED INCONCLUSIVE: JUnit QEMU led-button press; reason=INTERRUPTED: shutdown requested; Step 'Button configured' at target t_ns=327305534033007: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=327305534033007: Step has not completed; Step 'Press button' at target t_ns=327305534033007: Step has not completed; Step 'Applied press' at target t_ns=327305534033007: Step has not completed; Step 'Cover response bound' at target t_ns=327305534033007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="TwinBench" tests="1" failures="0" errors="1" time="3.4963059169240296" hostname="Darwin arm64" timestamp="2026-11-14T16:45:34.332914+00:00"><testcase name="QEMU led-button press" classname="TwinBench"><error type="INCONCLUSIVE" message="INTERRUPTED: shutdown requested; Step 'Button configured' at target t_ns=327305534033007: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=327305534033007: Step has not completed; Step 'Press button' at target t_ns=327305534033007: Step has not completed; Step 'Applied press' at target t_ns=327305534033007: Step has not completed; Step 'Cover response bound' at target t_ns=327305534033007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation">INTERRUPTED: shutdown requested; Step 'Button configured' at target t_ns=327305534033007: Step has not completed; Step 'Sample subscribed and LED configured' at target t_ns=327305534033007: Step has not completed; Step 'Press button' at target t_ns=327305534033007: Step has not completed; Step 'Applied press' at target t_ns=327305534033007: Step has not completed; Step 'Cover response bound' at target t_ns=327305534033007: Step has not completed; Check 'Applied press must exist' at target t_ns=unknown: Step 'Press button' has no certified confirmation; Check 'LED follows INPUT_APPLIED' at target t_ns=unknown: Step 'Press button' has no certified confirmation</error></testcase></testsuite>
+$ sh -c 'test ! -e /dev/gpio && test ! -e /dev/i2c1 || exit 1; for pid in 1774497813 1774506007 1774673942 1774682137 1775403029 1775411223 1775579158 1775587353 1776308245 1776316439 1776484374 1776492569 1777209365 1777217559 1777385494 1777393689 1777565718 1777573914 1778434069 1778442263 1778610198 1778618393 1778790422 1778798618 1779658773 1779666967 1779834902 1779843097 1780015126 1780023322 1780875285 1780883479 1781133334 1781141529 1781858325 1781866519 1782034454 1782042649 1782763541 1782771735 1782939670 1782947865 1783668757 1783676951 1783844886 1783853081 1784025110 1784033306 1785212949 1785229335 1785389078 1785397273 1785573398 1785581594 1786761237 1786769431 1786937366 1786945561 1787117590 1787125786 1788301333 1788309527 1788477462 1788485657 1789181973 1789186071 1789358102 1789366297 1789980693 1789988887 1790156822 1790165017 1790337046 1790345242 1791082517 1791090711 1791254550 1791262745 1791873045 1791881239 1792053270 1792061465 1792237590 1792245786 1793302549 1793310743 1793482774 1793490969 1794183189 1794191383; do if kill -0 "$pid" 2>/dev/null; then echo "OWNED_PID_ALIVE $pid"; exit 1; fi; done; for file in tb-run-*; do test ! -e "$file" || exit 1; done; rm -f run.sh; echo OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT'
+OWNED_PIDS_EXITED_DEVICE_NODES_ABSENT
+Cleanup PASS: all recorded owned PIDs exited; /dev/gpio and /dev/i2c1 absent
+PASS: live checks completed

@@ -1,0 +1,57 @@
+name = "QEMU matrix pcf8591-10kpot-led-control"
+target = "qemu"
+[program]
+sample = "pcf8591-10kpot-led-control"
+i2c = true
+output_contains = ["New 10K POT value: 17\n", "Outputting value to DAC (255 = 3.3V): 17\n", "New 10K POT value: 222\n", "Outputting value to DAC (255 = 3.3V): 222\n"]
+
+[[devices]]
+name = "adc"
+kind = "pcf8591"
+bus = 1
+address = 72
+ain0 = 17
+ain1 = 63
+ain2 = 129
+ain3 = 241
+
+[[steps]]
+name = "Initial value"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "analog_output", op = "eq", value = 17 }
+
+[[steps]]
+name = "Set ain0"
+kind = "set"
+device = "adc"
+field = "ain0"
+value = 222
+
+[[steps]]
+name = "Updated result"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "adc", field = "analog_output", op = "eq", value = 222 }
+
+[[steps]]
+name = "Finish iteration"
+kind = "observe"
+duration_ms = 30
+
+[[checks]]
+name = "New ADC value"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "adc", op = "eq", value = 222 }
+after = "Set ain0"
+
+[[checks]]
+name = "Analog output enabled"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "output_enabled", op = "eq", value = true }
+
+[[checks]]
+name = "New DAC output"
+kind = "eventually"
+condition = { kind = "display", device = "adc", field = "analog_output", op = "eq", value = 222 }
+after = "Set ain0"

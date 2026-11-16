@@ -1,0 +1,148 @@
+name = "SN3218A staged RGB update"
+target = "twin"
+
+[[devices]]
+name = "rgb"
+kind = "sn3218a"
+bus = 1
+address = 84
+
+[[steps]]
+name = "Enable"
+kind = "twin"
+command = "I2C_SEND 1 84 1 1000000000 0001"
+
+[[steps]]
+name = "Channels"
+kind = "twin"
+command = "I2C_SEND 1 84 1 1000000000 133f3f3f"
+
+[[steps]]
+name = "PWM"
+kind = "twin"
+command = "I2C_SEND 1 84 1 1000000000 01ff0000ff0000ff0000ff0000ff0000ff0000"
+
+[[steps]]
+name = "Pending invisible"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "display", device = "rgb", field = "channels[0]", op = "eq", value = 0 }
+
+[[steps]]
+name = "Update"
+kind = "twin"
+command = "I2C_SEND 1 84 1 1000000000 1600"
+
+[[steps]]
+name = "Red visible"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 84, data = [22, 0], read_len = 0, status = "ok" }
+
+[[checks]]
+name = "Latched channel 0"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[0]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 1"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[1]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 2"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[2]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 3"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[3]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 4"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[4]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 5"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[5]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 6"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[6]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 7"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[7]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 8"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[8]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 9"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[9]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 10"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[10]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 11"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[11]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 12"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[12]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 13"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[13]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 14"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[14]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 15"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[15]", op = "eq", value = 255 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 16"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[16]", op = "eq", value = 0 }
+after = "Update"
+
+[[checks]]
+name = "Latched channel 17"
+kind = "eventually"
+condition = { kind = "display", device = "rgb", field = "channels[17]", op = "eq", value = 0 }
+after = "Update"

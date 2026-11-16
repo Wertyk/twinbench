@@ -1,0 +1,25 @@
+TwinBench
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository does not contain QNX SDP, QNX images, or the proprietary QNX header
+sys/rpi_gpio.h. Those are obtained by the user under their own QNX license; the header is
+fetched at build time by scripts/fetch-qnx-deps.sh and never redistributed.
+
+Referenced, not included:
+- QNX Raspberry Pi Hardware Component Samples (Apache-2.0)
+  https://github.com/qnx/Raspberry-Pi-Hardware-Component-Samples
+  Used unmodified, at a pinned commit, as the client programs that run against TwinBench.
+
+Third-party components bundled with TwinBench are listed below as they are added.
+
+- @wokwi/elements 1.9.2 — MIT
+  Copyright 2020 Uri Shaked
+  Source: https://registry.npmjs.org/@wokwi/elements/-/elements-1.9.2.tgz
+  Bundled file: host/web/static/vendor/@wokwi/elements/1.9.2/wokwi-elements.bundle.js
+  SHA-256: 5456c45ed60664c907fe6facda8963a73c3a4035d25c5a6ef905a27d7ee2fa22
+  License: host/web/static/vendor/@wokwi/elements/1.9.2/LICENSE
+
+- Lit, embedded in the @wokwi/elements bundle — BSD-3-Clause
+  lit-element 4.2.1, lit-html 3.3.1, @lit/reactive-element 2.1.1
+  Copyright Google LLC
+  License: host/web/static/vendor/@wokwi/elements/1.9.2/LICENSE-lit.txt

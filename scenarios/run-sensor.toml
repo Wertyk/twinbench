@@ -1,0 +1,37 @@
+# Expected PASS. Combined transaction uses the model's deferred measurement reply.
+name = "Sensor configured value"
+target = "twin"
+
+[[devices]]
+name = "climate"
+kind = "sht3x"
+bus = 1
+address = 68
+
+[[steps]]
+name = "Set temperature"
+kind = "set"
+device = "climate"
+field = "temperature_c"
+value = 22.5
+
+[[steps]]
+name = "Program measures sensor"
+kind = "twin"
+command = "I2C_SENDRECV 1 68 1 1000000000 6 2c06"
+
+[[steps]]
+name = "Wait for reading"
+kind = "wait"
+deadline_ms = 1000
+condition = { kind = "display", device = "climate", field = "temperature_c", op = "eq", value = 22.5, tolerance = 0.01 }
+
+[[checks]]
+name = "Configured temperature is measured"
+kind = "eventually"
+condition = { kind = "display", device = "climate", field = "temperature_c", op = "eq", value = 22.5, tolerance = 0.01 }
+
+[[checks]]
+name = "Host model answered measurement"
+kind = "eventually"
+condition = { kind = "i2c", bus = 1, address = 68, status = "ok" }

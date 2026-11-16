@@ -1,0 +1,36 @@
+# Expected FAIL: a target hardware fault hides the program's HIGH output.
+name = "Stuck LED line"
+target = "twin"
+
+[[devices]]
+name = "led"
+kind = "led"
+pin = 16
+
+[[steps]]
+name = "Configure LED"
+kind = "twin"
+command = "SELECT 16 1"
+
+[[steps]]
+name = "Stick line LOW"
+kind = "target_fault"
+scope = "gpio"
+pin = 16
+fault = "stuck_low"
+
+[[steps]]
+name = "Program writes HIGH"
+kind = "twin"
+command = "WRITE 16 1"
+
+[[steps]]
+name = "Observe stuck output"
+kind = "observe"
+duration_ms = 30
+
+[[checks]]
+name = "LED should light"
+kind = "eventually"
+after = "Stick line LOW"
+condition = { kind = "gpio", pin = 16, level = "high" }

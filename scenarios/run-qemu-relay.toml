@@ -1,0 +1,72 @@
+name = "run-qemu-relay"
+target = "qemu"
+[program]
+sample = "eletromagnet-relay"
+i2c = false
+
+[[devices]]
+name = "relay"
+kind = "relay"
+pin = 17
+
+[[devices]]
+name = "button"
+kind = "button"
+pin = 19
+contact_level = 1
+
+[[steps]]
+name = "Ready"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "gpio", pin = 17, select = "output" }
+
+[[steps]]
+name = "Open initially"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+
+[[steps]]
+name = "Press"
+kind = "press"
+device = "button"
+
+[[steps]]
+name = "Closed"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = true }
+
+[[steps]]
+name = "Debounce interval"
+kind = "observe"
+duration_ms = 250
+
+[[steps]]
+name = "Release"
+kind = "release"
+device = "button"
+
+[[steps]]
+name = "Open again"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+
+[[steps]]
+name = "Finish"
+kind = "observe"
+duration_ms = 20
+
+[[checks]]
+name = "Contact closes"
+kind = "eventually"
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = true }
+after = "Press"
+
+[[checks]]
+name = "Contact opens"
+kind = "eventually"
+condition = { kind = "display", device = "relay", field = "closed", op = "eq", value = false }
+after = "Release"

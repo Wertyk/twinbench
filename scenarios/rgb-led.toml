@@ -1,0 +1,7 @@
+
+[[devices]]
+name = "rgb"
+kind = "rgb_led"
+red = 17
+green = 27
+blue = 22

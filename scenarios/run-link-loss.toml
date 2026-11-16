@@ -1,0 +1,24 @@
+# Expected INCONCLUSIVE. QUIT closes the link before target-time confirmation;
+# its step remains unconfirmed and the following observe step never starts.
+name = "Lost target link"
+target = "twin"
+
+[[devices]]
+name = "led"
+kind = "led"
+pin = 16
+
+[[steps]]
+name = "Disconnect target"
+kind = "twin"
+command = "QUIT"
+
+[[steps]]
+name = "Observe reaction"
+kind = "observe"
+duration_ms = 20
+
+[[checks]]
+name = "LED eventually lights"
+kind = "eventually"
+condition = { kind = "gpio", pin = 16, level = "high" }

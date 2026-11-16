@@ -1,0 +1,81 @@
+# Expected FAIL: target NAK prevents new successful sensor reads.
+# By design, twinbench run scenarios/run-qemu-*.toml exits 1.
+# Official SHT3x sample: readiness is a completed six-byte read.
+# The sample polls every 500 ms; 5 s allows TCG scheduling and serialized SSH.
+name = "QEMU SHT3x target NAK"
+target = "qemu"
+[program]
+sample = "temp-humidity-sht3x"
+i2c = true
+[[devices]]
+name = "climate"
+kind = "sht3x"
+bus = 1
+address = 0x44
+temperature_c = 25.0
+humidity_pct = 50.0
+[[steps]]
+name = "Sample reads sensor"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x44, read_len = 6, status = "ok" }
+[[steps]]
+name = "Set host temperature"
+kind = "set"
+device = "climate"
+field = "temperature_c"
+value = 31.25
+[[steps]]
+name = "Set host humidity"
+kind = "set"
+device = "climate"
+field = "humidity_pct"
+value = 65.0
+[[steps]]
+name = "Model measures configured temperature"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "display", device = "climate", field = "temperature_c", op = "eq", value = 31.25, tolerance = 0.01 }
+[[steps]]
+name = "Model measures configured humidity"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "display", device = "climate", field = "humidity_pct", op = "eq", value = 65.0, tolerance = 0.01 }
+# A displayed measurement precedes the stock sample RECV; wait for that read too.
+[[steps]]
+name = "Program receives configured measurement"
+kind = "wait"
+deadline_ms = 5000
+condition = { kind = "i2c", bus = 1, address = 0x44, read_len = 6, status = "ok" }
+# Expected FAIL: target NAK suppresses new LINK requests, not host replies.
+[[steps]]
+name = "NAK sensor on target"
+kind = "target_fault"
+scope = "i2c"
+bus = 1
+address = 0x44
+fault = "nak"
+# NAK preserves already pending transfers. Cover one polling period first.
+[[steps]]
+name = "Cover pre-fault transfers"
+kind = "observe"
+duration_ms = 1000
+[[steps]]
+name = "Observe sample readings"
+kind = "observe"
+duration_ms = 2000
+[[checks]]
+name = "Host temperature is measured"
+kind = "eventually"
+after = "Set host temperature"
+condition = { kind = "display", device = "climate", field = "temperature_c", op = "eq", value = 31.25, tolerance = 0.01 }
+[[checks]]
+name = "Host humidity is measured"
+kind = "eventually"
+after = "Set host humidity"
+condition = { kind = "display", device = "climate", field = "humidity_pct", op = "eq", value = 65.0, tolerance = 0.01 }
+[[checks]]
+name = "Program continues successful sensor reads"
+kind = "eventually"
+after = "Cover pre-fault transfers"
+condition = { kind = "i2c", bus = 1, address = 0x44, read_len = 6, status = "ok" }

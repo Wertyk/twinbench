@@ -1,0 +1,94 @@
+name = "run-rotary-encoder"
+target = "twin"
+
+[[devices]]
+name = "encoder"
+kind = "rotary_encoder"
+a = 17
+b = 18
+button = 27
+
+[[steps]]
+name = "Pull 17"
+kind = "twin"
+command = "PUD 17 2"
+
+[[steps]]
+name = "Pull 18"
+kind = "twin"
+command = "PUD 18 2"
+
+[[steps]]
+name = "Pull 27"
+kind = "twin"
+command = "PUD 27 2"
+
+[[steps]]
+name = "Receiver ready"
+kind = "observe"
+duration_ms = 250
+
+[[steps]]
+name = "Back one"
+kind = "rotate"
+device = "encoder"
+steps = 1
+direction = "ccw"
+
+[[steps]]
+name = "Position minus one"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "encoder", field = "position", op = "eq", value = -1 }
+
+[[steps]]
+name = "Forward three"
+kind = "rotate"
+device = "encoder"
+steps = 3
+direction = "cw"
+
+[[steps]]
+name = "Position two"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "display", device = "encoder", field = "position", op = "eq", value = 2 }
+
+[[steps]]
+name = "Press button"
+kind = "press"
+device = "encoder"
+
+[[steps]]
+name = "Button applied"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "notice", notice = "input_applied", pin = 27, level = "low" }
+
+[[steps]]
+name = "Release button"
+kind = "release"
+device = "encoder"
+
+[[steps]]
+name = "Button released"
+kind = "wait"
+deadline_ms = 4000
+condition = { kind = "notice", notice = "input_applied", pin = 27, level = "high" }
+
+[[steps]]
+name = "Finish"
+kind = "observe"
+duration_ms = 250
+
+[[checks]]
+name = "Backwards"
+kind = "eventually"
+condition = { kind = "display", device = "encoder", field = "position", op = "eq", value = -1 }
+after = "Back one"
+
+[[checks]]
+name = "Forward result"
+kind = "eventually"
+condition = { kind = "display", device = "encoder", field = "position", op = "eq", value = 2 }
+after = "Forward three"

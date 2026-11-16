@@ -1,0 +1,25 @@
+[project]
+name = "twinbench"
+version = "0.1.0"
+description = "TwinBench shell: link server, QEMU and build orchestration, web breadboard, CLI and pytest plugin"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.162.0",
+    "twinbench-core",
+    "typer",
+    "uvicorn>=0.54.0",
+    "websockets>=17.4",
+]
+
+[project.scripts]
+twinbench = "twinbench.cli:main"
+
+[project.entry-points.pytest11]
+twinbench = "twinbench.pytest_plugin"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+twinbench-core = { workspace = true }

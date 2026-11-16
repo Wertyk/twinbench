@@ -1,0 +1,6 @@
+# LCD1602 with the official sample's PCF8574 backpack wiring.
+[[devices]]
+name = "lcd"
+kind = "lcd1602"
+bus = 1
+address = 0x27

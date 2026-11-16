@@ -1,0 +1,71 @@
+[project]
+name = "twinbench-workspace"
+version = "0.1.0"
+description = "TwinBench: a virtual peripheral bench for QNX 8.0 (uv workspace root)"
+requires-python = ">=3.15"
+dependencies = [
+    "twinbench-core",
+    "twinbench",
+]
+
+[tool.uv]
+package = false
+prerelease = "disallow"
+# Supply-chain cooldown: only packages uploaded at least 7 days before the last
+# deliberate dependency update. Move this date forward in a separate commit, never bypass it.
+exclude-newer = "2026-11-03T00:00:00Z"
+
+[tool.uv.workspace]
+members = ["host/core", "host/sim"]
+
+[tool.uv.sources]
+twinbench-core = { workspace = true }
+twinbench = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "basedpyright",
+    "cmake",
+    "hypothesis",
+    "import-linter",
+    "ninja",
+    "playwright>=1.64.1",
+    "pytest",
+    "pytest-playwright>=0.10.0",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["host/core/tests", "host/sim/tests", "target/tests/ontarget"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py315"
+line-length = 120
+src = ["host/core/src", "host/sim/src"]
+extend-exclude = ["docs/", "third_party/"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.basedpyright]
+include = ["host/core/src", "host/sim/src", "target/tests/ontarget"]
+pythonVersion = "3.15"
+typeCheckingMode = "standard"
+strict = ["host/core/src"]
+
+[tool.importlinter]
+root_packages = ["twinbench_core", "twinbench"]
+# Needed to forbid stdlib modules (asyncio, socket, time, ...) in the pure core.
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Shell depends on core, never the other way"
+type = "layers"
+layers = ["twinbench", "twinbench_core"]
+
+[[tool.importlinter.contracts]]
+name = "Core is pure: no I/O, clock, randomness or concurrency"
+type = "forbidden"
+source_modules = ["twinbench_core"]
+forbidden_modules = ["asyncio", "socket", "subprocess", "os", "time", "random", "threading", "pathlib", "shutil", "urllib", "http"]

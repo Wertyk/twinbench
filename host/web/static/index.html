@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TwinBench · Live peripheral bench</title>
+  <link rel="icon" href="/static-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/board.css">
+  <script src="/vendor/@wokwi/elements/1.9.2/wokwi-elements.bundle.js" defer></script>
+  <script type="module" src="/board.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TwinBench home"><span class="brand-mark">tb</span>TwinBench<span class="brand-tag">VIRTUAL PERIPHERAL BENCH</span></a>
+    <span class="live-tag" id="mode">LIVE OBSERVATION</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">HARDWARE, WITHOUT THE HARDWARE</p><h1 id="page-title">Your peripheral workbench.</h1><p class="subtitle">Interact with the models. Watch the target respond.</p></div>
+      <div class="session-panel"><span class="label">TARGET SESSION</span><strong id="session-status" role="status" data-status="waiting">Waiting for target</strong><span id="session-meta">Connecting to the board…</span></div>
+    </section>
+    <div id="issue" class="issue" role="status" hidden></div>
+    <section aria-labelledby="devices-title">
+      <div class="section-heading"><h2 id="devices-title">Virtual board <span id="device-count" class="count">0 devices</span></h2><span class="muted">Model state · target observations</span></div>
+      <div id="devices" class="devices"><p class="empty">Connecting to the live board…</p></div>
+    </section>
+    <section class="analyzer" aria-labelledby="analyzer-title">
+      <div class="analyzer-heading"><div><p class="eyebrow">ON THE WIRE</p><h2 id="analyzer-title">Logic analyzer <span class="clock-tag">TARGET CLOCK</span></h2></div><button id="clear-trace" class="quiet-button" type="button">Clear trace</button></div>
+      <p id="trace-coverage" class="trace-note">Live window only. No completeness verdict.</p>
+      <div id="waveforms" class="waveforms" aria-label="GPIO waveforms"></div>
+      <div class="trace-scroll" tabindex="0" aria-label="Target event log">
+        <table><thead><tr><th>Target t_ns</th><th>Δ ns</th><th>Signal / bus</th><th>Event</th><th>Detail</th></tr></thead><tbody id="trace-events"></tbody></table>
+      </div>
+      <p class="trace-legend">GPIO_OUT: target observation · INPUT_APPLIED: target input application · First GPIO value: baseline, not an edge.<br>I2C replies show host transmission; a target timeout NOTICE takes precedence. Latest 256 events.</p>
+    </section>
+    <footer><span>TwinBench / QNX 8.0 peripheral tooling</span><span>Live observation stays incomplete. Infrastructure issues are INCONCLUSIVE.</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,578 @@
+# Expected exchanges are taken from the pinned stock sources. GPIO select/pull use LINK values.
+# PWM range 1024 is the fixed LINK range; stock samples set percentage duty.
+version = 1
+revision = "fb1f9dfeeee15b5e1fbc0b986a141633ebe44775"
+
+[[programs]]
+name = "led-blink"
+bus = "GPIO"
+directory = "led-blink/c"
+make_target = "all"
+binary = "led-blink/c/build/aarch64le-debug/led-blink"
+source = "led-blink/c/src/led-blink.c"
+references = [
+    "led-blink/c/src/led-blink.c:28",
+    "led-blink/c/src/led-blink.c:34",
+    "led-blink/c/src/led-blink.c:47",
+    "led-blink/c/src/led-blink.c:60",
+    "led-blink/c/src/led-blink.c:77",
+]
+scenario = "run-qemu-led-blink.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 16, select = 1, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "led-button"
+bus = "GPIO"
+directory = "led-button/c"
+make_target = "all"
+binary = "led-button/c/build/aarch64le-debug/led-button"
+source = "led-button/c/src/led-button.c"
+references = [
+    "led-button/c/src/led-button.c:30",
+    "led-button/c/src/led-button.c:31",
+    "led-button/c/src/led-button.c:66",
+    "led-button/c/src/led-button.c:86",
+]
+scenario = "run-qemu-led-button.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 16, select = 1, pull = 0 }, { pin = 20, select = 0, pull = 2 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "pir-sensor"
+bus = "GPIO"
+directory = "pir-sensor/c"
+make_target = "all"
+binary = "pir-sensor/c/build/aarch64le-debug/pir-sensor"
+source = "pir-sensor/c/src/pir-sensor.c"
+references = [
+    "pir-sensor/c/src/pir-sensor.c:29",
+    "pir-sensor/c/src/pir-sensor.c:30",
+    "pir-sensor/c/src/pir-sensor.c:56",
+    "pir-sensor/c/src/pir-sensor.c:63",
+    "pir-sensor/c/src/pir-sensor.c:75",
+    "pir-sensor/c/src/pir-sensor.c:78",
+    "pir-sensor/c/src/pir-sensor.c:82",
+]
+scenario = "run-qemu-pir.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 20, select = 1, pull = 0 }, { pin = 21, select = 0, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "servo"
+bus = "GPIO"
+directory = "servo/c"
+make_target = "all"
+binary = "servo/c/build/aarch64le-debug/servo"
+source = "servo/c/src/servo.c"
+references = [
+    "servo/c/src/servo.c:26",
+    "servo/c/src/servo.c:32",
+    "servo/c/src/servo.c:35",
+    "servo/c/src/servo.c:40",
+    "servo/c/src/servo.c:57",
+    "servo/c/src/servo.c:79",
+    "servo/c/src/servo.c:90",
+]
+scenario = "run-qemu-servo.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = ""
+gpio = []
+i2c = []
+pwm = [{ pin = 18, range = 1024, frequency_hz = 50, mode = 1 }]
+
+[[programs]]
+name = "motor-controller"
+bus = "GPIO"
+directory = "motor-controller/c"
+make_target = "all"
+binary = "motor-controller/c/build/aarch64le-debug/drv8833-motor-driver"
+source = "motor-controller/c/src/drv8833-motor-driver.c"
+references = [
+    "motor-controller/c/src/drv8833-motor-driver.c:44",
+    "motor-controller/c/src/drv8833-motor-driver.c:45",
+    "motor-controller/c/src/drv8833-motor-driver.c:46",
+    "motor-controller/c/src/drv8833-motor-driver.c:47",
+    "motor-controller/c/src/drv8833-motor-driver.c:48",
+    "motor-controller/c/src/drv8833-motor-driver.c:51",
+    "motor-controller/c/src/drv8833-motor-driver.c:67",
+    "motor-controller/c/src/drv8833-motor-driver.c:74",
+    "motor-controller/c/src/drv8833-motor-driver.c:111",
+    "motor-controller/c/src/drv8833-motor-driver.c:112",
+    "motor-controller/c/src/drv8833-motor-driver.c:113",
+    "motor-controller/c/src/drv8833-motor-driver.c:114",
+]
+scenario = "run-qemu-motor.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = ""
+gpio = [{ pin = 10, select = 1, pull = 0 }, { pin = 9, select = 1, pull = 0 }, { pin = 8, select = 1, pull = 0 }, { pin = 11, select = 1, pull = 0 }]
+i2c = []
+pwm = [{ pin = 18, range = 1024, frequency_hz = 1000, mode = 1 }]
+
+[[programs]]
+name = "hc-sr04_ultrasonic_sensor"
+bus = "GPIO"
+directory = "hc-sr04_ultrasonic_sensor/c"
+make_target = "all"
+binary = "hc-sr04_ultrasonic_sensor/c/build/aarch64le-debug/Ultrasonic"
+source = "hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c"
+references = [
+    "hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c:47",
+    "hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c:48",
+    "hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c:151",
+    "hc-sr04_ultrasonic_sensor/c/src/Ultrasonic.c:158",
+]
+scenario = "run-qemu-hcsr04.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 13, select = 1, pull = 0 }, { pin = 25, select = 0, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "7-segment-display"
+bus = "GPIO"
+directory = "7-segment-display/c"
+make_target = "all"
+binary = "7-segment-display/c/build/aarch64le-debug/7-segment-display"
+source = "7-segment-display/c/src/7-segment-display.c"
+references = [
+    "7-segment-display/c/src/7-segment-display.c:25",
+    "7-segment-display/c/src/7-segment-display.c:26",
+    "7-segment-display/c/src/7-segment-display.c:27",
+    "7-segment-display/c/src/7-segment-display.c:28",
+    "7-segment-display/c/src/7-segment-display.c:29",
+    "7-segment-display/c/src/7-segment-display.c:30",
+    "7-segment-display/c/src/7-segment-display.c:31",
+    "7-segment-display/c/src/7-segment-display.c:32",
+    "7-segment-display/c/src/7-segment-display.c:51",
+    "7-segment-display/c/src/7-segment-display.c:67",
+]
+scenario = "run-qemu-seven-segment.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 19, select = 1, pull = 0 }, { pin = 26, select = 1, pull = 0 }, { pin = 25, select = 1, pull = 0 }, { pin = 20, select = 1, pull = 0 }, { pin = 21, select = 1, pull = 0 }, { pin = 13, select = 1, pull = 0 }, { pin = 6, select = 1, pull = 0 }, { pin = 12, select = 1, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "4-digit-7-segment-display"
+bus = "GPIO"
+directory = "4-digit-7-segment-display/c"
+make_target = "all"
+binary = "4-digit-7-segment-display/c/build/aarch64le-debug/4-digit-7-segment-display"
+source = "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c"
+references = [
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:25",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:26",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:27",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:28",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:29",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:30",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:31",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:32",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:35",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:36",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:37",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:38",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:60",
+    "4-digit-7-segment-display/c/src/4-digit-7-segment-display.c:82",
+]
+scenario = ""
+missing_model = "multiplexed four-digit seven-segment display"
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 23, select = 1, pull = 0 }, { pin = 6, select = 1, pull = 0 }, { pin = 20, select = 1, pull = 0 }, { pin = 5, select = 1, pull = 0 }, { pin = 24, select = 1, pull = 0 }, { pin = 19, select = 1, pull = 0 }, { pin = 12, select = 1, pull = 0 }, { pin = 21, select = 1, pull = 0 }, { pin = 18, select = 1, pull = 0 }, { pin = 13, select = 1, pull = 0 }, { pin = 26, select = 1, pull = 0 }, { pin = 25, select = 1, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "eletromagnet-relay"
+build_preparation = { directories = ["build/aarch64le-debug/src"], reason = "Stock Makefile creates only the build root", reference = "eletromagnet-relay/c/Makefile:68" }
+bus = "GPIO"
+directory = "eletromagnet-relay/c"
+make_target = "all"
+binary = "eletromagnet-relay/c/build/aarch64le-debug/electromagnet-relay"
+source = "eletromagnet-relay/c/src/eletromagnet-relay.c"
+references = [
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:33",
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:34",
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:59",
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:74",
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:85",
+    "eletromagnet-relay/c/src/eletromagnet-relay.c:131",
+]
+scenario = "run-qemu-relay.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 17, select = 1, pull = 0 }, { pin = 19, select = 0, pull = 1 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "keypad-numeric"
+bus = "GPIO"
+directory = "keypad-numeric/c"
+make_target = "all"
+binary = "keypad-numeric/c/build/aarch64le-debug/keypad-numeric"
+source = "keypad-numeric/c/src/keypad-numeric.c"
+references = [
+    "keypad-numeric/c/src/keypad-numeric.c:25",
+    "keypad-numeric/c/src/keypad-numeric.c:26",
+    "keypad-numeric/c/src/keypad-numeric.c:40",
+    "keypad-numeric/c/src/keypad-numeric.c:46",
+    "keypad-numeric/c/src/keypad-numeric.c:60",
+    "keypad-numeric/c/src/keypad-numeric.c:65",
+]
+scenario = ""
+missing_model = "4x4 matrix keypad"
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 18, select = 1, pull = 0 }, { pin = 23, select = 1, pull = 0 }, { pin = 24, select = 1, pull = 0 }, { pin = 25, select = 1, pull = 0 }, { pin = 12, select = 0, pull = 2 }, { pin = 16, select = 0, pull = 2 }, { pin = 20, select = 0, pull = 2 }, { pin = 21, select = 0, pull = 2 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "led-rgb-4-wire"
+bus = "GPIO"
+directory = "led-rgb-4-wire/c"
+make_target = "all"
+binary = "led-rgb-4-wire/c/build/aarch64le-debug/led-rgb"
+source = "led-rgb-4-wire/c/src/led-rgb.c"
+references = [
+    "led-rgb-4-wire/c/src/led-rgb.c:28",
+    "led-rgb-4-wire/c/src/led-rgb.c:29",
+    "led-rgb-4-wire/c/src/led-rgb.c:30",
+    "led-rgb-4-wire/c/src/led-rgb.c:103",
+]
+scenario = "run-qemu-rgb-led.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 17, select = 1, pull = 0 }, { pin = 27, select = 1, pull = 0 }, { pin = 22, select = 1, pull = 0 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "rotary-encoder"
+bus = "GPIO"
+directory = "rotary-encoder/c"
+make_target = "all"
+binary = "rotary-encoder/c/build/aarch64le-debug/rotary-encoder"
+source = "rotary-encoder/c/src/rotary-encoder.c"
+references = [
+    "rotary-encoder/c/src/rotary-encoder.c:26",
+    "rotary-encoder/c/src/rotary-encoder.c:27",
+    "rotary-encoder/c/src/rotary-encoder.c:28",
+    "rotary-encoder/c/src/rotary-encoder.c:67",
+    "rotary-encoder/c/src/rotary-encoder.c:76",
+]
+scenario = "run-qemu-rotary-encoder.toml"
+missing_model = ""
+partial_reason = "Stock FALLING-only decoder loses repeated CCW steps (rotary-encoder.c:76,202-217); scenario confirms one CCW followed by three CW steps and button only"
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = [{ pin = 17, select = 0, pull = 2 }, { pin = 18, select = 0, pull = 2 }, { pin = 27, select = 0, pull = 2 }]
+i2c = []
+pwm = []
+
+[[programs]]
+name = "temp-humidity-sht3x"
+bus = "I2C"
+directory = "temp-humidity-sht3x/c"
+make_target = "all"
+binary = "temp-humidity-sht3x/c/build/aarch64le-debug/temp-humidity-sht3x"
+source = "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c"
+references = [
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:26",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:27",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:30",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:31",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:32",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:47",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:55",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:71",
+    "temp-humidity-sht3x/c/src/temp-humidity-sht3x.c:80",
+]
+scenario = "run-qemu-sht3x.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = []
+i2c = [{ bus = 1, address = 68, data = "2c06", read_len = 0 }]
+pwm = []
+
+[[programs]]
+name = "light-sensor-bh-1750"
+bus = "I2C"
+directory = "light-sensor-bh-1750/c"
+make_target = "all"
+binary = "light-sensor-bh-1750/c/build/aarch64le-debug/light-sensor-bh-1750"
+source = "light-sensor-bh-1750/c/src/light-sensor-bh-1750.c"
+references = [
+    "light-sensor-bh-1750/c/src/light-sensor-bh-1750.c:26",
+    "light-sensor-bh-1750/c/src/light-sensor-bh-1750.c:27",
+    "light-sensor-bh-1750/c/src/light-sensor-bh-1750.c:37",
+    "light-sensor-bh-1750/c/src/light-sensor-bh-1750.c:72",
+]
+scenario = "run-qemu-bh1750.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = []
+exit_reason = ""
+gpio = []
+i2c = [{ bus = 1, address = 35, data = "10", read_len = 0 }]
+pwm = []
+
+[[programs]]
+name = "lcd-1602"
+bus = "I2C"
+directory = "lcd-1602/c"
+make_target = "all"
+binary = "lcd-1602/c/build/aarch64le-debug/lcd-1602"
+source = "lcd-1602/c/src/lcd-1602.c"
+references = [
+    "lcd-1602/c/src/lcd-1602.c:24",
+    "lcd-1602/c/src/lcd-1602.c:25",
+    "lcd-1602/c/src/lcd-1602.c:36",
+    "lcd-1602/c/src/lcd-1602.c:57",
+    "lcd-1602/c/src/lcd-1602.c:58",
+    "lcd-1602/c/src/lcd-1602.c:72",
+    "lcd-1602/c/src/lcd-1602.c:86",
+]
+scenario = "run-qemu-lcd1602.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = ""
+gpio = []
+i2c = [{ bus = 1, address = 39, data = "0030", read_len = 0 }]
+pwm = []
+
+[[programs]]
+name = "adafruit-imu-bno055"
+bus = "I2C"
+directory = "adafruit-imu-bno055/c"
+make_target = "all"
+binary = "adafruit-imu-bno055/c/build/aarch64le-debug/imu-bno055"
+source = "adafruit-imu-bno055/c/src/imu-bno055.c"
+references = [
+    "adafruit-imu-bno055/c/src/imu-bno055.c:66",
+    "adafruit-imu-bno055/c/src/imu-bno055.c:67",
+    "adafruit-imu-bno055/c/src/imu-bno055.c:71",
+    "adafruit-imu-bno055/c/src/imu-bno055.c:351",
+    "adafruit-imu-bno055/c/src/imu-bno055.c:353",
+]
+scenario = ""
+missing_model = "BNO055 IMU"
+observe_seconds = 3
+exit_codes = [1]
+exit_reason = "NAK on chip-ID read; exits 1 before calibration"
+gpio = []
+i2c = [{ bus = 1, address = 40, data = "00", read_len = 1 }]
+pwm = []
+
+[[programs]]
+name = "imu-icm20948"
+bus = "I2C"
+directory = "imu-icm20948/c"
+make_target = "all"
+binary = "imu-icm20948/c/build/aarch64le-debug/imu-icm-20948"
+source = "imu-icm20948/c/src/imu-icm-20948.c"
+references = [
+    "imu-icm20948/c/src/imu-icm-20948.c:50",
+    "imu-icm20948/c/src/imu-icm-20948.c:53",
+    "imu-icm20948/c/src/imu-icm-20948.c:56",
+    "imu-icm20948/c/src/imu-icm-20948.c:59",
+    "imu-icm20948/c/src/imu-icm-20948.c:99",
+    "imu-icm20948/c/src/imu-icm-20948.c:147",
+    "imu-icm20948/c/src/imu-icm-20948.c:150",
+    "imu-icm20948/c/src/imu-icm-20948.c:352",
+]
+scenario = ""
+missing_model = "ICM-20948 IMU"
+observe_seconds = 3
+exit_codes = [1]
+exit_reason = "NAK on bank selection; initialization fails and exits 1"
+gpio = []
+i2c = [{ bus = 1, address = 105, data = "7f00", read_len = 0 }]
+pwm = []
+
+[[programs]]
+name = "sn3218a-rgb-led"
+bus = "I2C"
+directory = "sn3218a-rgb-led/c"
+make_target = "all"
+binary = "sn3218a-rgb-led/c/build/aarch64le-debug/sn3218a-rgb-led"
+source = "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c"
+references = [
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:41",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:42",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:49",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:77",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:110",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:123",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:127",
+    "sn3218a-rgb-led/c/src/sn3218a-rgb-led.c:303",
+]
+scenario = "run-qemu-sn3218a-rgb-led.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = "Bounded observation; sample stopped by owned PID"
+gpio = []
+i2c = [{ bus = 1, address = 84, data = "17ff", read_len = 0 }]
+pwm = []
+
+[[programs]]
+name = "pcf8591-10kpot"
+bus = "I2C"
+directory = "pcf8591/pcf8591-10kpot/c"
+make_target = "all"
+binary = "pcf8591/pcf8591-10kpot/c/build/aarch64le-debug/pcf8591-10kpot"
+source = "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c"
+references = [
+    "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c:25",
+    "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c:26",
+    "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c:27",
+    "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c:60",
+    "pcf8591/pcf8591-10kpot/c/pcf8591-10kpot.c:62",
+]
+scenario = "run-qemu-pcf8591-10kpot.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = "Bounded observation; sample stopped by owned PID"
+gpio = []
+i2c = [{ bus = 1, address = 72, data = "40", read_len = 1 }]
+pwm = []
+
+[[programs]]
+name = "pcf8591-10kpot-led-control"
+bus = "I2C"
+directory = "pcf8591/pcf8591-10kpot-led-control/c"
+make_target = "all"
+binary = "pcf8591/pcf8591-10kpot-led-control/c/build/aarch64le-debug/pcf8591-10kpot-led-control"
+source = "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c"
+references = [
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:25",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:26",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:27",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:28",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:61",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:63",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:73",
+    "pcf8591/pcf8591-10kpot-led-control/c/pcf8591-10kpot-led-control.c:75",
+]
+scenario = "run-qemu-pcf8591-10kpot-led-control.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = "Bounded observation; sample stopped by owned PID"
+gpio = []
+i2c = [{ bus = 1, address = 72, data = "40", read_len = 1 }]
+pwm = []
+
+[[programs]]
+name = "pcf8591-ggboard"
+bus = "I2C"
+directory = "pcf8591/pcf8591-ggboard/c"
+make_target = "all"
+binary = "pcf8591/pcf8591-ggboard/c/build/aarch64le-debug/pcf8591-ggboard"
+source = "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c"
+references = [
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:26",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:27",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:28",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:29",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:30",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:31",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:32",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:33",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:72",
+    "pcf8591/pcf8591-ggboard/c/pcf8591-ggboard.c:74",
+]
+scenario = "run-qemu-pcf8591-ggboard.toml"
+missing_model = ""
+observe_seconds = 3
+exit_codes = [0]
+exit_reason = "Bounded observation; sample stopped by owned PID"
+gpio = []
+i2c = [{ bus = 1, address = 72, data = "40", read_len = 1 }]
+pwm = []
+
+[[out_of_scope]]
+name = "joystick-matrix-game"
+source = "joystick-matrix-game/c/src/joystick-matrix-game.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "led-max7219-matrix-8x8"
+source = "led-max7219-matrix-8x8/c/src/led-max7219-matrix-8x8.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "color-temperature"
+source = "led-strip-matrix/mini_fastled/color-temperature/color-temperature.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "demo-reel-100"
+source = "led-strip-matrix/mini_fastled/demo-reel-100/demo-reel-100.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "rgb-set-demo"
+source = "led-strip-matrix/mini_fastled/rgb-set-demo/rgb-set-demo.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "rpi_ws281x_rainbow"
+source = "led-strip-matrix/rpi-ws281x-rainbow/rpi_ws281x_rainbow.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[out_of_scope]]
+name = "mcp-3008-joystick"
+source = "mcp-3008-joystick/c/src/mcp-3008-joystick.c"
+bus = "SPI"
+reason = "SPI devices are outside this GPIO/I2C compatibility matrix"
+
+[[excluded_languages]]
+name = "Python samples"
+reason = "This matrix covers C programs; Python clients are outside its scope"

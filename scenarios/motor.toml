@@ -1,0 +1,8 @@
+# Official motor-controller/c wiring; speed is a normalized command, not RPM.
+[[devices]]
+name = "motor"
+kind = "drv8833"
+pin = 18
+right_pins = [10, 9]
+left_pins = [8, 11]
+reverse_left = true

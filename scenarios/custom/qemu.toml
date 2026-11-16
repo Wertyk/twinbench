@@ -1,0 +1,31 @@
+name = "QEMU official BH1750 with custom Python model"
+target = "qemu"
+
+[program]
+sample = "light-sensor-bh-1750"
+i2c = true
+output_contains = ["450"]
+
+[[devices]]
+name = "light"
+kind = "custom"
+model = "light:LightSensor"
+bus = 1
+address = 35
+params = { illuminance_lux = 450.0 }
+
+[[steps]]
+name = "Official program reads custom model"
+kind = "wait"
+deadline_ms = 8000
+condition = { kind = "i2c", bus = 1, address = 35, read_len = 2, status = "ok" }
+
+[[steps]]
+name = "Capture program output"
+kind = "observe"
+duration_ms = 300
+
+[[checks]]
+name = "Custom light measured on target"
+kind = "eventually"
+condition = { kind = "display", device = "light", field = "illuminance_lux", op = "eq", value = 450.0 }

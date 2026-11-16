@@ -1,0 +1,7 @@
+# Ideal BH1750: set light illuminance_lux 450.
+[[devices]]
+name = "light"
+kind = "bh1750"
+bus = 1
+address = 0x23
+illuminance_lux = 100.0

@@ -1,0 +1,6 @@
+{
+  "source": "Recorded correction-3 native controls: real receiver with wake-before-reply mutation, and actual timing worker with active waiting before rise.",
+  "reply_log": "TB_TEST_WAKE_BEFORE_REPLY op=timing\nTB_TEST_WAKE_BEFORE_REPLY op=TX\nTB_TEST_REPLY_ORDER_OK\nTB_TEST_WAKE_BEFORE_REPLY op=timing\nTB_TEST_WAKE_BEFORE_REPLY op=TX\nTB_TEST_REPLY_ORDER_OK\n",
+  "wait_exit": 1,
+  "wait_stdout": "1..5\nnot ok 1 - rise blocks cpus=2 timed=1 spin_reads=198 locked_reads=4\nok 2 - rise blocks cpus=1 timed=1 spin_reads=0 locked_reads=2\nok 3 - fall wait cpus=2 timed=1 spin_reads=0 locked_reads=2\nok 4 - fall wait cpus=1 timed=1 spin_reads=0 locked_reads=2\nok 5 - fall wait cpus=2 timed=0 spin_reads=115 locked_reads=3\n"
+}
