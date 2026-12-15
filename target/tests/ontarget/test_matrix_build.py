@@ -3,7 +3,6 @@
 import json
 import re
 import subprocess
-import tomllib
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,11 +15,6 @@ from .matrix_registry import Evidence, MatrixError, status, validate_registry
 from .run_gpio_checks import InfrastructureError
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/matrix-build-diagnostics.json").read_text())
-
-
-@pytest.fixture
-def registry():
-    return tomllib.loads(runner.REGISTRY.read_text())
 
 
 @pytest.mark.parametrize("case", FIXTURE["cases"], ids=lambda case: case["name"])
@@ -93,6 +87,7 @@ def test_compiler_probe_needs_compile_link_and_artifact_confirmation(code, outpu
     assert 'qcc -Vgcc_ntoaarch64le -o "$probe_dir/probe" "$probe_dir/p.o"' in body
 
 
+@pytest.mark.usefixtures("matrix_samples")
 def test_failed_initial_probe_invalidates_all_programs_before_any_build(tmp_path, monkeypatch):
     calls = []
     license_case = next(c for c in FIXTURE["cases"] if c["name"] == "license-unavailable")
@@ -234,6 +229,7 @@ def test_preparation_runs_before_stock_make_and_only_relay_needs_it(tmp_path, mo
 
 
 @pytest.mark.parametrize("dirty_final", [False, True])
+@pytest.mark.usefixtures("matrix_samples")
 def test_published_relay_row_always_explains_preparation(tmp_path, monkeypatch, dirty_final):
     inspections = 0
 

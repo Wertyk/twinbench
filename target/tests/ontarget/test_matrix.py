@@ -23,11 +23,6 @@ from .run_gpio_checks import InfrastructureError
 
 
 @pytest.fixture
-def registry():
-    return tomllib.loads(runner.REGISTRY.read_text())
-
-
-@pytest.fixture
 def plain(registry):
     return next(p for p in registry["programs"] if p["name"] == "keypad-numeric")
 
@@ -48,17 +43,13 @@ def traffic(program):
     return rows
 
 
-def test_registry_covers_the_source_tree_including_library_entry_points(registry, tmp_path):
-    for p in [*registry["programs"], *registry["out_of_scope"]]:
-        path = tmp_path / p["source"]
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("void setup() {}" if "mini_fastled" in str(path) else "int main(void) {return 0;}")
-    validate_registry(registry, discover_programs(tmp_path))
-    extra = tmp_path / "unlisted/c/src/extra.c"
+def test_registry_covers_the_source_tree_including_library_entry_points(registry, matrix_samples):
+    validate_registry(registry, discover_programs(matrix_samples))
+    extra = matrix_samples / "unlisted/c/src/extra.c"
     extra.parent.mkdir(parents=True)
     extra.write_text("int main(void) {return 0;}")
     with pytest.raises(MatrixError, match="registry/tree mismatch"):
-        validate_registry(registry, discover_programs(tmp_path))
+        validate_registry(registry, discover_programs(matrix_samples))
     sources = {p["source"] for p in [*registry["programs"], *registry["out_of_scope"]]}
     with pytest.raises(MatrixError):
         validate_registry(registry, sources - {registry["programs"][0]["source"]})
@@ -235,8 +226,9 @@ def test_build_uses_stock_make_and_separates_container_failure(tmp_path, monkeyp
 @pytest.mark.parametrize(
     "infrastructure,verdict,code", [(False, "PARTIAL", 0), (False, "FAIL", 0), (True, "INCONCLUSIVE", 2)]
 )
+@pytest.mark.usefixtures("matrix_samples")
 def test_command_builds_reports_and_matrix_exit_is_not_a_program_verdict(
-    tmp_path, monkeypatch, registry, infrastructure, verdict, code
+    tmp_path, monkeypatch, infrastructure, verdict, code
 ):
     monkeypatch.setattr(runner, "provenance", lambda *_: None)
     monkeypatch.setattr(runner, "compiler_probe", lambda *_: None)
@@ -268,6 +260,34 @@ def test_command_builds_reports_and_matrix_exit_is_not_a_program_verdict(
 
 def test_unknown_program_is_matrix_check_error(tmp_path):
     assert runner.main(["--report-dir", str(tmp_path / "report"), "--only", "not-a-program"]) == 1
+
+
+@pytest.mark.parametrize("tree", ["missing", "incomplete", "extra"])
+def test_tree_mismatch_after_provenance_is_matrix_check_error(tmp_path, monkeypatch, registry, matrix_samples, tree):
+    # Excluded programs participate in discovery but have no source references to fail later.
+    source = registry["out_of_scope"][0]["source"]
+    if tree == "missing":
+        monkeypatch.setattr(runner, "SAMPLES", tmp_path / "missing-samples")
+    elif tree == "incomplete":
+        (matrix_samples / source).unlink()
+    else:
+        source = "unlisted/c/extra.c"
+        extra = matrix_samples / source
+        extra.parent.mkdir(parents=True)
+        extra.write_text("int main(void) { return 0; }\n")
+
+    def unexpected(*_, **__):
+        pytest.fail("Invalid sample tree must be rejected before guest or build commands")
+
+    monkeypatch.setattr(runner, "provenance", lambda *_: None)
+    monkeypatch.setattr(runner, "command", unexpected)
+    monkeypatch.setattr(runner, "verify_clean", unexpected)
+    output = tmp_path / "report"
+    assert runner.main(["--report-dir", str(output), "--only", "keypad-numeric"]) == 1
+    report = (output / "report.txt").read_text()
+    assert "MATRIX_CHECK_FAILED: registry/tree mismatch:" in report
+    assert source in report
+    assert not (output / "matrix.json").exists()
 
 
 def test_command_deadline_interrupts_its_child_and_waits_for_cleanup(monkeypatch):
